@@ -30,6 +30,20 @@ const TIMELINE = [
   ],
   chips: ['AI/ML', 'LLM', 'Software Development', 'Python', 'Deep Learning', 'Problem Solving'],
   },
+  {
+    date: 'Current',
+    role: 'Founder & Software Architect',
+    org: 'RG Studio · Independent',
+    type: 'self',
+    accent: '#38bdf8',
+    desc: 'Founded RG Studio — a creative software studio building thoughtful, local-first extensions, 60 FPS canvas games, focused apps, websites, and private on-device AI tools.',
+    bullets: [
+      'Shipping products across 5 disciplines: Extensions, Games, Apps, Websites, and AI projects.',
+      'Built and launched 7+ products including BalanceTab, TimeMark, Snow Run, Resume AI, GameValue, VaultCraft, and Growth Tracker.',
+      'Engineered around local-first privacy, zero telemetry, sub-50ms execution, and 60 FPS gameplay.',
+    ],
+    chips: ['React', 'Manifest V3', 'Canvas Games', 'Local-First AI', 'Product Design'],
+  },
 
 
 

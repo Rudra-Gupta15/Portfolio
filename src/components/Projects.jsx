@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
 /* ─── Scroll-reveal hook ─── */
@@ -75,6 +75,26 @@ const PROJECTS = [
     tags: ['React', 'Vite', 'JavaScript', 'CSS', 'UI/UX'],
     github: 'https://github.com/Rudra-Gupta15/Portfolio',
     live: 'https://rudra-gupta.vercel.app/',
+  },
+  {
+    cat: 'web frontend',
+    image: '/images/proj-rg-studio.jpg',
+    type: 'Studio Platform · React',
+    title: 'RG Studio',
+    subtitle: 'Software & Intelligence Architects',
+    gradient: ['#0f172a', '#0ea5e9'],
+    gradientBg: 'linear-gradient(135deg, #0b132b 0%, #1c2541 50%, #3a506b 100%)',
+    overview: 'Official studio platform for RG Studio — a creative studio building thoughtful, local-first extensions, 60 FPS canvas games, focused apps, high-velocity websites, and private on-device AI tools.',
+    bullets: [
+      'Showcases 5 core disciplines: Extensions, Games, Apps, Websites, and AI projects',
+      'Features 7+ shipped products including BalanceTab, TimeMark, Snow Run, Resume AI, GameValue, VaultCraft, and Growth Tracker',
+      'Built around four studio pillars: Curious, Lightweight, Local-First, and Relentless',
+      'Zero-bloat, privacy-first philosophy with sub-50ms extensions and 60 FPS web games',
+    ],
+    techDetails: 'Multi-page studio web platform hosted on Vercel featuring interactive discipline showcases, product detail pages, studio philosophy, and service capabilities.',
+    outcome: 'Unified home for 7+ shipped products across Chrome Web Store, web games, and AI tools',
+    tags: ['React', 'Vercel', 'Web Platform', 'UI/UX', 'Studio'],
+    live: 'https://rg-studio-ecru.vercel.app/',
   },
   {
     cat: 'aiml',
@@ -741,8 +761,9 @@ const PROJECTS = [
   title: 'VaultCraft',
   subtitle: 'Smart Inventory & Price Vault',
 
-  gradient: ['#FFFFFF', '#0B2545'],
-  gradientBg: 'linear-gradient(135deg, #05101a 0%, #0B2545 60%, #1a2f45 100%)',
+  textColor: '#2c1810',
+  gradient: ['#8b5a2b', '#c69c6d'],
+  gradientBg: 'linear-gradient(135deg, #fbf6ef 0%, #f0e2ce 55%, #d6b892 100%)',
 
   overview:
     'A Chrome extension to organize what you own, track prices across stores, and plan monthly purchases — all stored locally with zero accounts.',
@@ -831,6 +852,7 @@ const PROJECTS = [
 
 const BEST_TITLES = new Set([
   'Personal Portfolio',
+  'RG Studio',
   'Attendance-system',
   'ResumeAI',
   'ASL Recognition',

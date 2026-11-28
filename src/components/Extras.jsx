@@ -386,6 +386,17 @@ const ACHIEVEMENTS = [
   tags: ['Manifest V3', 'Chrome API', 'Publishing', 'Product Development']
 },
   {
+    icon: '🚀',
+    title: 'Founder — RG Studio',
+    loc: '5 Disciplines · 7+ Products',
+    date: '2026',
+    sub: 'Founded an independent software studio building zero-bloat, local-first extensions, 60 FPS canvas games, apps, websites, and private on-device AI tools.',
+    accent: '#38bdf8',
+    accentRgb: '56,189,248',
+    badge: 'Founder',
+    tags: ['Leadership', 'Product Strategy', 'Studio', 'Local-First']
+  },
+  {
     icon: '🎯',
     title: 'Vice President — Sponsorship',
     loc: 'College Technical Fest (ICON)',
@@ -541,7 +552,7 @@ export function Publications() {
         <div>
           <h2 className="sec-h sr-item sr-d1" style={{ marginBottom: 6 }}>Published <em>Work</em></h2>
           <div className="cert-scroll-hint sr-item sr-d2" style={{ marginTop: 8 }}>
-            <span>Showing 8 published works — 679+ total installs · 58 active users across 5 extensions</span>
+            <span>Showing 9 published works — 679+ total installs · 58 active users across 5 extensions</span>
           </div>
           <div className="cert-scroll-hint sr-item sr-d2">
             <span>scroll or drag to explore</span>
@@ -716,6 +727,70 @@ export function Publications() {
                     className="pub-link"
                   >
                     Visit Website ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* RG Studio Official Platform */}
+            <div className="pub-card sr-item sr-d4">
+              <div className="pub-card-left">
+                <div className="pub-img-frame">
+                  <img
+                    src="/images/proj-rg-studio.jpg"
+                    alt="RG Studio Platform"
+                    className="pub-cert-img"
+                  />
+                </div>
+              </div>
+
+              <div className="pub-card-right">
+                <div className="pub-badge-row">
+                  <span className="pub-badge presented" style={{ background: '#0ea5e922', border: '1px solid #0ea5e966', color: '#38bdf8' }}>STUDIO</span>
+                  <span className="pub-badge live">Live Website</span>
+                  <span className="pub-badge conf" style={{ background: '#a855f722', border: '1px solid #a855f766', color: '#c084fc' }}>5 DISCIPLINES</span>
+                </div>
+
+                <h3 className="pub-title">
+                  RG Studio — Software &amp; Intelligence Architects
+                </h3>
+
+                <div className="pub-conf">
+                  Independent Creative Studio —{" "}
+                  <strong>Extensions, Games, Apps, Websites &amp; AI</strong>
+                </div>
+
+                <div className="pub-meta">
+                  <span>🌐 rg-studio-ecru.vercel.app</span>
+                  <span>📍 Nagpur, India</span>
+                  <span>⚡ 5 Disciplines · 7+ Products</span>
+                </div>
+
+                <p className="pub-desc">
+                  Official platform for RG Studio, founded by Rudra Gupta to build useful, local-first, zero-bloat digital tools. Showcases 7+ shipped products across Chrome extensions, 60 FPS canvas games, focused apps, high-velocity websites, and private on-device AI tools.
+                </p>
+
+                <div className="pub-tags">
+                  {[
+                    "React",
+                    "Web Platform",
+                    "Extensions",
+                    "Canvas Games",
+                    "Local-First AI",
+                    "Vercel"
+                  ].map((t) => (
+                    <span key={t} className="pub-tag">
+                      {t}
+                    </span>
+                  ))}
+
+                  <a
+                    href="https://rg-studio-ecru.vercel.app/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pub-link"
+                  >
+                    Visit Studio ↗
                   </a>
                 </div>
               </div>
