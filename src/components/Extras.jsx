@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { Target, Bot, Crown, Trophy, Rocket, BarChart3 } from 'lucide-react';
 
 /* ══════════════════════════════════════════
    SCROLL-REVEAL HOOK
@@ -357,9 +358,18 @@ const CERTS = [
 /* ══════════════════════════════════════════
    ACHIEVEMENTS DATA
 ══════════════════════════════════════════ */
+const ChromeLogo = ({ size = 22 }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="24" fill="#DB4437" />
+    <path d="M24 24 L44 24 A20 20 0 0 1 12 42 Z" fill="#0F9D58" />
+    <path d="M24 24 L12 42 A20 20 0 0 1 4 16 Z" fill="#F4B400" />
+    <circle cx="24" cy="24" r="10" fill="#4285F4" stroke="#fff" strokeWidth="2" />
+  </svg>
+);
+
 const ACHIEVEMENTS = [
   {
-    icon: '📊',
+    icon: <BarChart3 size={22} color="#4da8e8" strokeWidth={1.9} />,
     title: 'Kaggle Dataset & Code Expert',
     loc: (
       <span style={{ display: 'inline-block', textAlign: 'left', lineHeight: '1.4', verticalAlign: 'middle' }}>
@@ -375,7 +385,7 @@ const ACHIEVEMENTS = [
     tags: ['Data Science', 'datasets', 'AI']
   },
  {
-  icon: '📦',
+  icon: <ChromeLogo size={22} />,
   title: 'Chrome Extension Developer',
   loc: '3,451 Combined Installs',
   date: '2026',
@@ -386,7 +396,7 @@ const ACHIEVEMENTS = [
   tags: ['Manifest V3', 'Chrome API', 'Publishing', 'Product Development']
 },
   {
-    icon: '🚀',
+    icon: <Rocket size={22} color="#38bdf8" strokeWidth={1.9} />,
     title: 'Founder — RG Studio',
     loc: '5 Disciplines · 7+ Products',
     date: '2026',
@@ -397,7 +407,7 @@ const ACHIEVEMENTS = [
     tags: ['Leadership', 'Product Strategy', 'Studio', 'Local-First']
   },
   {
-    icon: '🎯',
+    icon: <Target size={22} color="#d4a843" strokeWidth={1.9} />,
     title: 'Vice President — Sponsorship',
     loc: 'College Technical Fest (ICON)',
     date: '2025',
@@ -408,7 +418,7 @@ const ACHIEVEMENTS = [
     tags: ['Sponsorship', 'Management', 'Leadership']
   },
   {
-    icon: '🤖',
+    icon: <Bot size={22} color="#e05b9a" strokeWidth={1.9} />,
     title: 'Event Manager — RoboRace',
     loc: 'College Technical Fest (ICON)',
     date: '2024',
@@ -419,7 +429,7 @@ const ACHIEVEMENTS = [
     tags: ['Robotics', 'Event Management', 'Operations']
   },
   {
-    icon: '👑',
+    icon: <Crown size={22} color="#ec4899" strokeWidth={1.9} />,
     title: 'Nagpur District Chess Qualifier',
     loc: 'Nagpur District Level',
     date: '2017',
@@ -430,7 +440,7 @@ const ACHIEVEMENTS = [
     tags: ['Logic', 'Excellence']
   },
   {
-    icon: '🏆',
+    icon: <Trophy size={22} color="#a855f7" strokeWidth={1.9} />,
     title: 'Inter-School Chess Champion',
     loc: 'Nagpur',
     date: '2016',

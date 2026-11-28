@@ -95,6 +95,7 @@ const PROJECTS = [
     outcome: 'Unified home for 7+ shipped products across Chrome Web Store, web games, and AI tools',
     tags: ['React', 'Vercel', 'Web Platform', 'UI/UX', 'Studio'],
     live: 'https://rg-studio-ecru.vercel.app/',
+    liveLabel: 'Visit Website',
   },
   {
     cat: 'aiml',
@@ -102,8 +103,8 @@ const PROJECTS = [
     type: 'Healthcare AI',
     title: 'Heart Disease Prediction',
     subtitle: 'ML-Powered Early Detection',
-    gradient: ['#3e0a15', '#5a0f1f'],
-    gradientBg: 'linear-gradient(135deg, #2a050c 0%, #3e0a15 50%, #5a0f1f 100%)',
+    gradient: ['#1f080d', '#ef4444'],
+    gradientBg: 'linear-gradient(135deg, #120609 0%, #450a14 45%, #881327 80%, #be123c 100%)',
     overview: 'A clinical decision-support system predicting cardiovascular disease risk using Gradient Boosting with a Flask backend — delivering near-zero-latency predictions.',
     bullets: [
       'Gradient Boosting model tuned for high precision and recall',
@@ -122,8 +123,8 @@ const PROJECTS = [
     type: 'Research AI',
     title: 'ML Algorithm Comparison',
     subtitle: 'Benchmarking Framework',
-    gradient: ['#006666', '#00cccc'],
-    gradientBg: 'linear-gradient(135deg, #001f1f 0%, #006666 50%, #00cccc 100%)',
+    gradient: ['#1e293b', '#ea580c'],
+    gradientBg: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 85%, #475569 100%)',
     overview: 'A comprehensive ML benchmarking framework that evaluates and visually compares multiple supervised and unsupervised algorithms across key performance metrics — helping pick the right model fast.',
     bullets: [
       'Side-by-side comparison of Accuracy, Precision, Recall, F1-Score',
@@ -163,8 +164,8 @@ const PROJECTS = [
     type: 'Full-Stack Data Science',
     title: 'VersusTech',
     subtitle: 'Device Recommendation Engine',
-    gradient: ['#4b3621', '#d2b48c'],
-    gradientBg: 'linear-gradient(135deg, #2c1e12 0%, #4b3621 50%, #d2b48c 100%)',
+    gradient: ['#18181b', '#71717a'],
+    gradientBg: 'linear-gradient(135deg, #09090b 0%, #18181b 45%, #27272a 80%, #3f3f46 100%)',
     overview: 'A full-stack device recommendation engine helping users compare and choose smartphones/laptops using a multi-layered weighted scoring algorithm.',
     bullets: [
       'Multi-layered filtering scoring devices on 12+ weighted parameters',
@@ -381,8 +382,9 @@ const PROJECTS = [
     type: 'AI Assistant · Python · FastAPI',
     title: 'AI Mail Assistant',
     subtitle: 'Local LLM-Powered Email & Messaging Automation',
-    gradient: ['#4a3d31', '#d1d1d1'],
-    gradientBg: 'linear-gradient(135deg, #4a3d31 0%, #6f5e4d 40%, #d1d1d1 100%)',
+    textColor: '#0f172a',
+    gradient: ['#f8fafc', '#e2e8f0'],
+    gradientBg: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 55%, #e2e8f0 100%)',
     overview: 'A powerful, privacy-first email and messaging assistant powered by Llama 3.1 via Ollama. Automatically classifies incoming messages and generates professional AI replies — fully local, zero cloud cost, with Gmail and WhatsApp integrations.',
     bullets: [
       'Smart Auto-Reply engine classifies messages as AUTO or HUMAN (needs attention)',
@@ -431,7 +433,7 @@ const PROJECTS = [
     title: 'Comic Books Dataset',
     subtitle: 'Global Comics 2000–2026',
     gradient: ['#1a1a2e', '#e94560'],
-    gradientBg: 'linear-gradient(135deg, #1a1a2e 0%, #1a1a2e 50%, #e94560 50%, #e94560 100%)',
+    gradientBg: 'linear-gradient(135deg, #0f1021 0%, #241638 45%, #6b1d3f 80%, #a82548 100%)',
     overview: 'The most comprehensive comic book dataset on Kaggle — 10,000 entries spanning Manga, Manhwa, Manhua, Marvel, DC, and European comics with 17 structured columns for analysis and ML.',
     bullets: [
       '10,000 comics across 26 years (2000–2026) with 17 analysis-ready columns',
@@ -450,8 +452,8 @@ const PROJECTS = [
     type: 'Data Science · Dataset Creation',
     title: 'Animation Movies Dataset',
     subtitle: '147 Years of Cinema (1878–2029)',
-    gradient: ['#0d1b2a', '#ffd700'],
-    gradientBg: 'linear-gradient(135deg, #0d1b2a 0%, #0d1b2a 50%, #ffd700 50%, #ffd700 100%)',
+    gradient: ['#0d1b2a', '#d97706'],
+    gradientBg: 'linear-gradient(135deg, #09131f 0%, #16263a 45%, #4a3512 80%, #85580a 100%)',
     overview: '25,390 animated films spanning 147 years of cinema history, enriched with 44 features via TMDB API — including Director, Voice Cast, Animation Style, MPAA Rating, and a custom Data Quality Score system.',
     bullets: [
       '25,390 films across 147 years (1878–2029) with 44 analysis-ready columns',
@@ -533,8 +535,8 @@ const PROJECTS = [
     type: 'Data Science · Dataset Creation',
     title: 'LLM Catalog Dataset',
     subtitle: 'Specs, Price & Performance of 229 AI Models',
-    gradient: ['#cbd5e1', '#0369a1'],
-    gradientBg: 'linear-gradient(135deg, #e2e8f0 0%, #e2e8f0 50%, #0284c7 50%, #0284c7 100%)',
+    gradient: ['#38bdf8', '#0284c7'],
+    gradientBg: 'linear-gradient(135deg, #f8fafc 0%, #e0f2fe 55%, #bae6fd 100%)',
     textColor: '#0f172a',
     overview: '229 large language models compared across 57 columns — covering specs, API pricing, hallucination rates, context windows, platform support, and capabilities. Hand-curated from official model cards and provider documentation across 40+ companies.',
     bullets: [
@@ -625,8 +627,8 @@ const PROJECTS = [
     type: 'Data Science · Dataset Creation',
     title: 'Ultimate Games Dataset',
     subtitle: '15,000 Games | 43 Features | 1979–2026',
-    gradient: ['#08040f', '#ff3c00'],
-    gradientBg: 'linear-gradient(135deg, #08040f 0%, #08040f 50%, #ff3c00 50%, #ffa500 100%)',
+    gradient: ['#1e1b4b', '#ea580c'],
+    gradientBg: 'linear-gradient(135deg, #08040f 0%, #1c1033 45%, #5c1c12 80%, #9a3412 100%)',
     overview: '15,000 video games catalogued across 43 columns — covering ratings, playtime, genres, art styles, platforms, store availability, and engagement metrics. Sourced and cleaned from community and critic data spanning nearly five decades of gaming history.',
     bullets: [
       '15,000 games from 1979–2026 across PC, console, and multi-platform ecosystems',
@@ -970,7 +972,7 @@ function ProjectModal({ project, onClose, index, onPrev, onNext }) {
               {project.live && (
                 <a href={project.live} target="_blank" rel="noreferrer"
                   className="pmodal-action-btn primary-btn" style={{ background: project.gradient ? project.gradient[1] : '#d4a843' }}>
-                  Live Demo ↗
+                  {project.liveLabel || 'Live Demo'} ↗
                 </a>
               )}
               {project.webstore && (
@@ -1079,7 +1081,7 @@ export default function Projects() {
       <div className="sec-label proj-sr proj-sr-d0">03 — Selected Work</div>
 
       <div className="proj-header-row proj-sr proj-sr-d1">
-        <h2 className="sec-h">🚀 <em>Projects</em></h2>
+        <h2 className="sec-h"><em>Projects</em></h2>
         <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, maxWidth: 340 }}>
           Showing {PROJECTS.length} curated systems — real pipelines solving real problems.
         </p>

@@ -108,7 +108,7 @@ export default function Skills() {
       <div className="sec-label">02 — Capabilities</div>
       <div className="skills-wrap">
         <div>
-          <h2 className="sec-h">⚡ Skills & <em>Technologies</em></h2>
+          <h2 className="sec-h">Skills & <em>Technologies</em></h2>
           <div style={{ marginTop: 26 }}>
             {BADGES.map(group => (
               <div className="badge-group" key={group.title}>
