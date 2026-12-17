@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import useAutoScroll from '../hooks/useAutoScroll';
 import { createPortal } from 'react-dom';
 
 /* ─── Scroll-reveal hook ─── */
@@ -78,24 +79,44 @@ const PROJECTS = [
   },
   {
     cat: 'web frontend',
-    image: '/images/proj-rg-studio.jpg',
+    image: '/images/proj-rg-studio.png',
     type: 'Studio Platform · React',
-    title: 'RG Studio',
-    subtitle: 'Software & Intelligence Architects',
+    title: 'Oudrin Studio',
+    subtitle: 'Consumer Apps, Extensions & AI Tools',
     gradient: ['#0f172a', '#0ea5e9'],
     gradientBg: 'linear-gradient(135deg, #0b132b 0%, #1c2541 50%, #3a506b 100%)',
-    overview: 'Official studio platform for RG Studio — a creative studio building thoughtful, local-first extensions, 60 FPS canvas games, focused apps, high-velocity websites, and private on-device AI tools.',
+    overview: 'Official studio platform for Oudrin Studio (formerly RG Studio) — a software studio building local-first Chrome extensions, 60 FPS HTML5 Canvas games, offline-first Android apps, high-velocity web platforms, and dual-engine AI tools.',
     bullets: [
-      'Showcases 5 core disciplines: Extensions, Games, Apps, Websites, and AI projects',
-      'Features 7+ shipped products including BalanceTab, TimeMark, Snow Run, Resume AI, GameValue, VaultCraft, and Growth Tracker',
-      'Built around four studio pillars: Curious, Lightweight, Local-First, and Relentless',
-      'Zero-bloat, privacy-first philosophy with sub-50ms extensions and 60 FPS web games',
+      'Showcases 5 core disciplines: Chrome Extensions, Web Games, Mobile Apps, Web Platforms, and AI Tools',
+      'Features 8 products: BalanceTab, TimeMark, Growth Tracker, VaultCraft, GameValue, Snow Run, Resume AI Analyzer, and SpendingLeft',
+      'Interactive product dossier pages with live capability explorers, multi-screen previews, and privacy breakdowns',
+      'Adaptive, mobile-first React architecture engineered for zero-bloat performance across phones, laptops, and desktops',
     ],
-    techDetails: 'Multi-page studio web platform hosted on Vercel featuring interactive discipline showcases, product detail pages, studio philosophy, and service capabilities.',
-    outcome: 'Unified home for 7+ shipped products across Chrome Web Store, web games, and AI tools',
-    tags: ['React', 'Vercel', 'Web Platform', 'UI/UX', 'Studio'],
+    techDetails: 'Multi-page React + Vite studio platform hosted on Vercel featuring an interactive 5-product hero slideshow, capability spotlight explorer, privacy-first store metadata, and responsive cross-device layouts.',
+    outcome: 'Unified home for 8 products across Chrome Web Store, HTML5 Canvas, Web AI, and Android',
+    tags: ['React', 'Vite', 'Vercel', 'Web Platform', 'UI/UX'],
     live: 'https://rg-studio-ecru.vercel.app/',
     liveLabel: 'Visit Website',
+  },
+  {
+    cat: 'app mobile',
+    image: '/images/proj-spendingleft.jpg',
+    type: 'Android App · Offline-First',
+    title: 'SpendingLeft',
+    logo: '/images/logos/spendingleft.png',
+    subtitle: 'Daily Safe-to-Spend & Salary Planner',
+    gradient: ['#0d3b42', '#eab308'],
+    gradientBg: 'linear-gradient(135deg, #071e22 0%, #0f363c 55%, #164e56 100%)',
+    overview: 'An offline-first Android personal finance app that turns your monthly salary, bills, and multi-account balances into one clear daily safe-to-spend allowance — built with zero cloud tracking.',
+    bullets: [
+      'Real-time daily spending limit ("You can spend today") calculated automatically from remaining balance and days left',
+      'Multi-account balance tracking & salary splitting across bank accounts, Slice, Airtel, and cash in hand',
+      'Quick extra & emergency spend logging alongside monthly income vs. bill progress tracking',
+      '10-step personalized onboarding with custom avatars, dark/light theme toggle, and 100% on-device storage',
+    ],
+    techDetails: 'Built as a standalone offline-first mobile application featuring persistent local storage, dynamic daily budget math, and a dark-teal & amber-gold UI.',
+    outcome: 'Offline-first daily budget & salary planner — releasing soon on the App Store',
+    tags: ['Android', 'Mobile App', 'Offline-First', 'UI/UX', 'FinTech'],
   },
   {
     cat: 'aiml',
@@ -204,6 +225,7 @@ const PROJECTS = [
     image: '/images/proj-snow-run.png',
     type: 'Game Development · React',
     title: 'Snow Run Game',
+    logo: '/images/logos/snow-run.png',
     subtitle: 'Multi-Level Browser Racing Game',
     gradient: ['#006994', '#a8e6f0'],
     gradientBg: 'linear-gradient(135deg, #001f2e 0%, #006994 45%, #a8e6f0 100%)',
@@ -268,6 +290,7 @@ const PROJECTS = [
   image: '/images/proj-yt-bookmark.png',
   type: 'Chrome Extension · Manifest V3',
   title: 'TimeMark ',
+  logo: '/images/logos/timemark.png',
   subtitle: 'Video Timestamp Bookmarks',
   gradient: ['#8b0000', '#FF0000'],
   gradientBg: 'linear-gradient(135deg, #3a0000 0%, #8b0000 50%, #FF0000 100%)',
@@ -276,7 +299,7 @@ const PROJECTS = [
     'A Chrome extension named TimeMark that lets you bookmark exact timestamps in any YouTube video and jump back to them instantly — with a pink in-player button, toast confirmations, and a full popup panel.',
 
   bullets: [
-    '📈 Chrome Web Store: Version 2.0.1 • 786 installs • 27 users • 5.0 ★ Rating • 2.5% uninstall rate',
+    '📈 Chrome Web Store: Version 2.0.1 • 1,540 installs • 27 users • 5.0 ★ Rating • 1.7% uninstall rate',
     '🌍 Top regions: Romania (52%), followed by USA (40%)',
     'Pink bookmark button (#e91e63) injected directly into YouTube player controls with green flash feedback on save',
     'Toast notification confirms each save with timestamp — warns on duplicates or missing video',
@@ -291,7 +314,7 @@ const PROJECTS = [
     'Built with Manifest V3. content.js reads video.currentTime directly from the DOM and injects the bookmark button into .ytp-right-controls. chrome.scripting.executeScript is used by popup.js to seek the video by setting currentTime on the active tab. MutationObserver tracks URL changes for SPA re-injection. Bookmarks stored as a flat array keyed by ytbm_all, filtered client-side by videoId.',
 
   outcome:
-    'Published on Chrome Web Store — Version 2.0.1, 786 installs, 27 users and a 5.0 ★ rating, with an international audience led by Romania (52%) and USA (40%).',
+    'Published on Chrome Web Store — Version 2.0.1, 1,540 installs, 27 users and a 5.0 ★ rating, with an international audience led by Romania (52%) and USA (40%).',
 
   tags: [
     'Chrome Extension',
@@ -406,6 +429,7 @@ const PROJECTS = [
     image: '/images/proj-resumeai.png',
     type: 'AI Tool · React · Groq · Ollama',
     title: 'ResumeAI',
+    logo: '/images/logos/resume-ai.png',
     subtitle: 'Premium ATS Resume Analyzer',
     gradient: ['#0f2027', '#1a6b4a'],
     gradientBg: 'linear-gradient(135deg, #0f2027 0%, #1a6b4a 50%, #2ecc71 100%)',
@@ -472,6 +496,7 @@ const PROJECTS = [
   image: '/images/proj-balancetab.png',
   type: 'Chrome Extension · Manifest V3',
   title: 'BalanceTab',
+  logo: '/images/logos/balancetab.png',
   subtitle: 'Gamer + Office New Tab Dashboard',
   gradient: ['#1a1a1a', '#555555'],
   gradientBg: 'linear-gradient(135deg, #000000 0%, #1a1a1a 45%, #444444 100%)',
@@ -479,7 +504,7 @@ const PROJECTS = [
   overview: 'A fully custom Chrome new tab replacement that fuses a gamer aesthetic with a productivity dashboard — live clock, real-time weather, smart multi-engine search, 7 built-in mini-games, AI quick links, recent tabs, and a local notebook.',
 
   bullets: [
-    '📈 Chrome Web Store: Version 2.11.1 • 819 installs • 51 users • 5.0 ★ Rating • 4.5% uninstall rate',
+    '📈 Chrome Web Store: Version 2.11.1 • 1,580 installs • 51 users • 5.0 ★ Rating • 2.5% uninstall rate',
     '🌍 Top regions: Romania (49%), followed by USA (37%)',
     'Replaces new tab with a sleek Orbitron-font dashboard with animated Yin-Yang background',
     'Live clock with real-time weather via Open-Meteo API + browser geolocation',
@@ -493,7 +518,7 @@ const PROJECTS = [
 
   techDetails: 'Built with Manifest V3. Weather from Open-Meteo API via browser geolocation. Recent tabs via chrome.sessions + chrome.tabs APIs. All 7 games on HTML5 Canvas with pure JS game loops. Settings and notebook persisted in chrome.storage.local. Zero dependencies — no npm, no bundler, single HTML + JS file.',
 
-  outcome: 'Published on Chrome Web Store — Version 2.11.1, 819 installs, 51 users and a 5.0 ★ rating, with Romania (49%) and USA (37%) leading its audience.',
+  outcome: 'Published on Chrome Web Store — Version 2.11.1, 1,580 installs, 51 users and a 5.0 ★ rating, with Romania (49%) and USA (37%) leading its audience.',
 
   tags: [
     'Chrome Extension',
@@ -557,6 +582,7 @@ const PROJECTS = [
   image: '/images/proj-growth-tracker.png',
   type: 'Chrome Extension · Manifest V3',
   title: 'Growth Tracker',
+  logo: '/images/logos/growth-tracker.png',
   subtitle: 'Productivity Tree',
   gradient: ['#1e3a0f', '#8db660'],
   gradientBg: 'linear-gradient(135deg, #0a1f05 0%, #1e3a0f 50%, #4a7c2f 100%)',
@@ -565,7 +591,7 @@ const PROJECTS = [
     'A Chrome extension that tracks real browsing behavior all day and grows a live SVG tree based on actual productivity — not just a timer. Includes site blocking, Pomodoro mode, 15 achievements, 4 tree themes, weekly stats, and a full task manager. 100% local, zero accounts.',
 
   bullets: [
-    '📈 Chrome Web Store: Version 2.8.0 • 740 installs • 16 users • 1.2% uninstall rate',
+    '📈 Chrome Web Store: Version 2.8.0 • ~1,500 installs • 16 users • 0.8% uninstall rate',
     '🌍 Top regions: Romania (55%), followed by USA (39%)',
     '🗣️ Language distribution: English (US) (74%) and English (UK) (13%)',
     '💻 Platform distribution: ChromeOS (31%), Windows (6%), macOS and other operating systems',
@@ -582,7 +608,7 @@ const PROJECTS = [
     'Built with Manifest V3. background.js service worker handles all tracking via chrome.tabs and chrome.idle APIs, with a 1-minute alarm for periodic updates and midnight reset. Site blocking uses chrome.declarativeNetRequest dynamic rules — enabled on focus start, removed on stop. Pomodoro state machine lives in the service worker with chrome.notifications for interval alerts. customDomains synced via chrome.storage.onChanged listener. Four SVG tree renderers (createCoconutTree, createCactusTree, createSakuraTree, createMidnightTree) in tree.js with productivity-driven animations. Achievement engine in calculateAchievements() reads historyLog, targetHistory, and visitHistory.',
 
   outcome:
-    'Published on Chrome Web Store — Version 2.8.0, 740 installs and 16 users, with an international audience led by Romania (55%) and USA (39%).',
+    'Published on Chrome Web Store — Version 2.8.0, ~1,500 installs and 16 users, with an international audience led by Romania (55%) and USA (39%).',
 
   tags: [
     'Chrome Extension',
@@ -761,6 +787,7 @@ const PROJECTS = [
   image: '/images/proj-vaultcraft.png',
   type: 'Chrome Extension · Manifest V3',
   title: 'VaultCraft',
+  logo: '/images/logos/vaultcraft.png',
   subtitle: 'Smart Inventory & Price Vault',
 
   textColor: '#2c1810',
@@ -771,7 +798,7 @@ const PROJECTS = [
     'A Chrome extension to organize what you own, track prices across stores, and plan monthly purchases — all stored locally with zero accounts.',
 
   bullets: [
-    '📈 Chrome Web Store: Version 1.2.1 • 559 installs • 5 users • 5.0 ★ rating • 0.2% uninstall rate',
+    '📈 Chrome Web Store: Version 1.2.1 • 1,310 installs • 5 users • 5.0 ★ rating • 0.1% uninstall rate',
     '🌍 Top regions: Romania (73%), followed by USA (23%)',
     '🗣️ Language distribution: English (US) (71%) and English (UK) (29%)',
     '💻 Platform distribution: ChromeOS (17%), Windows and other operating systems (80%)',
@@ -788,7 +815,7 @@ const PROJECTS = [
     'Built with Manifest V3. Storage abstracted into storage.js with chrome.storage.local. Background service worker uses chrome.alarms for periodic price sync. Optional permissions (tabs, scripting, host_permissions) requested at runtime only when price comparison is triggered — minimal footprint by default.',
 
   outcome:
-    'Published on Chrome Web Store — Version 1.2.1, 559 installs, 5 users and a 5.0 ★ rating, with 73% of its regional audience from Romania.',
+    'Published on Chrome Web Store — Version 1.2.1, 1,310 installs, 5 users and a 5.0 ★ rating, with 73% of its regional audience from Romania.',
 
   tags: [
     'Chrome Extension',
@@ -808,6 +835,7 @@ const PROJECTS = [
   image: '/images/proj-gamevalue.png',
   type: 'Chrome Extension · Manifest V3',
   title: 'GameValue ',
+  logo: '/images/logos/gamevalue.png',
   subtitle: 'Steam Deal & Price Tracker',
 
   gradient: ['#1a1400', '#FFB000'],
@@ -817,7 +845,7 @@ const PROJECTS = [
     'A Chrome extension that finds Steam deals using real price history and gives a buy-vs-wait score — plus wishlist alerts and AI recommendations via a hosted backend.',
 
   bullets: [
-    '📈 Chrome Web Store: Version 1.1.1 • 547 installs • 6 users • 5.0 ★ rating • 0.4% uninstall rate',
+    '📈 Chrome Web Store: Version 1.1.1 • ~1,300 installs • 6 users • 5.0 ★ rating • 0.2% uninstall rate',
     '🌍 Top regions: Romania (74%), followed by USA (21%)',
     '🗣️ Language distribution: English (US) (50%), German (17%) and Russian (17%)',
     '💻 Platform distribution: ChromeOS (16%), Windows and other operating systems (82%)',
@@ -833,7 +861,7 @@ const PROJECTS = [
     'Built with Manifest V3. Frontend in popup.html + app.js with dock-style tab navigation. Backend proxy on Render (steamradar.onrender.com) holds Groq and Steam API keys — no secrets in extension. chrome.alarms drives periodic wishlist checks. chrome.notifications fires deal alerts. Fetch wrapper handles cold-start delays (3s slow threshold, 60s abort timeout) with user-friendly messaging.',
 
   outcome:
-    'Published on Chrome Web Store — Version 1.1.1, 547 installs, 6 users and 5.0 ★ rating, with Romania accounting for 74% of its regional audience.',
+    'Published on Chrome Web Store — Version 1.1.1, ~1,300 installs, 6 users and 5.0 ★ rating, with Romania accounting for 74% of its regional audience.',
 
   tags: [
     'Chrome Extension',
@@ -854,7 +882,8 @@ const PROJECTS = [
 
 const BEST_TITLES = new Set([
   'Personal Portfolio',
-  'RG Studio',
+  'Oudrin Studio',
+  'SpendingLeft',
   'Attendance-system',
   'ResumeAI',
   'ASL Recognition',
@@ -866,13 +895,14 @@ const BEST_TITLES = new Set([
   'Github-Reposcan',
 ]);
 
-const TABS = ['best', 'all', 'live', 'aiml', 'web', 'hardware', 'dataset', 'chrome', 'freelancer'];
+const TABS = ['best', 'all', 'live', 'aiml', 'web', 'app', 'hardware', 'dataset', 'chrome', 'freelancer'];
 const TABS_LABELS = {
   best: '⭐ Best',
   all: 'All',
   live: 'Live / Launched',
   aiml: 'AI / ML',
   web: 'Web & Game',
+  app: 'Mobile Apps',
   hardware: 'Hardware',
   dataset: 'Datasets',
   chrome: 'Chrome Ext',
@@ -909,6 +939,7 @@ function ProjectModal({ project, onClose, index, onPrev, onNext }) {
           <div className="pmodal-left-content">
             <div className="pmodal-left-num">{index !== undefined ? String(index + 1).padStart(2, '0') : '01'}</div>
             <div className="pmodal-left-cat">{project.cat ? project.cat.toUpperCase() : 'PROJECT'}</div>
+            {project.logo && <img src={project.logo} alt="" className="pmodal-logo" />}
             <h2 className="pmodal-left-title">{project.title}</h2>
             <p className="pmodal-left-sub">{project.subtitle}</p>
 
@@ -1024,6 +1055,8 @@ export default function Projects() {
   const scrollRef = useRef(null);
   const progressRef = useRef(null);
   const sectionRef = useScrollReveal('.proj-sr');
+  // auto-advance; restart when the filter changes the card list, stop while a project is open
+  useAutoScroll(scrollRef, 5000, { enabled: !selected, deps: [filter] });
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
@@ -1146,7 +1179,10 @@ export default function Projects() {
                   {p.cat.includes('chrome') && <ChromeIcon size={20} margin={0} />}
                   {p.type}
                 </div>
-                <h3 className="pcard-title" style={{ color: p.textColor ? p.textColor : 'inherit' }}>{p.title}</h3>
+                <h3 className="pcard-title" style={{ color: p.textColor ? p.textColor : 'inherit' }}>
+                  {p.logo && <img src={p.logo} alt="" className="pcard-logo" loading="lazy" />}
+                  {p.title}
+                </h3>
                 <p className="pcard-sub" style={{ color: p.textColor ? p.textColor : 'inherit' }}>{p.subtitle}</p>
               </div>
               <div className="pcard-img-stage">

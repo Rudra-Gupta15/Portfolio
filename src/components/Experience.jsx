@@ -1,4 +1,5 @@
 import { useRef, useEffect } from 'react';
+import useAutoScroll from '../hooks/useAutoScroll';
 
 const TIMELINE = [
   /* {
@@ -33,13 +34,13 @@ const TIMELINE = [
   {
     date: 'Current',
     role: 'Founder & Software Architect',
-    org: 'RG Studio · Independent',
+    org: 'Oudrin Studio · Independent',
     type: 'self',
     accent: '#38bdf8',
-    desc: 'Founded RG Studio — a creative software studio building thoughtful, local-first extensions, 60 FPS canvas games, focused apps, websites, and private on-device AI tools.',
+    desc: 'Founded Oudrin Studio — a software studio building local-first Chrome extensions, 60 FPS HTML5 Canvas games, offline-first Android apps, high-velocity web platforms, and dual-engine AI tools.',
     bullets: [
-      'Shipping products across 5 disciplines: Extensions, Games, Apps, Websites, and AI projects.',
-      'Built and launched 7+ products including BalanceTab, TimeMark, Snow Run, Resume AI, GameValue, VaultCraft, and Growth Tracker.',
+      'Shipping products across 5 disciplines: Chrome Extensions, Web Games, Mobile Apps, Web Platforms, and AI Tools.',
+      'Built and launched 8 products: BalanceTab, TimeMark, Growth Tracker, VaultCraft, GameValue, Snow Run, Resume AI Analyzer, and SpendingLeft.',
       'Engineered around local-first privacy, zero telemetry, sub-50ms execution, and 60 FPS gameplay.',
     ],
     chips: ['React', 'Manifest V3', 'Canvas Games', 'Local-First AI', 'Product Design'],
@@ -54,7 +55,7 @@ const TIMELINE = [
   type: 'self',
   accent: '#34c4e8',
 
-  desc: 'Independently building, publishing and maintaining browser extensions used by an international audience — with 3,451 total installs across five published products.',
+  desc: 'Independently building, publishing and maintaining browser extensions used by an international audience — with 7,230+ total installs across five published products.',
 
   bullets: [
     'Built 5 Chrome extensions: BalanceTab (productivity dashboard), TimeMark (YouTube bookmarks), Growth Tracker (productivity tracking), VaultCraft (inventory management) and GameValue (Steam deal tracking).',
@@ -157,6 +158,7 @@ const TYPE_BADGE = {
 
 export default function Experience() {
   const scrollRef = useRef(null);
+  useAutoScroll(scrollRef, 5000);
   const sectionRef = useRef(null);
 
   // Scroll-reveal: each card fades + slides up when section enters viewport
@@ -331,12 +333,14 @@ export default function Experience() {
         /* ─── Card ─── */
         .htl-card {
           width: 100%;
-          height: 420px; /* Adjusted height for tighter fit */
-          border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
-          border-radius: 14px;
-          padding: 18px;
-          background: rgba(255,255,255,0.025);
-          backdrop-filter: blur(6px);
+          min-height: 430px;
+          flex: 1;
+          border: 1px solid color-mix(in srgb, var(--accent) 26%, rgba(255,255,255,0.08));
+          border-radius: 18px;
+          padding: 20px;
+          background: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(25, 55, 105, 0.22) 100%);
+          backdrop-filter: blur(4px);
+          box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
           display: flex;
           flex-direction: column;
           gap: 10px;
@@ -381,12 +385,14 @@ export default function Experience() {
           line-height: 1.4;
         }
         .htl-type-badge {
-          font-size: 0.6rem;
+          font-size: 0.62rem;
           font-weight: 700;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          padding: 3px 9px;
-          border-radius: 20px;
+          padding: 4px 10px;
+          border-radius: 6px;
+          background: rgba(255, 255, 255, 0.06) !important;
+          border: 1px solid color-mix(in srgb, currentColor 55%, transparent) !important;
           white-space: nowrap;
           flex-shrink: 0;
         }
@@ -426,15 +432,26 @@ export default function Experience() {
           padding-top: 8px;
         }
         .htl-chip {
-          font-size: 0.62rem;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 0.65rem;
           font-weight: 600;
-          letter-spacing: 0.05em;
+          letter-spacing: 0.06em;
           text-transform: uppercase;
-          padding: 3px 9px;
-          border-radius: 20px;
-          border: 1px solid rgba(255,255,255,0.12);
-          color: rgba(255,255,255,0.48);
-          background: rgba(255,255,255,0.04);
+          padding: 2px 6px 2px 0;
+          border: none;
+          background: transparent;
+          color: #cbd5e1;
+        }
+        .htl-chip::before {
+          content: '';
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: var(--accent, #d4a843);
+          box-shadow: 0 0 8px color-mix(in srgb, var(--accent, #d4a843) 65%, transparent);
+          flex-shrink: 0;
         }
 
         /* ─── Progress bar ─── */

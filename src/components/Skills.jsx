@@ -9,7 +9,7 @@ const SKILLS = [
 ];
 
 const BADGES = [
-  { title: '💻 Programming Languages', items: [
+  { title: 'Programming Languages', items: [
     { label: 'Python', bg: '#3572A5', icon: 'https://cdn.simpleicons.org/python/ffffff' },
     { label: 'C', bg: '#555', border: '#777' },
     { label: 'C++', bg: '#00599C', icon: 'https://cdn.simpleicons.org/cplusplus/ffffff' },
@@ -19,19 +19,19 @@ const BADGES = [
     { label: 'JS', bg: '#f7df1e', color: '#000', icon: 'https://cdn.simpleicons.org/javascript/000000' },
     { label: 'SQL', bg: '#336791', icon: 'https://cdn.simpleicons.org/postgresql/ffffff' },
   ]},
-  { title: '🤖 AI & Computer Vision', items: [
+  { title: 'AI & Computer Vision', items: [
     { label: 'TensorFlow', bg: '#FF6F00', icon: 'https://cdn.simpleicons.org/tensorflow/ffffff' },
     { label: 'OpenCV', bg: '#5C3EE8', icon: 'https://cdn.simpleicons.org/opencv/ffffff' },
     { label: 'Keras', bg: '#D00000' },
     { label: 'NumPy', bg: '#013243', icon: 'https://cdn.simpleicons.org/numpy/ffffff' },
     { label: 'Pandas', bg: '#150458', icon: 'https://cdn.simpleicons.org/pandas/ffffff' },
-    { label: '⚡ YOLOv8', bg: '#00bcd4', color: '#000' },
+    { label: 'YOLOv8', bg: '#00bcd4', color: '#000' },
     { label: 'PyTorch', bg: '#EE4C2C', icon: 'https://cdn.simpleicons.org/pytorch/ffffff' },
-    { label: '🤖 LLM', bg: '#a855f7' },
+    { label: 'LLM', bg: '#a855f7' },
     { label: 'NLP', bg: '#4da8e8' },
     { label: 'Prompt Eng.', bg: '#d4a843', color: '#000' },
   ]},
-  { title: '🌐 Web & Backend', items: [
+  { title: 'Web & Backend', items: [
     { label: 'Flask', bg: '#222', border: '#555', icon: 'https://cdn.simpleicons.org/flask/ffffff' },
     { label: 'Tkinter', bg: '#f5c518', color: '#000' },
     { label: 'MySQL', bg: '#00758F', icon: 'https://cdn.simpleicons.org/mysql/ffffff' },
@@ -39,7 +39,13 @@ const BADGES = [
     { label: 'React', bg: '#61dafb', color: '#000', icon: 'https://cdn.simpleicons.org/react/000000' },
     { label: 'Node.js', bg: '#339933', icon: 'https://cdn.simpleicons.org/nodedotjs/ffffff' },
   ]},
-  { title: '⚙️ Tools & Platforms', items: [
+  { title: 'Mobile Development', items: [
+    { label: 'Android', bg: '#3DDC84', color: '#000', icon: 'https://cdn.simpleicons.org/android/000000' },
+    { label: 'React Native', bg: '#20232a', border: '#61dafb', color: '#61dafb', icon: 'https://cdn.simpleicons.org/react/61dafb' },
+    { label: 'Expo', bg: '#111111', border: '#444', icon: 'https://cdn.simpleicons.org/expo/ffffff' },
+    { label: 'App Store', bg: '#0f363c', border: '#eab308', color: '#fde047' },
+  ]},
+  { title: 'Tools & Platforms', items: [
     { label: 'Git', bg: '#F05032', icon: 'https://cdn.simpleicons.org/git/ffffff' },
     { label: 'GitHub', bg: '#222', border: '#555', icon: 'https://cdn.simpleicons.org/github/ffffff' },
     { label: 'VS Code', bg: '#007ACC', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg' },

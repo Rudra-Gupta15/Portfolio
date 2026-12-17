@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
+import useAutoScroll from '../hooks/useAutoScroll';
 import { createPortal } from 'react-dom';
 import { Target, Bot, Crown, Trophy, Rocket, BarChart3 } from 'lucide-react';
 
@@ -387,9 +388,9 @@ const ACHIEVEMENTS = [
  {
   icon: <ChromeLogo size={22} />,
   title: 'Chrome Extension Developer',
-  loc: '3,451 Combined Installs',
+  loc: '7,230+ Combined Installs',
   date: '2026',
-  sub: 'Designed, built, and launched 5 browser extensions on the Chrome Web Store (BalanceTab, TimeMark, Growth Tracker, VaultCraft, and GameValue) using Manifest V3, reaching 3,451 combined installs.',
+  sub: 'Designed, built, and launched 5 browser extensions on the Chrome Web Store (BalanceTab, TimeMark, Growth Tracker, VaultCraft, and GameValue) using Manifest V3, reaching 7,230+ combined installs.',
   accent: '#10b981',
   accentRgb: '16,185,129',
   badge: 'Extensions',
@@ -397,10 +398,10 @@ const ACHIEVEMENTS = [
 },
   {
     icon: <Rocket size={22} color="#38bdf8" strokeWidth={1.9} />,
-    title: 'Founder — RG Studio',
-    loc: '5 Disciplines · 7+ Products',
+    title: 'Founder — Oudrin Studio',
+    loc: '5 Disciplines · 8 Products',
     date: '2026',
-    sub: 'Founded an independent software studio building zero-bloat, local-first extensions, 60 FPS canvas games, apps, websites, and private on-device AI tools.',
+    sub: 'Founded an independent software studio building zero-bloat, local-first Chrome extensions, 60 FPS HTML5 Canvas games, offline-first Android apps, websites, and dual-engine AI tools.',
     accent: '#38bdf8',
     accentRgb: '56,189,248',
     badge: 'Founder',
@@ -493,7 +494,7 @@ function CertModal({ cert, onClose }) {
             <span className="cert-modal-date">📅 {cert.date}</span>
             <span
               className="cert-modal-badge"
-              style={{ background: `${cert.accent}22`, border: `1px solid ${cert.accent}55`, color: cert.accent }}
+              style={{ '--acc': cert.accent }}
             >{cert.badge}</span>
           </div>
         </div>
@@ -509,13 +510,13 @@ function CertModal({ cert, onClose }) {
               <span
                 key={t}
                 className="cert-modal-tag"
-                style={{ background: `${cert.accent}15`, border: `1px solid ${cert.accent}35`, color: cert.accent }}
+                style={{ '--acc': cert.accent }}
               >{t}</span>
             ))}
           </div>
           {cert.verifyUrl && (
-            <a href={cert.verifyUrl} target="_blank" rel="noreferrer" className="cert-modal-verify" style={{ background: cert.accent }}>
-              Verify Certificate ↗
+            <a href={cert.verifyUrl} target="_blank" rel="noreferrer" className="cert-modal-verify" style={{ '--acc': cert.accent }}>
+              Verify Certificate <span className="cert-modal-verify-arrow">↗</span>
             </a>
           )}
         </div>
@@ -531,6 +532,7 @@ function CertModal({ cert, onClose }) {
 export function Publications() {
   const sectionRef = useScrollReveal('.sr-item');
   const scrollRef = useRef(null);
+  useAutoScroll(scrollRef, 5000);
   const progressRef = useRef(null);
   const [canScroll, setCanScroll] = useState({ left: false, right: true });
 
@@ -562,7 +564,7 @@ export function Publications() {
         <div>
           <h2 className="sec-h sr-item sr-d1" style={{ marginBottom: 6 }}>Published <em>Work</em></h2>
           <div className="cert-scroll-hint sr-item sr-d2" style={{ marginTop: 8 }}>
-            <span>Showing 9 published works — 679+ total installs · 58 active users across 5 extensions</span>
+            <span>Showing 9 published works — 7,230+ total installs · 58 active users across 5 extensions</span>
           </div>
           <div className="cert-scroll-hint sr-item sr-d2">
             <span>scroll or drag to explore</span>
@@ -583,6 +585,14 @@ export function Publications() {
                 <div className="pub-img-frame">
                   <img src="/images/cert-ieee-icetems.jpeg" alt="IEEE Certificate" className="pub-cert-img" />
                 </div>
+                <a
+                  href="https://ieeexplore.ieee.org/document/11469377"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pub-link"
+                >
+                  View IEEE Paper ↗
+                </a>
               </div>
               <div className="pub-card-right">
                 <div className="pub-badge-row">
@@ -602,14 +612,6 @@ export function Publications() {
                   {['Machine Learning', 'Computer Vision', 'Sign Language', 'IEEE'].map(t => (
                     <span key={t} className="pub-tag">{t}</span>
                   ))}
-                  <a
-                    href="https://ieeexplore.ieee.org/document/11469377"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pub-link"
-                  >
-                    View IEEE Paper ↗
-                  </a>
                 </div>
               </div>
             </div>
@@ -624,6 +626,14 @@ export function Publications() {
                     className="pub-cert-img"
                   />
                 </div>
+                <a
+                  href="https://www.convosecai.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pub-link"
+                >
+                  Visit Website ↗
+                </a>
               </div>
 
               <div className="pub-card-right">
@@ -666,14 +676,6 @@ export function Publications() {
                     </span>
                   ))}
 
-                  <a
-                    href="https://www.convosecai.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pub-link"
-                  >
-                    Visit Website ↗
-                  </a>
                 </div>
               </div>
             </div>
@@ -688,6 +690,14 @@ export function Publications() {
                     className="pub-cert-img"
                   />
                 </div>
+                <a
+                  href="https://www.perfionixai.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pub-link"
+                >
+                  Visit Website ↗
+                </a>
               </div>
 
               <div className="pub-card-right">
@@ -730,28 +740,28 @@ export function Publications() {
                     </span>
                   ))}
 
-                  <a
-                    href="https://www.perfionixai.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pub-link"
-                  >
-                    Visit Website ↗
-                  </a>
                 </div>
               </div>
             </div>
 
-            {/* RG Studio Official Platform */}
+            {/* Oudrin Studio Official Platform */}
             <div className="pub-card sr-item sr-d4">
               <div className="pub-card-left">
                 <div className="pub-img-frame">
                   <img
-                    src="/images/proj-rg-studio.jpg"
-                    alt="RG Studio Platform"
+                    src="/images/proj-rg-studio.png"
+                    alt="Oudrin Studio Platform"
                     className="pub-cert-img"
                   />
                 </div>
+                <a
+                  href="https://rg-studio-ecru.vercel.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pub-link"
+                >
+                  Visit Studio ↗
+                </a>
               </div>
 
               <div className="pub-card-right">
@@ -762,22 +772,22 @@ export function Publications() {
                 </div>
 
                 <h3 className="pub-title">
-                  RG Studio — Software &amp; Intelligence Architects
+                  Oudrin Studio — Consumer Apps, Extensions &amp; AI Tools
                 </h3>
 
                 <div className="pub-conf">
                   Independent Creative Studio —{" "}
-                  <strong>Extensions, Games, Apps, Websites &amp; AI</strong>
+                  <strong>Extensions, Games, Mobile Apps, Web &amp; AI</strong>
                 </div>
 
                 <div className="pub-meta">
                   <span>🌐 rg-studio-ecru.vercel.app</span>
                   <span>📍 Nagpur, India</span>
-                  <span>⚡ 5 Disciplines · 7+ Products</span>
+                  <span>⚡ 5 Disciplines · 8 Products</span>
                 </div>
 
                 <p className="pub-desc">
-                  Official platform for RG Studio, founded by Rudra Gupta to build useful, local-first, zero-bloat digital tools. Showcases 7+ shipped products across Chrome extensions, 60 FPS canvas games, focused apps, high-velocity websites, and private on-device AI tools.
+                  Official platform for Oudrin Studio (formerly RG Studio), founded by Rudra Gupta to build useful, local-first, zero-bloat digital tools. Showcases 8 shipped products across Chrome extensions, 60 FPS HTML5 Canvas games, offline-first Android apps, high-velocity websites, and dual-engine AI tools.
                 </p>
 
                 <div className="pub-tags">
@@ -794,14 +804,6 @@ export function Publications() {
                     </span>
                   ))}
 
-                  <a
-                    href="https://rg-studio-ecru.vercel.app/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pub-link"
-                  >
-                    Visit Studio ↗
-                  </a>
                 </div>
               </div>
             </div>
@@ -812,6 +814,14 @@ export function Publications() {
                 <div className="pub-img-frame">
                   <img src="/images/proj-balancetab.png" alt="BalanceTab Extension" className="pub-cert-img" />
                 </div>
+                <a
+                  href="https://chromewebstore.google.com/detail/balancetab-%E2%80%94-gamer-+-offi/nglnanlbnedkffjgncmokibcliabkpki"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pub-link"
+                >
+                  View Extension ↗
+                </a>
               </div>
               <div className="pub-card-right">
                 <div className="pub-badge-row">
@@ -826,7 +836,7 @@ export function Publications() {
                 <span>📅 25 March 2026</span>
                 <span>📦 Chrome Web Store (v2.11.1)</span>
                 <span>👤 51 Users</span>
-                <span>📥 819 Installs</span>
+                <span>📥 1,580 Installs</span>
                 <span>⭐ 5.0/5 Rating</span>
                 <span>🇷🇴 49% Romania · 🇺🇸 37% USA</span>
                 <span>💻 ChromeOS 30% · Windows 13%</span>
@@ -838,14 +848,6 @@ export function Publications() {
                   {['Manifest V3', 'Canvas API', 'Open-Meteo API', 'Pure JS', 'Performance'].map(t => (
                     <span key={t} className="pub-tag">{t}</span>
                   ))}
-                  <a
-                    href="https://chromewebstore.google.com/detail/balancetab-%E2%80%94-gamer-+-offi/nglnanlbnedkffjgncmokibcliabkpki"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pub-link"
-                  >
-                    View Extension ↗
-                  </a>
                 </div>
               </div>
             </div>
@@ -856,6 +858,14 @@ export function Publications() {
                 <div className="pub-img-frame">
                   <img src="/images/proj-yt-bookmark.png" alt="TimeMark Extension" className="pub-cert-img" />
                 </div>
+                <a
+                  href="https://chromewebstore.google.com/detail/timemark-%E2%80%94-video-timestam/kdpmjbeocligojphcnadcjobbpbkkbea"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pub-link"
+                >
+                  View Extension ↗
+                </a>
               </div>
               <div className="pub-card-right">
                 <div className="pub-badge-row">
@@ -870,7 +880,7 @@ export function Publications() {
                 <span>📅 24 March 2026</span>
                 <span>📦 Chrome Web Store (v2.0.1)</span>
                 <span>👤 27 Users</span>
-                <span>📥 786 Installs</span>
+                <span>📥 1,540 Installs</span>
                 <span>⭐ 5.0/5 Rating</span>
                 <span>📉 2.5% Uninstall Rate</span>
                 <span>🇷🇴 52% Romania · 🇺🇸 40% USA</span>
@@ -882,14 +892,6 @@ export function Publications() {
                   {['Manifest V3', 'JavaScript', 'MutationObserver', 'Content Scripts', 'Storage API'].map(t => (
                     <span key={t} className="pub-tag">{t}</span>
                   ))}
-                  <a
-                    href="https://chromewebstore.google.com/detail/timemark-%E2%80%94-video-timestam/kdpmjbeocligojphcnadcjobbpbkkbea"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pub-link"
-                  >
-                    View Extension ↗
-                  </a>
                 </div>
               </div>
             </div>
@@ -900,6 +902,14 @@ export function Publications() {
                 <div className="pub-img-frame">
                   <img src="/images/proj-growth-tracker.png" alt="Growth Tracker Extension" className="pub-cert-img" />
                 </div>
+                <a
+                  href="https://chromewebstore.google.com/detail/growth-tracker-productivi/npdkgjbiebohlhaielkmojlaailppjoo?hl=en-US&utm_source=ext_sidebar"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pub-link"
+                >
+                  View Extension ↗
+                </a>
               </div>
               <div className="pub-card-right">
                 <div className="pub-badge-row">
@@ -914,7 +924,7 @@ export function Publications() {
                 <span>📅 10 April 2026</span>
                 <span>📦 Chrome Web Store (v2.8.0)</span>
                 <span>👤 16 Users</span>
-                <span>📥 740 Installs</span>
+                <span>📥 ~1,500 Installs</span>
                 <span>🇷🇴 55% Romania · 🇺🇸 39% USA</span>
                 <span>💻 ChromeOS 31% · Windows 6%</span>
                 </div>
@@ -925,14 +935,6 @@ export function Publications() {
                   {['Manifest V3', 'declarativeNetRequest', 'SVG Animation', 'Chrome Storage API', 'Pomodoro', 'Pure JS'].map(t => (
                     <span key={t} className="pub-tag">{t}</span>
                   ))}
-                  <a
-                    href="https://chromewebstore.google.com/detail/growth-tracker-productivi/npdkgjbiebohlhaielkmojlaailppjoo?hl=en-US&utm_source=ext_sidebar"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pub-link"
-                  >
-                    View Extension ↗
-                  </a>
                 </div>
               </div>
             </div>
@@ -943,6 +945,14 @@ export function Publications() {
                 <div className="pub-img-frame">
                   <img src="/images/proj-vaultcraft.png" alt="VaultCraft Extension" className="pub-cert-img" />
                 </div>
+                <a
+                  href="https://chromewebstore.google.com/detail/vaultcraft-smart-inventor/aeadbbachelnncoamakagcidapdenglb"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pub-link"
+                >
+                  View Extension ↗
+                </a>
               </div>
               <div className="pub-card-right">
                 <div className="pub-badge-row">
@@ -957,9 +967,8 @@ export function Publications() {
                 <span>📅 August 2026</span>
                 <span>📦 Chrome Web Store (v1.2.1)</span>
                 <span>👤 5 Users</span>
-                <span>📥 559 Installs</span>
+                <span>📥 1,310 Installs</span>
                 <span>⭐ 5.0/5 Rating</span>
-                <span>📥 9 Installs</span>
                 <span>🇷🇴 73% Romania · 🇺🇸 23% USA</span>
 
                 </div>
@@ -970,14 +979,6 @@ export function Publications() {
                   {['Manifest V3', 'Chrome Storage API', 'chrome.alarms', 'Price Tracking', 'Pure JS'].map(t => (
                     <span key={t} className="pub-tag">{t}</span>
                   ))}
-                  <a
-                    href="https://chromewebstore.google.com/detail/vaultcraft-smart-inventor/aeadbbachelnncoamakagcidapdenglb"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pub-link"
-                  >
-                    View Extension ↗
-                  </a>
                 </div>
               </div>
             </div>
@@ -988,6 +989,14 @@ export function Publications() {
                 <div className="pub-img-frame">
                   <img src="/images/proj-gamevalue.png" alt="GameValue Extension" className="pub-cert-img" />
                 </div>
+                <a
+                  href="https://chromewebstore.google.com/detail/gamevalue-%E2%80%94-steam-deal-pr/obfhccegbcmojihajljanhnnpfikkhii"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pub-link"
+                >
+                  View Extension ↗
+                </a>
               </div>
               <div className="pub-card-right">
                 <div className="pub-badge-row">
@@ -1002,7 +1011,7 @@ export function Publications() {
                   <span>📅 August 2026</span>
                   <span>📦 Chrome Web Store (v1.1.1)</span>
                   <span>👤 6 Users</span>
-                  <span>📥 547 Installs</span>
+                  <span>📥 ~1,300 Installs</span>
                   <span>⭐ 5.0/5 Rating</span>
                   <span>⚡ Groq AI · CheapShark API · Steam API</span>
                   <span>🌍 Romania 74% · USA 21%</span>
@@ -1014,14 +1023,6 @@ export function Publications() {
                   {['Manifest V3', 'Groq AI', 'CheapShark API', 'Steam API', 'Express', 'Render'].map(t => (
                     <span key={t} className="pub-tag">{t}</span>
                   ))}
-                  <a
-                    href="https://chromewebstore.google.com/detail/gamevalue-%E2%80%94-steam-deal-pr/obfhccegbcmojihajljanhnnpfikkhii"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pub-link"
-                  >
-                    View Extension ↗
-                  </a>
                 </div>
               </div>
             </div>
@@ -1043,6 +1044,7 @@ export function Publications() {
 ══════════════════════════════════════════ */
 export function Certifications() {
   const scrollRef = useRef(null);
+  useAutoScroll(scrollRef, 5000);
   const progressRef = useRef(null);
   const sectionRef = useScrollReveal('.sr-item');
   const [selected, setSelected] = useState(null);
@@ -1094,7 +1096,10 @@ export function Certifications() {
               <div
                 key={c.title}
                 className={`cert-tile sr-item sr-d${Math.min(i, 7)}`}
-                style={{ '--accent': c.accent, '--accent-rgb': c.accentRgb }}
+                style={{
+                  '--accent': c.badge === 'INTERNSHIP' ? '#d4a843' : '#4da8e8',
+                  '--accent-rgb': c.badge === 'INTERNSHIP' ? '212,168,67' : '77,168,232',
+                }}
                 onClick={() => setSelected(c)}
               >
                 <div className="cert-tile-glow" />
@@ -1181,6 +1186,7 @@ export function Certifications() {
 ══════════════════════════════════════════ */
 export function Achievements() {
   const scrollRef = useRef(null);
+  useAutoScroll(scrollRef, 5000);
   const progressRef = useRef(null);
   const sectionRef = useScrollReveal('.sr-item');
   const [canScroll, setCanScroll] = useState({ left: false, right: true });

@@ -72,7 +72,7 @@ const STATS = [
     </span>
   ), color: '#d4a843' },
   { n: '5', icon: <ChromeLogo />, label: 'Extensions Built', sub: 'Chrome + Firefox compatible', color: '#5be05b' },
-  { n: '3000+', icon: <DownloadsLogo />, label: 'Downloads', sub: 'Across 5 Chrome Extensions', color: '#4da8e8' },
+  { n: '7,230+', icon: <DownloadsLogo />, label: 'Downloads', sub: 'Across 5 Chrome Extensions', color: '#4da8e8' },
 ];
 
 const TRAITS = [
@@ -181,7 +181,7 @@ export default function About() {
           </p>
 
           <p className="ab-bio-text">
-            <strong style={{ color: '#a855f7' }}>My ultimate philosophy is delivering impact.</strong>
+            <strong style={{ color: '#c084fc' }}>My ultimate philosophy is delivering impact.</strong>{' '}
             Whether I'm architecting a computer vision system, fine-tuning an LLM, or deploying a full-stack platform, my focus remains the same: <strong>building seamless, interactive technology that works in the real world.</strong>
           </p>
           <div className="ab-trait-row">

@@ -152,8 +152,8 @@ export default function Hero() {
       <section id="home">
         <div className="hero-left">
           <p className="hero-tag">{text}<span className="hero-cursor">_</span></p>
-          <h1 className="hero-name"><span className="gn">RUDRA<br/>GUPTA</span></h1>
-          <p className="hero-tagline">Building intelligent systems that bridge the gap between hardware and artificial intelligence</p>
+          <h1 className="hero-name"><span className="fn">Rudra</span>{' '}<span className="gn">Gupta</span></h1>
+          <p className="hero-tagline">Building intelligent systems, games, browser extensions<br />and full-stack apps that bridge the gap between<br />hardware and artificial intelligence</p>
           <div className="hero-roles">
             <span className="h-role">Electronics Engineer</span>
             <span className="h-dot"></span>
@@ -164,6 +164,8 @@ export default function Hero() {
             <span className="h-role">Fullstack Developer</span>
             <span className="h-dot"></span>
             <span className="h-role">Extension Developer</span>
+            <span className="h-dot"></span>
+            <span className="h-role">App Developer</span>
           </div>
           <p className="hero-desc">Crafting intelligent systems and immersive experiences at the intersection of hardware and AI.</p>
           <div className="hero-btns">
