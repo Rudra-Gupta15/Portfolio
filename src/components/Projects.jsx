@@ -80,6 +80,7 @@ const PROJECTS = [
   {
     cat: 'web frontend',
     image: '/images/proj-rg-studio.png',
+    logo: '/images/logos/oudrin.png',
     type: 'Studio Platform · React',
     title: 'Oudrin Studio',
     subtitle: 'Consumer Apps, Extensions & AI Tools',
@@ -95,7 +96,7 @@ const PROJECTS = [
     techDetails: 'Multi-page React + Vite studio platform hosted on Vercel featuring an interactive 5-product hero slideshow, capability spotlight explorer, privacy-first store metadata, and responsive cross-device layouts.',
     outcome: 'Unified home for 8 products across Chrome Web Store, HTML5 Canvas, Web AI, and Android',
     tags: ['React', 'Vite', 'Vercel', 'Web Platform', 'UI/UX'],
-    live: 'https://rg-studio-ecru.vercel.app/',
+    live: 'https://oudrin-studio.vercel.app/',
     liveLabel: 'Visit Website',
   },
   {

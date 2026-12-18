@@ -374,12 +374,12 @@ const ACHIEVEMENTS = [
     title: 'Kaggle Dataset & Code Expert',
     loc: (
       <span style={{ display: 'inline-block', textAlign: 'left', lineHeight: '1.4', verticalAlign: 'middle' }}>
-        Datasets: 220 / 11,018 <br />
+        Datasets: 263 / 12,666 <br />
         Code: 2,336 / 61,392
       </span>
     ),
     date: '2026',
-    sub: 'Kaggle: Dataset Expert (Rank 220/11,018, Peak 217 • 3/4 Silver to Master) • Code Expert (Rank 2,336/61,392, Peak 2,271).',
+    sub: 'Kaggle: Dataset Expert (Rank 263/12,666, Peak 217 • 3/4 Silver to Master) • Code Expert (Rank 2,336/61,392, Peak 2,271).',
     accent: '#4da8e8',
     accentRgb: '77,168,232',
     badge: 'Kaggle',
@@ -755,7 +755,7 @@ export function Publications() {
                   />
                 </div>
                 <a
-                  href="https://rg-studio-ecru.vercel.app/"
+                  href="https://oudrin-studio.vercel.app/"
                   target="_blank"
                   rel="noreferrer"
                   className="pub-link"
@@ -781,7 +781,7 @@ export function Publications() {
                 </div>
 
                 <div className="pub-meta">
-                  <span>🌐 rg-studio-ecru.vercel.app</span>
+                  <span>🌐 oudrin-studio.vercel.app</span>
                   <span>📍 Nagpur, India</span>
                   <span>⚡ 5 Disciplines · 8 Products</span>
                 </div>

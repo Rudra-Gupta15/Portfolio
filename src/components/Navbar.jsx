@@ -50,7 +50,7 @@ export default function Navbar() {
 
         {/* ── LOGO IMAGE IN CIRCLE ── */}
         <a href="#home" className="nav-logo-circle" onClick={e => handleNav(e, '#home')}>
-          <img src="/images/logo.jpg" alt="MR Logo" />
+          <img src="/images/oudrin-mark.png" alt="Oudrin Studio logo" />
         </a>
 
         {/* Nav Links */}

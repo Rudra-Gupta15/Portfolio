@@ -11,7 +11,7 @@ import {
   Package,
 } from 'lucide-react';
 
-const STUDIO_URL = 'https://rg-studio-ecru.vercel.app/';
+const STUDIO_URL = 'https://oudrin-studio.vercel.app/';
 
 const LOGOS = {
   'BalanceTab': '/images/logos/balancetab.png',
@@ -22,6 +22,12 @@ const LOGOS = {
   'Snow Run': '/images/logos/snow-run.png',
   'SpendingLeft': '/images/logos/spendingleft.png',
   'Resume AI Analyzer': '/images/logos/resume-ai.png',
+  'Oudrin Studio': '/images/logos/oudrin.png',
+};
+
+// products whose logo tile opens a live site
+const LINKS = {
+  'Oudrin Studio': STUDIO_URL,
 };
 
 const ROTATE_MS = 5000;
@@ -69,7 +75,7 @@ const DISCIPLINES = [
       ['Dual-engine', 'ATS OCR and private on-device LLM evaluation'],
       ['Adaptive', 'layouts built for phones, laptops, and desktops'],
     ],
-    products: ['Resume AI Analyzer'],
+    products: ['Resume AI Analyzer', 'Oudrin Studio'],
   },
 ];
 
@@ -652,7 +658,13 @@ export default function StudioShowcase() {
                   ))}
                 </ul>
                 <div className="oudrin-chips">
-                  {d.products.map(prod => (
+                  {d.products.map(prod => LINKS[prod] ? (
+                    <a key={prod} href={LINKS[prod]} target="_blank" rel="noreferrer"
+                      className="oudrin-logo" data-name={prod} title={`Visit ${prod}`}
+                      tabIndex={d.id === current.id ? 0 : -1}>
+                      <img src={LOGOS[prod]} alt={prod} loading="lazy" />
+                    </a>
+                  ) : (
                     <span key={prod} className="oudrin-logo" data-name={prod}>
                       <img src={LOGOS[prod]} alt={prod} loading="lazy" />
                     </span>

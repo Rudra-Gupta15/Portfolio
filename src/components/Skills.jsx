@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
+// How many of my projects use each skill
 const SKILLS = [
-  { n: '01', label: 'Python / ML ⭐ weekly usage', pct: 96 },
-  { n: '02', label: 'LLM & Generative AI ⭐ weekly usage', pct: 88 },
-  { n: '03', label: 'Computer Vision ⭐ weekly usage', pct: 82 },
-  { n: '04', label: 'Deep Learning ⭐ weekly usage', pct: 80 },
-  { n: '05', label: 'JavaScript, HTML, CSS & React ⭐ weekly usage', pct: 92 },
+  { n: '01', label: 'Python & Machine Learning', count: '5–10' },
+  { n: '02', label: 'LLM & Generative AI', count: '5–10' },
+  { n: '03', label: 'Computer Vision & Deep Learning', count: 2 },
+  { n: '04', label: 'Data Science & Kaggle', count: 11, unit: 'datasets' },
+  { n: '05', label: 'Chrome Extensions (JavaScript, HTML & CSS)', count: 6, unit: 'extensions' }, // 5 published + 1 in progress
 ];
 
 const BADGES = [
@@ -63,20 +64,29 @@ const BADGES = [
 export default function Skills() {
   const canvasRef = useRef(null);
   const hudRef = useRef(null);
-  const [hasBeenObserved, setHasBeenObserved] = useState(false);
 
   useEffect(() => {
     // Neural net canvas
     const canvas = canvasRef.current;
     if (!canvas) return;
     const wrap = canvas.parentElement;
-    canvas.width = wrap.offsetWidth;
-    canvas.height = wrap.offsetHeight;
     const ctx = canvas.getContext('2d');
-    const W = canvas.width, H = canvas.height;
+    let W = 0, H = 0;
 
-    const lD=[4,6,6,5,3], lx=[.1,.28,.5,.72,.9];
-    const nodes=lD.map((c,li)=>Array.from({length:c},(_,ni)=>({x:W*lx[li],y:H*(.1+(ni+.5)/c*.8),act:Math.random(),target:Math.random(),phase:Math.random()*Math.PI*2})));
+    const lD=[4,6,6,5,3], lx=[.12,.3,.5,.7,.88];
+    const nodes=lD.map(c=>Array.from({length:c},()=>({x:0,y:0,act:Math.random(),target:Math.random(),phase:Math.random()*Math.PI*2})));
+    // size the canvas to its box (which stretches with the layout) and lay the neurons out inside it
+    const layout = () => {
+      W = canvas.width = wrap.offsetWidth;
+      H = canvas.height = wrap.offsetHeight;
+      nodes.forEach((layer, li) => layer.forEach((n, ni) => {
+        n.x = W * lx[li];
+        n.y = H * (.3 + (ni + .5) / layer.length * .64);
+      }));
+    };
+    layout();
+    const ro = new ResizeObserver(layout);
+    ro.observe(wrap);
     const pulses=[];
     let epoch=0,loss=1,acc=0,t=0;
     const i1=setInterval(()=>{const li=Math.floor(Math.random()*(nodes.length-1));pulses.push({li,ni:Math.floor(Math.random()*nodes[li].length),nj:Math.floor(Math.random()*nodes[li+1].length),p:0,spd:.013+Math.random()*.01});},95);
@@ -91,31 +101,21 @@ export default function Skills() {
       nodes.forEach(layer=>layer.forEach(n=>{n.act+=(n.target-n.act)*.04;const pulse=1+Math.sin(t*2+n.phase)*.1,r=6.5*pulse,bright=.3+n.act*.7;const gr=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,r*3.5);gr.addColorStop(0,`rgba(212,168,67,${bright*.25})`);gr.addColorStop(1,'transparent');ctx.beginPath();ctx.arc(n.x,n.y,r*3.5,0,Math.PI*2);ctx.fillStyle=gr;ctx.fill();ctx.beginPath();ctx.arc(n.x,n.y,r,0,Math.PI*2);ctx.fillStyle=`rgba(${Math.floor(170+bright*60)},${Math.floor(120+bright*60)},${Math.floor(30+bright*40)},${.8+bright*.2})`;ctx.fill();ctx.strokeStyle=`rgba(232,197,116,${bright*.65})`;ctx.lineWidth=1.5;ctx.stroke();}));
     })();
 
-    // Observe section for animation
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting && !hasBeenObserved) {
-          setHasBeenObserved(true);
-        }
-      });
-    }, { threshold: 0.3 });
-    if (canvas.parentElement.parentElement) observer.observe(canvas.parentElement.parentElement);
-
     return () => {
       cancelAnimationFrame(animId);
       clearInterval(i1);
       clearInterval(i2);
-      observer.disconnect();
+      ro.disconnect();
     };
-  }, [hasBeenObserved]);
+  }, []);
 
   return (
     <section id="skills">
       <div className="sec-label">02 — Capabilities</div>
+      <h2 className="sec-h">Skills & <em>Technologies</em></h2>
+
       <div className="skills-wrap">
-        <div>
-          <h2 className="sec-h">Skills & <em>Technologies</em></h2>
-          <div style={{ marginTop: 26 }}>
+        <div className="skills-left">
             {BADGES.map(group => (
               <div className="badge-group" key={group.title}>
                 <div className="badge-group-title">{group.title}</div>
@@ -129,31 +129,28 @@ export default function Skills() {
                 </div>
               </div>
             ))}
-          </div>
         </div>
-        <div>
-          <h3 style={{ fontSize: 15, fontWeight: 700, color: 'var(--muted)', marginBottom: 14 }}>Live Neural Net</h3>
+
+        <div className="skills-right">
+          <h3 className="badge-group-title">Live Neural Net</h3>
           <div className="nn-wrap">
             <canvas ref={canvasRef}></canvas>
             <div className="nn-hud" ref={hudRef}>EPOCH 0000<br />LOSS&nbsp;&nbsp;1.0000<br />ACC&nbsp;&nbsp;&nbsp;0.0%</div>
           </div>
           <div className="sk-rows">
-            {SKILLS.map((sk, i) => (
+            {SKILLS.map(sk => (
               <div className="sk-row" key={sk.n}>
                 <span className="sk-i">{sk.n}</span>
                 <span className="sk-n">{sk.label}</span>
-                <div className="sk-tr">
-                  <div 
-                    className="sk-fi" 
-                    style={{ width: hasBeenObserved ? sk.pct + '%' : 0 }}
-                  ></div>
-                </div>
-                <span className="sk-p">{sk.pct}%</span>
+                <span className="sk-count">
+                  <strong>{sk.count}</strong> {sk.unit || (sk.count === 1 ? 'project' : 'projects')}
+                </span>
               </div>
             ))}
           </div>
         </div>
       </div>
+
     </section>
   );
 }

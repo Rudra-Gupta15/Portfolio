@@ -24,6 +24,11 @@ const SOCIAL_LINKS = [
     href: 'https://www.kaggle.com/rudrakumargupta', 
     icon: 'M9 3v18h3v-6.5l5.5 6.5H21l-6.5-7.5L21 3h-3.5L12 9.5V3H9z' 
   },
+  {
+    label: 'Oudrin Studio',
+    href: 'https://oudrin-studio.vercel.app/',
+    img: '/images/oudrin-mark.png',
+  },
 ];
 
 const Asteroids = memo(() => {
@@ -59,91 +64,88 @@ const Asteroids = memo(() => {
   );
 });
 
-// Car component - sedan style, inspired by reference images
+// Car component - sleek sedan, drawn facing right and mirrored for left-facing cars
+const Wheel = ({ cx }) => (
+  <g>
+    <circle cx={cx} cy="48" r="10" fill="#0b0b0f" />
+    <circle cx={cx} cy="48" r="10" fill="none" stroke="#1f2937" strokeWidth="1.5" />
+    <g className="car-wheel">
+      <circle cx={cx} cy="48" r="6.2" fill="#9ca3af" />
+      <circle cx={cx} cy="48" r="6.2" fill="none" stroke="#e5e7eb" strokeWidth="0.8" />
+      {[0, 72, 144, 216, 288].map(a => (
+        <line key={a} x1={cx} y1="48" x2={cx} y2="42.6" stroke="#4b5563" strokeWidth="1.6"
+          strokeLinecap="round" transform={`rotate(${a} ${cx} 48)`} />
+      ))}
+      <circle cx={cx} cy="48" r="1.8" fill="#f3f4f6" />
+    </g>
+  </g>
+);
+
 const Car = ({ bodyColor, windowColor, direction = true }) => {
-  if (direction) {
-    // Left-facing car
-    return (
-      <svg width="160" height="65" viewBox="0 0 160 65">
-        {/* Shadow */}
-        <ellipse cx="80" cy="58" rx="60" ry="4" fill="rgba(0,0,0,0.15)" />
-        
-        {/* Bumper */}
-        <rect x="12" y="40" width="6" height="8" fill="#333" rx="1" />
-        
-        {/* Main body - sedan shape */}
-        <path d="M20 40 L25 28 L60 24 L120 26 L138 40 Z" fill={bodyColor} />
-        
-        {/* Roof */}
-        <path d="M60 24 L70 12 L110 14 L120 26 Z" fill={bodyColor} />
-        
-        {/* Front windshield */}
-        <path d="M70 12 L75 24 L85 24 L82 14 Z" fill={windowColor} opacity="0.6" />
-        
-        {/* Rear window */}
-        <path d="M110 14 L115 24 L105 26 L108 16 Z" fill={windowColor} opacity="0.6" />
-        
-        {/* Headlights */}
-        <circle cx="18" cy="36" r="2" fill="#fef08a" className="car-headlight" />
-        <circle cx="25" cy="36" r="2" fill="#fef08a" className="car-headlight" />
-        
-        {/* Door lines */}
-        <line x1="75" y1="24" x2="75" y2="42" stroke="#222" strokeWidth="1" opacity="0.4" />
-        <line x1="100" y1="25" x2="100" y2="42" stroke="#222" strokeWidth="1" opacity="0.4" />
-        
-        {/* Front wheel */}
-        <circle cx="35" cy="50" r="11" fill="#1a1a1a" />
-        <circle cx="35" cy="50" r="7" fill="#2a2a2a" />
-        <circle cx="35" cy="50" r="5" fill="none" stroke="#888" strokeWidth="1" />
-        
-        {/* Rear wheel */}
-        <circle cx="125" cy="50" r="11" fill="#1a1a1a" />
-        <circle cx="125" cy="50" r="7" fill="#2a2a2a" />
-        <circle cx="125" cy="50" r="5" fill="none" stroke="#888" strokeWidth="1" />
-      </svg>
-    );
-  } else {
-    // Right-facing car
-    return (
-      <svg width="160" height="65" viewBox="0 0 160 65">
-        {/* Shadow */}
-        <ellipse cx="80" cy="58" rx="60" ry="4" fill="rgba(0,0,0,0.15)" />
-        
-        {/* Bumper */}
-        <rect x="142" y="40" width="6" height="8" fill="#333" rx="1" />
-        
-        {/* Main body - sedan shape */}
-        <path d="M140 40 L135 28 L100 24 L40 26 L22 40 Z" fill={bodyColor} />
-        
-        {/* Roof */}
-        <path d="M100 24 L90 12 L50 14 L40 26 Z" fill={bodyColor} />
-        
-        {/* Front windshield */}
-        <path d="M90 12 L85 24 L75 24 L78 14 Z" fill={windowColor} opacity="0.6" />
-        
-        {/* Rear window */}
-        <path d="M50 14 L45 24 L55 26 L52 16 Z" fill={windowColor} opacity="0.6" />
-        
-        {/* Headlights */}
-        <circle cx="142" cy="36" r="2" fill="#fef08a" className="car-headlight" />
-        <circle cx="135" cy="36" r="2" fill="#fef08a" className="car-headlight" />
-        
-        {/* Door lines */}
-        <line x1="85" y1="24" x2="85" y2="42" stroke="#222" strokeWidth="1" opacity="0.4" />
-        <line x1="60" y1="25" x2="60" y2="42" stroke="#222" strokeWidth="1" opacity="0.4" />
-        
-        {/* Front wheel */}
-        <circle cx="125" cy="50" r="11" fill="#1a1a1a" />
-        <circle cx="125" cy="50" r="7" fill="#2a2a2a" />
-        <circle cx="125" cy="50" r="5" fill="none" stroke="#888" strokeWidth="1" />
-        
-        {/* Rear wheel */}
-        <circle cx="35" cy="50" r="11" fill="#1a1a1a" />
-        <circle cx="35" cy="50" r="7" fill="#2a2a2a" />
-        <circle cx="35" cy="50" r="5" fill="none" stroke="#888" strokeWidth="1" />
-      </svg>
-    );
-  }
+  const uid = React.useId().replace(/:/g, '');
+  const BODY = 'M10 45 Q8 37 15 34 L40 30 Q53 16 71 14 L99 14 Q112 15 123 28 L145 31 Q154 33 153 41 L152 46 Q151 50 147 50 L136 50 A12 12 0 0 0 112 50 L50 50 A12 12 0 0 0 26 50 L14 50 Q10 50 10 45 Z';
+  return (
+    <svg width="160" height="65" viewBox="0 0 160 65" overflow="visible">
+      <defs>
+        <linearGradient id={`shine-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#fff" stopOpacity="0.38" />
+          <stop offset="40%" stopColor="#fff" stopOpacity="0.06" />
+          <stop offset="70%" stopColor="#000" stopOpacity="0" />
+          <stop offset="100%" stopColor="#000" stopOpacity="0.35" />
+        </linearGradient>
+        <linearGradient id={`glass-${uid}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={windowColor} stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#0f172a" stopOpacity="0.9" />
+        </linearGradient>
+        <radialGradient id={`glow-${uid}`}>
+          <stop offset="0%" stopColor="#fef08a" stopOpacity="0.8" />
+          <stop offset="100%" stopColor="#fef08a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      <g transform={direction ? 'translate(160 0) scale(-1 1)' : undefined}>
+        {/* Ground shadow */}
+        <ellipse cx="81" cy="58.5" rx="66" ry="3.5" fill="rgba(0,0,0,0.45)" />
+
+        {/* Headlight beam */}
+        <path d="M151 37 L186 31 L186 47 Z" fill={`url(#glow-${uid})`} opacity="0.55" className="car-headlight" />
+
+        {/* Body + gloss */}
+        <path d={BODY} fill={bodyColor} />
+        <path d={BODY} fill={`url(#shine-${uid})`} />
+
+        {/* Windows */}
+        <path d="M45 30 Q56 19 70 17 L82 17 L82 30 Z" fill={`url(#glass-${uid})`} />
+        <path d="M86 17 L99 17 Q110 18 118 29 L86 30 Z" fill={`url(#glass-${uid})`} />
+        <path d="M62 20 L68 17.5 L58 30 L52 30 Z" fill="#fff" opacity="0.18" />
+        <path d="M100 18 L105 19 L96 30 L91 30 Z" fill="#fff" opacity="0.15" />
+
+        {/* Chrome belt line + character line */}
+        <path d="M42 30.5 L121 30" stroke="#e5e7eb" strokeOpacity="0.45" strokeWidth="0.9" />
+        <path d="M14 39 Q80 36 151 39" stroke="#fff" strokeOpacity="0.18" strokeWidth="1" fill="none" />
+
+        {/* Door seam + handles */}
+        <line x1="84" y1="30" x2="84" y2="49" stroke="#000" strokeOpacity="0.35" strokeWidth="0.8" />
+        <rect x="72" y="34" width="6" height="1.5" rx="0.75" fill="#e5e7eb" opacity="0.7" />
+        <rect x="98" y="34" width="6" height="1.5" rx="0.75" fill="#e5e7eb" opacity="0.7" />
+
+        {/* Side mirror */}
+        <path d="M116 28 L121 27 L121 30 L117 30 Z" fill={bodyColor} />
+
+        {/* Headlight + tail light */}
+        <path d="M145 33 L152 35 L152.5 39 L146 38 Z" fill="#fefce8" className="car-headlight" />
+        <path d="M10 36 L14 35 L14 39.5 L9.5 40 Z" fill="#ef4444" />
+        <circle cx="11.5" cy="37.5" r="4" fill="#ef4444" opacity="0.25" />
+
+        {/* Bumper trims */}
+        <rect x="9" y="44" width="10" height="2" rx="1" fill="#111827" opacity="0.8" />
+        <rect x="142" y="44" width="11" height="2" rx="1" fill="#111827" opacity="0.8" />
+
+        <Wheel cx={38} />
+        <Wheel cx={124} />
+      </g>
+    </svg>
+  );
 };
 
 export default function PortfolioFooter() {
@@ -257,29 +259,64 @@ export default function PortfolioFooter() {
         }
 
         .status-pill {
-          background: rgba(255, 255, 255, 0.95);
-          backdrop-filter: blur(12px);
-          border: 1.5px solid rgba(255, 255, 255, 0.8);
-          padding: 12px 28px; 
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+          border: 1px solid rgba(34, 197, 94, 0.35);
+          padding: 12px 26px 12px 22px;
           border-radius: 50px;
-          font-size: 0.75rem; 
-          letter-spacing: 2.5px; 
-          color: #1a2c3a;
-          margin-bottom: 32px; 
-          box-shadow: 
-            0 0 20px rgba(255, 255, 255, 0.2),
-            inset 0 1px 0 rgba(255, 255, 255, 0.5);
-          text-transform: uppercase; 
+          font-size: 0.72rem;
+          letter-spacing: 2.5px;
+          color: #f1f5f9;
+          margin-bottom: 32px;
+          box-shadow:
+            0 8px 30px rgba(0, 0, 0, 0.35),
+            0 0 24px rgba(34, 197, 94, 0.12),
+            inset 0 1px 0 rgba(255, 255, 255, 0.12);
+          text-transform: uppercase;
           font-weight: 600;
           position: relative;
           animation: pulse-glow 3s ease-in-out infinite;
         }
 
+        .status-pill .status-dot {
+          position: relative;
+          width: 9px;
+          height: 9px;
+          flex-shrink: 0;
+        }
 
+        /* expanding "live" ring around the green dot */
+        .status-pill .status-dot::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: 50%;
+          background: #22c55e;
+          animation: status-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes status-ping {
+          0% { transform: scale(1); opacity: 0.7; }
+          80%, 100% { transform: scale(2.6); opacity: 0; }
+        }
 
         @keyframes pulse-glow {
-          0%, 100% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
-          50% { box-shadow: 0 0 30px rgba(255, 255, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+          0%, 100% { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), 0 0 24px rgba(34, 197, 94, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+          50% { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), 0 0 34px rgba(34, 197, 94, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16); }
+        }
+
+        .social-btn-brand img {
+          position: relative;
+          z-index: 1;
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          transition: transform 0.4s ease;
+        }
+
+        .social-btn-brand:hover img {
+          transform: scale(1.1);
         }
 
         @keyframes pulse-dot {
@@ -407,6 +444,16 @@ export default function PortfolioFooter() {
           to { right: calc(100% + 180px); } 
         }
 
+        .car-wheel {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: wheel-spin 0.6s linear infinite;
+        }
+
+        @keyframes wheel-spin {
+          to { transform: rotate(360deg); }
+        }
+
         .car-headlight {
           animation: headlight-pulse 1.5s ease-in-out infinite;
         }
@@ -500,12 +547,17 @@ export default function PortfolioFooter() {
               href={link.href} 
               target="_blank" 
               rel="noreferrer" 
-              className="social-btn"
+              className={`social-btn${link.img ? ' social-btn-brand' : ''}`}
               aria-label={link.label}
+              title={link.label}
             >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path d={link.icon} />
-              </svg>
+              {link.img ? (
+                <img src={link.img} alt="" />
+              ) : (
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d={link.icon} />
+                </svg>
+              )}
             </a>
           ))}
         </div>
