@@ -127,8 +127,16 @@ export default function Hero() {
     window.addEventListener('mousemove', e => { if (!drag) return; vx = (e.clientX - lx) * .005; vy = (e.clientY - ly) * .005; rY += vx; rX += vy; lx = e.clientX; ly = e.clientY; });
     window.addEventListener('mouseup', () => drag = false);
 
-    let animId;
-    (function loop() {
+    // only animate while the globe is on screen
+    let animId = 0, visible = true;
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !animId) loop();
+    });
+    io.observe(canvas);
+
+    function loop() {
+      if (!visible) { animId = 0; return; }
       animId = requestAnimationFrame(loop);
       if (!drag) { vx *= .96; vy *= .96; rY += vx; rX += vy; rY += .003; }
       rX = Math.max(-.6, Math.min(.6, rX));
@@ -136,9 +144,10 @@ export default function Hero() {
       arcs.forEach((a, i) => { a.p += a.spd; if (a.p > 1) a.p = 0; const [x, y, z] = ap(a.p1, a.t1, a.p2, a.t2, a.h, a.p); aP[i * 3] = x; aP[i * 3 + 1] = y; aP[i * 3 + 2] = z; });
       aG.attributes.position.needsUpdate = true;
       renderer.render(scene, camera);
-    })();
+    }
+    loop();
 
-    return () => cancelAnimationFrame(animId);
+    return () => { cancelAnimationFrame(animId); io.disconnect(); };
   }
 
   const handleNav = (e, href) => {
@@ -153,7 +162,7 @@ export default function Hero() {
         <div className="hero-left">
           <p className="hero-tag">{text}<span className="hero-cursor">_</span></p>
           <h1 className="hero-name"><span className="fn">Rudra</span>{' '}<span className="gn">Gupta</span></h1>
-          <p className="hero-tagline">Building intelligent systems, games, browser extensions<br />and full-stack apps that bridge the gap between<br />hardware and artificial intelligence</p>
+          <p className="hero-tagline">Building intelligent systems, games, browser extensions <br />and full-stack apps that bridge the gap between <br />hardware and artificial intelligence</p>
           <div className="hero-roles">
             <span className="h-role">Electronics Engineer</span>
             <span className="h-dot"></span>

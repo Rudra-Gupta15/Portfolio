@@ -34,6 +34,17 @@ export default function StarBackground() {
       };
     }
 
+    // the gold glow is drawn once into a small sprite and reused, instead of building
+    // a new radial gradient for every star on every frame
+    const glow = document.createElement('canvas');
+    glow.width = glow.height = 64;
+    const gctx = glow.getContext('2d');
+    const gg = gctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gg.addColorStop(0, `rgba(${ACCENT.r},${ACCENT.g},${ACCENT.b},0.5)`);
+    gg.addColorStop(1, `rgba(${ACCENT.r},${ACCENT.g},${ACCENT.b},0)`);
+    gctx.fillStyle = gg;
+    gctx.fillRect(0, 0, 64, 64);
+
     function init() {
       resize();
       particles = Array.from({ length: PARTICLE_COUNT }, makeParticle);
@@ -75,14 +86,11 @@ export default function StarBackground() {
         const pulsed = p.opacity + Math.sin(p.pulse) * 0.2;
         const finalOpacity = Math.max(0.05, Math.min(1, pulsed));
 
-        // Draw star (glow + core)
-        const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-        grd.addColorStop(0, `rgba(${ACCENT.r},${ACCENT.g},${ACCENT.b},${finalOpacity * 0.5})`);
-        grd.addColorStop(1, `rgba(${ACCENT.r},${ACCENT.g},${ACCENT.b},0)`);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
-        ctx.fillStyle = grd;
-        ctx.fill();
+        // Draw star (glow sprite + core)
+        const gr = p.r * 4;
+        ctx.globalAlpha = finalOpacity;
+        ctx.drawImage(glow, p.x - gr, p.y - gr, gr * 2, gr * 2);
+        ctx.globalAlpha = 1;
 
         // Solid core
         ctx.beginPath();

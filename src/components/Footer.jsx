@@ -543,14 +543,15 @@ export default function PortfolioFooter() {
         /* the bike svg is a little shorter than a car's, so nudge its baseline */
         .bike { margin-bottom: 3px; }
 
-        @keyframes car-drive-left { 
-          from { left: -180px; } 
-          to { left: calc(100% + 180px); } 
+        /* move with transform (GPU) instead of left/right, which forced a page layout every frame */
+        @keyframes car-drive-left {
+          from { transform: translateX(0); }
+          to { transform: translateX(calc(100vw + 360px)); }
         }
 
-        @keyframes car-drive-right { 
-          from { right: -180px; } 
-          to { right: calc(100% + 180px); } 
+        @keyframes car-drive-right {
+          from { transform: translateX(0); }
+          to { transform: translateX(calc(-100vw - 360px)); }
         }
 
         .car-wheel {

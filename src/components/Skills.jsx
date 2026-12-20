@@ -89,23 +89,29 @@ export default function Skills() {
     ro.observe(wrap);
     const pulses=[];
     let epoch=0,loss=1,acc=0,t=0;
-    const i1=setInterval(()=>{const li=Math.floor(Math.random()*(nodes.length-1));pulses.push({li,ni:Math.floor(Math.random()*nodes[li].length),nj:Math.floor(Math.random()*nodes[li+1].length),p:0,spd:.013+Math.random()*.01});},95);
+    const i1=setInterval(()=>{if(!visible)return;const li=Math.floor(Math.random()*(nodes.length-1));pulses.push({li,ni:Math.floor(Math.random()*nodes[li].length),nj:Math.floor(Math.random()*nodes[li+1].length),p:0,spd:.013+Math.random()*.01});},95);
     const i2=setInterval(()=>{epoch++;loss=Math.max(.015,loss-(.03+Math.random()*.02));acc=Math.min(.99,acc+.02+Math.random()*.015);nodes.forEach(l=>l.forEach(n=>{n.target=Math.random();}));if(hudRef.current)hudRef.current.innerHTML=`EPOCH ${String(epoch).padStart(4,'0')}<br>LOSS&nbsp;&nbsp;${loss.toFixed(4)}<br>ACC&nbsp;&nbsp;&nbsp;${(acc*100).toFixed(1)}%`;},700);
 
-    let animId;
-    (function draw(){
+    // only animate while the net is on screen
+    let animId=0, visible=true;
+    const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!animId)draw();});
+    io.observe(canvas);
+    function draw(){
+      if(!visible){animId=0;return;}
       animId=requestAnimationFrame(draw);
       ctx.fillStyle='#0d1f3c';ctx.fillRect(0,0,W,H);t+=.018;
       for(let li=0;li<nodes.length-1;li++)for(const a of nodes[li])for(const b of nodes[li+1]){const w=(a.act+b.act)/2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(212,168,67,${.08+w*.1})`;ctx.lineWidth=.35+w*.5;ctx.stroke();}
       for(let i=pulses.length-1;i>=0;i--){const pu=pulses[i];pu.p+=pu.spd;if(pu.p>=1){pulses.splice(i,1);continue;}const a=nodes[pu.li][pu.ni],b=nodes[pu.li+1][pu.nj];const px=a.x+(b.x-a.x)*pu.p,py=a.y+(b.y-a.y)*pu.p;const tr=.18,tx=a.x+(b.x-a.x)*Math.max(0,pu.p-tr),ty=a.y+(b.y-a.y)*Math.max(0,pu.p-tr);const g=ctx.createLinearGradient(tx,ty,px,py);g.addColorStop(0,'rgba(212,168,67,0)');g.addColorStop(1,'rgba(232,197,116,.95)');ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(px,py);ctx.strokeStyle=g;ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(px,py,2.8,0,Math.PI*2);ctx.fillStyle='#e8c574';ctx.fill();}
       nodes.forEach(layer=>layer.forEach(n=>{n.act+=(n.target-n.act)*.04;const pulse=1+Math.sin(t*2+n.phase)*.1,r=6.5*pulse,bright=.3+n.act*.7;const gr=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,r*3.5);gr.addColorStop(0,`rgba(212,168,67,${bright*.25})`);gr.addColorStop(1,'transparent');ctx.beginPath();ctx.arc(n.x,n.y,r*3.5,0,Math.PI*2);ctx.fillStyle=gr;ctx.fill();ctx.beginPath();ctx.arc(n.x,n.y,r,0,Math.PI*2);ctx.fillStyle=`rgba(${Math.floor(170+bright*60)},${Math.floor(120+bright*60)},${Math.floor(30+bright*40)},${.8+bright*.2})`;ctx.fill();ctx.strokeStyle=`rgba(232,197,116,${bright*.65})`;ctx.lineWidth=1.5;ctx.stroke();}));
-    })();
+    }
+    draw();
 
     return () => {
       cancelAnimationFrame(animId);
       clearInterval(i1);
       clearInterval(i2);
       ro.disconnect();
+      io.disconnect();
     };
   }, []);
 

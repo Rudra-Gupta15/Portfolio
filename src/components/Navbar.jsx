@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 const NAV_LINKS = [
   { label: 'Home',       href: '#home' },
@@ -12,15 +12,20 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled]   = useState(false);
-  const [progress, setProgress]   = useState(0);
+  const progressRef = useRef(null);
   const [active,   setActive]     = useState('home');
 
 
   useEffect(() => {
-    const onScroll = () => {
+    // runs at most once per frame; the progress bar is moved directly so scrolling doesn't re-render React
+    let ticking = false;
+    const update = () => {
+      ticking = false;
       const scrollY = window.scrollY;
       const total   = document.body.scrollHeight - window.innerHeight;
-      setProgress(total > 0 ? (scrollY / total) * 100 : 0);
+      if (progressRef.current) {
+        progressRef.current.style.width = `${total > 0 ? (scrollY / total) * 100 : 0}%`;
+      }
       setScrolled(scrollY > 60);
 
       const sections = ['home','about','skills','projects','work','certs','achievements','contact'];
@@ -32,6 +37,10 @@ export default function Navbar() {
         }
       }
     };
+    const onScroll = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -44,7 +53,7 @@ export default function Navbar() {
 
   return (
     <>
-      <div id="progress-bar" style={{ width: `${progress}%` }} />
+      <div id="progress-bar" ref={progressRef} />
 
       <nav className={`navbar${scrolled ? ' scrolled' : ''}`}>
 
