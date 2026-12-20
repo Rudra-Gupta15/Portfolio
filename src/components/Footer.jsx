@@ -27,7 +27,7 @@ const SOCIAL_LINKS = [
   {
     label: 'Oudrin Studio',
     href: 'https://oudrin-studio.vercel.app/',
-    img: '/images/oudrin-mark.png',
+    img: '/images/oudrin-round.png',
   },
 ];
 
@@ -148,6 +148,69 @@ const Car = ({ bodyColor, windowColor, direction = true }) => {
   );
 };
 
+// Motorbike with rider — drawn facing right, mirrored when direction is true (heading left)
+const BikeWheel = ({ cx }) => (
+  <g>
+    <circle cx={cx} cy="45" r="10.5" fill="#0b0b0f" />
+    <g className="car-wheel">
+      <circle cx={cx} cy="45" r="6.5" fill="none" stroke="#9ca3af" strokeWidth="1.6" />
+      {[0, 60, 120].map(a => (
+        <line key={a} x1={cx - 6.5} y1="45" x2={cx + 6.5} y2="45" stroke="#6b7280" strokeWidth="1"
+          transform={`rotate(${a} ${cx} 45)`} />
+      ))}
+      <circle cx={cx} cy="45" r="1.8" fill="#e5e7eb" />
+    </g>
+  </g>
+);
+
+const Bike = ({ bodyColor, riderColor, helmetColor, direction = false }) => {
+  const uid = React.useId().replace(/:/g, '');
+  return (
+    <svg width="100" height="62" viewBox="0 0 100 62" overflow="visible">
+      <defs>
+        <radialGradient id={`bglow-${uid}`}>
+          <stop offset="0%" stopColor="#fef08a" stopOpacity="0.8" />
+          <stop offset="100%" stopColor="#fef08a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <g transform={direction ? 'translate(100 0) scale(-1 1)' : undefined}>
+        <ellipse cx="51" cy="57" rx="40" ry="3" fill="rgba(0,0,0,0.45)" />
+        {/* headlight beam */}
+        <path d="M77 29 L112 23 L112 39 Z" fill={`url(#bglow-${uid})`} opacity="0.5" className="car-headlight" />
+
+        <BikeWheel cx={22} />
+        <BikeWheel cx={80} />
+
+        {/* swingarm, exhaust, engine */}
+        <path d="M22 45 L44 39" stroke="#374151" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M30 41 L56 41" stroke="#9ca3af" strokeWidth="3" strokeLinecap="round" />
+        <rect x="40" y="33" width="18" height="10" rx="2.5" fill="#1f2937" />
+        {/* front fork + fender */}
+        <path d="M68 25 L80 45" stroke="#cbd5e1" strokeWidth="2.6" strokeLinecap="round" />
+        <path d="M71 34 Q80 31 88 37" stroke={bodyColor} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+        {/* tank + tail */}
+        <path d="M34 33 Q40 25 56 26 L67 29 Q62 36 50 36.5 Z" fill={bodyColor} />
+        <path d="M34 33 Q40 25 56 26 L60 27" stroke="#fff" strokeOpacity="0.35" strokeWidth="1.2" fill="none" />
+        <path d="M20 32 L34 31 L35 35 L22 35 Z" fill={bodyColor} />
+        <path d="M27 31 Q36 27.5 47 29.5 L45 32.5 L29 33 Z" fill="#111827" />
+        {/* handlebar, headlight, tail light */}
+        <path d="M64 23 L70 21" stroke="#e5e7eb" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="73" cy="29" r="2.6" fill="#fefce8" className="car-headlight" />
+        <rect x="18.5" y="32" width="3" height="2.6" rx="1" fill="#ef4444" />
+        <circle cx="20" cy="33.3" r="3.5" fill="#ef4444" opacity="0.25" />
+
+        {/* rider */}
+        <path d="M43 30 L53 35 L51 42" stroke="#1e293b" strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <path d="M44 29 L51 15" stroke={riderColor} strokeWidth="7.5" strokeLinecap="round" />
+        <path d="M51 18 L65 23" stroke={riderColor} strokeWidth="3.8" strokeLinecap="round" />
+        <circle cx="54" cy="10" r="6.2" fill={helmetColor} />
+        <path d="M55 7.5 Q60.5 8 60 12 L55 12 Z" fill="#0f172a" opacity="0.85" />
+        <path d="M49.5 8 Q52 4.5 56 4.6" stroke="#fff" strokeOpacity="0.4" strokeWidth="1.2" fill="none" />
+      </g>
+    </svg>
+  );
+};
+
 export default function PortfolioFooter() {
   return (
     <footer className="footer-container">
@@ -158,7 +221,10 @@ export default function PortfolioFooter() {
           position: relative;
           width: 100%;
           min-height: 580px;
-          background: #0a0e27 url('images/background.png') no-repeat center bottom;
+          --walk: 96px;  /* sidewalk strip under the road, where the copyright sits */
+          padding-bottom: 0;  /* drop the global footer padding so the copyright sits low on the sidewalk */
+          background: #0a0e27 url('images/background-city.jpg') no-repeat;
+          background-position: center bottom var(--walk);
           background-size: cover;
           overflow: hidden;
           display: flex;
@@ -170,14 +236,20 @@ export default function PortfolioFooter() {
           -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 150px, black 100%);
         }
 
+        /* centre the copyright pill in the sidewalk strip */
+        .footer-container .bottom-bar {
+          margin-bottom: 24px;
+        }
+
         .footer-container::before {
           content: '';
           position: absolute;
           inset: 0;
           background: linear-gradient(
             to bottom,
-            rgba(2, 6, 23, 0.3) 0%,
-            rgba(2, 6, 23, 0.5) 50%,
+            rgba(2, 6, 23, 0.25) 0%,
+            rgba(2, 6, 23, 0.3) 55%,
+            rgba(2, 6, 23, 0.45) 78%,
             rgba(2, 6, 23, 0.85) 100%
           );
           pointer-events: none;
@@ -309,8 +381,8 @@ export default function PortfolioFooter() {
         .social-btn-brand img {
           position: relative;
           z-index: 1;
-          width: 30px;
-          height: 30px;
+          width: 42px;
+          height: 42px;
           border-radius: 50%;
           transition: transform 0.4s ease;
         }
@@ -386,14 +458,56 @@ export default function PortfolioFooter() {
           transform: translateY(-6px) scale(1.02);
         }
 
+        /* The road covers the image's ground: 20% of the (bottom-anchored, cover-sized) image height */
+        .road {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          /* sidewalk + the image's ground (20% of the cover-sized image, which sits var(--walk) up) */
+          height: calc(var(--walk) + max(20%, 7.66vw));
+          z-index: 14;
+          pointer-events: none;
+          background:
+            linear-gradient(to top,
+              #0b0a18 0,
+              #13112a var(--walk),
+              #6a6296 var(--walk),
+              #6a6296 calc(var(--walk) + 2px),
+              #17152c calc(var(--walk) + 2px),
+              #1d1a35 calc(100% - 4px),
+              #4a4372 calc(100% - 4px),
+              #4a4372 100%);
+        }
+
+        /* subtle asphalt grain */
+        .road::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: calc(var(--walk) + 2px);
+          top: 4px;
+          background: repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0 2px, transparent 2px 7px);
+        }
+
+        .road-lane {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: calc(var(--walk) + (100% - var(--walk)) * 0.46);
+          height: 2px;
+          background: repeating-linear-gradient(90deg, rgba(250, 204, 21, 0.75) 0 30px, transparent 30px 62px);
+          box-shadow: 0 0 6px rgba(250, 204, 21, 0.25);
+        }
+
         .vehicle-stage {
-          position: absolute; 
-          bottom: 82px;
-          width: 100%; 
-          height: 100px;
-          pointer-events: none; 
-          z-index: 15;
-          overflow: hidden;
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 0;
+          bottom: var(--walk);
+          pointer-events: none;
         }
         
         .car { 
@@ -403,37 +517,32 @@ export default function PortfolioFooter() {
           will-change: transform;
         }
 
-        .car-1 {
-          left: -180px;
-          bottom: 22px;
-          animation-name: car-drive-left;
-          animation-duration: 18s;
-        }
-
-        .car-2 {
+        /* far lane (heading left): wheels sit just above the centre line */
+        .car-2, .car-4, .bike-2 {
           right: -180px;
-          bottom: 14px;
+          bottom: calc(56% - 7px);
+          z-index: 1;
           animation-name: car-drive-right;
-          animation-duration: 22s;
-          animation-delay: 3s;
         }
 
-        .car-3 {
+        /* near lane (heading right): wheels sit near the front curb */
+        .car-1, .car-3, .bike-1 {
           left: -180px;
-          bottom: 8px;
+          bottom: calc(10% - 7px);
+          z-index: 2;
           animation-name: car-drive-left;
-          animation-duration: 20s;
-          animation-delay: 7s;
         }
 
-        .car-4 {
-          right: -180px;
-          bottom: 18px;
-          animation-name: car-drive-right;
-          animation-duration: 24s;
-          animation-delay: 11s;
-        }
-        
+        .car-1 { animation-duration: 18s; }
+        .car-3 { animation-duration: 20s; animation-delay: 7s; }
+        .car-2 { animation-duration: 22s; animation-delay: 3s; }
+        .car-4 { animation-duration: 24s; animation-delay: 11s; }
+        .bike-1 { animation-duration: 13s; animation-delay: 4s; }
+        .bike-2 { animation-duration: 15s; animation-delay: 9s; }
+
+        /* the bike svg is a little shorter than a car's, so nudge its baseline */
+        .bike { margin-bottom: 3px; }
+
         @keyframes car-drive-left { 
           from { left: -180px; } 
           to { left: calc(100% + 180px); } 
@@ -487,9 +596,6 @@ export default function PortfolioFooter() {
             gap: 14px;
           }
 
-          .vehicle-stage {
-            bottom: 72px;
-          }
 
           .moon {
             width: 80px;
@@ -502,7 +608,12 @@ export default function PortfolioFooter() {
         @media (max-width: 480px) {
           .footer-container {
             min-height: 450px;
+            --walk: 104px;  /* copyright wraps to two lines on phones */
           }
+
+          /* smaller vehicles so they fit the narrower road */
+          .car:not(.bike) svg { width: 112px; height: auto; }
+          .bike svg { width: 72px; height: auto; }
 
           .status-pill {
             font-size: 0.6rem;
@@ -563,41 +674,31 @@ export default function PortfolioFooter() {
         </div>
       </div>
 
-      <div className="vehicle-stage">
-        {/* Red Car - Left side */}
-        <div className="car car-1">
-          <Car 
-            bodyColor="#991b1b"
-            windowColor="#38bdf8"
-            direction={false}
-          />
-        </div>
+      {/* Street: far curb, asphalt with a dashed centre line, near curb + sidewalk */}
+      <div className="road">
+        <div className="road-lane" />
+        <div className="vehicle-stage">
+          {/* far lane — heading left */}
+          <div className="car car-2">
+            <Car bodyColor="#1e40af" windowColor="#0284c7" direction={true} />
+          </div>
+          <div className="car car-4">
+            <Car bodyColor="#15803d" windowColor="#4ade80" direction={true} />
+          </div>
+          <div className="car bike bike-2">
+            <Bike bodyColor="#e11d48" riderColor="#334155" helmetColor="#f8fafc" direction={true} />
+          </div>
 
-        {/* Blue Car - Right side */}
-        <div className="car car-2">
-          <Car 
-            bodyColor="#1e40af"
-            windowColor="#0284c7"
-            direction={true}
-          />
-        </div>
-
-        {/* Yellow Car - Left side */}
-        <div className="car car-3">
-          <Car 
-            bodyColor="#a16207"
-            windowColor="#fbbf24"
-            direction={false}
-          />
-        </div>
-
-        {/* Green Car - Right side */}
-        <div className="car car-4">
-          <Car 
-            bodyColor="#15803d"
-            windowColor="#4ade80"
-            direction={true}
-          />
+          {/* near lane — heading right */}
+          <div className="car car-1">
+            <Car bodyColor="#991b1b" windowColor="#38bdf8" direction={false} />
+          </div>
+          <div className="car car-3">
+            <Car bodyColor="#a16207" windowColor="#fbbf24" direction={false} />
+          </div>
+          <div className="car bike bike-1">
+            <Bike bodyColor="#0ea5e9" riderColor="#7c2d12" helmetColor="#facc15" direction={false} />
+          </div>
         </div>
       </div>
 

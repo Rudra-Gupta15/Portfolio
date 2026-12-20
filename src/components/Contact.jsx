@@ -108,7 +108,7 @@ export default function Contact() {
               </svg>
             </a>
             <a href="https://oudrin-studio.vercel.app/" target="_blank" rel="noreferrer" className="soc-btn" aria-label="Oudrin Studio website" title="Oudrin Studio">
-              <img src="/images/oudrin-mark.png" alt="" style={{ width: 26, height: 26, borderRadius: '50%', display: 'block' }} />
+              <img src="/images/oudrin-round.png" alt="" style={{ width: 34, height: 34, borderRadius: '50%', display: 'block' }} />
             </a>
           </div>
         </div>

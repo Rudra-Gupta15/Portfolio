@@ -83,6 +83,7 @@ const TRAITS = [
       </svg>
     ),
     label: 'Fast Learner',
+    color: '#f59e0b',
   },
   {
     icon: (
@@ -91,6 +92,7 @@ const TRAITS = [
       </svg>
     ),
     label: 'Research-Driven',
+    color: '#38bdf8',
   },
   {
     icon: (
@@ -101,6 +103,7 @@ const TRAITS = [
       </svg>
     ),
     label: 'Problem Solver',
+    color: '#f43f5e',
   },
   {
     icon: (
@@ -112,6 +115,7 @@ const TRAITS = [
       </svg>
     ),
     label: 'Team Player',
+    color: '#10b981',
   },
   {
     icon: (
@@ -121,6 +125,7 @@ const TRAITS = [
       </svg>
     ),
     label: 'Self-Starter',
+    color: '#a855f7',
   },
   {
     icon: (
@@ -129,6 +134,7 @@ const TRAITS = [
       </svg>
     ),
     label: 'Innovator',
+    color: '#eab308',
   },
 ];
 
@@ -190,7 +196,10 @@ export default function About() {
           </p>
           <div className="ab-trait-row">
             {TRAITS.map(t => (
-              <span key={t.label} className="ab-trait" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>{t.icon} {t.label}</span>
+              <span key={t.label} className="ab-trait" style={{ '--tc': t.color }}>
+                <span className="ab-trait-ico">{t.icon}</span>
+                {t.label}
+              </span>
             ))}
           </div>
         </div>

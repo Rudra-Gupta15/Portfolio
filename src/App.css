@@ -766,6 +766,27 @@ section:not(#home) {
   filter: brightness(1.18);
 }
 
+/* phones & small tablets: badges keep their natural width but grow to fill each row,
+   so sizes vary while both edges of every row line up */
+@media (max-width: 768px) {
+  .badge-row {
+    gap: 8px;
+  }
+
+  .badge {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 9px 12px;
+    font-size: 10.5px;
+    letter-spacing: 0.8px;
+    border-radius: 6px;
+  }
+
+  .badge-group {
+    margin-bottom: 26px;
+  }
+}
+
 .badge img {
   width: 15px;
   height: 15px;
@@ -3275,31 +3296,72 @@ footer {
 }
 
 .ab-trait-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
 }
 
 .ab-trait {
-  font-size: 11.5px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.75);
+  --tc: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  min-width: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tc) 8%, transparent), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.3px;
-  transition: all 0.3s ease;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ab-trait-ico {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tc) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tc) 30%, transparent);
+}
+
+.ab-trait-ico svg {
+  display: block;
 }
 
 .ab-trait:hover {
-  background: rgba(212, 168, 67, 0.15);
-  border-color: rgba(212, 168, 67, 0.4);
-  color: var(--gold);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(212, 168, 67, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  border-color: color-mix(in srgb, var(--tc) 45%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tc) 16%, transparent), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--tc) 18%, transparent) !important;
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .ab-trait-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ab-trait {
+    gap: 8px;
+    padding: 8px 9px;
+    font-size: 11px;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .ab-trait-ico {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+  }
 }
 
 /* Stat mini cards */
@@ -3794,8 +3856,8 @@ footer {
   cursor: pointer;
   scroll-snap-align: start;
   animation: pcardIn 0.5s both ease-out;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -3803,7 +3865,6 @@ footer {
 
 .pcard:hover {
   transform: translateY(-8px) scale(1.01);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
 }
 
 @keyframes pcardIn {
@@ -6748,7 +6809,7 @@ footer {
 .ach-tile {
   position: relative;
   width: 310px;
-  height: 310px;
+  min-height: 310px;
   flex-shrink: 0;
   border-radius: 16px;
   background: transparent;
@@ -6949,7 +7010,7 @@ footer {
 @media (max-width: 600px) {
   .ach-tile {
     width: 280px;
-    height: 280px;
+    min-height: 280px;
   }
 }
 
@@ -7213,7 +7274,6 @@ footer {
   display: none !important;
 }
 
-.ab-trait,
 .p-tab {
   border-radius: 999px !important;
   box-shadow: none !important;
