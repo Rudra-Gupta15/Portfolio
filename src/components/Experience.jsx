@@ -483,7 +483,7 @@ export default function Experience() {
           white-space: nowrap;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 1100px) {
           .htl-item { flex: 0 0 290px; }
           .htl-card { min-height: 300px; }
         }

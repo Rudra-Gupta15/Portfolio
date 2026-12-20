@@ -574,7 +574,7 @@ export default function PortfolioFooter() {
         }
 
 
-        @media (max-width: 768px) {
+        @media (max-width: 1100px) {
           .footer-container {
             min-height: 500px;
           }
@@ -606,7 +606,7 @@ export default function PortfolioFooter() {
           }
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 1100px) {
           .footer-container {
             min-height: 450px;
             --walk: 104px;  /* copyright wraps to two lines on phones */

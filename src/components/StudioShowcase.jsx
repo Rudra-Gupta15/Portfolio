@@ -522,7 +522,7 @@ const SHOWCASE_CSS = `
     border-color: rgba(212, 168, 67, 0.38);
     transform: translateY(-1px);
   }
-  @media (max-width: 960px) {
+  @media (max-width: 1100px) {
     .oudrin-grid {
       grid-template-columns: 1fr;
     }
@@ -537,7 +537,7 @@ const SHOWCASE_CSS = `
       min-height: 220px;
     }
   }
-  @media (max-width: 560px) {
+  @media (max-width: 1100px) {
     .oudrin-tabs {
       grid-template-columns: repeat(2, 1fr);
     }

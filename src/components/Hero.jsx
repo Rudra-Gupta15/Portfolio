@@ -147,7 +147,17 @@ export default function Hero() {
     }
     loop();
 
-    return () => { cancelAnimationFrame(animId); io.disconnect(); };
+    // keep the globe round when the window / device size changes
+    const ro = new ResizeObserver(() => {
+      const w = Math.max(canvas.parentElement.offsetWidth || 400, 300);
+      const h = Math.max(canvas.parentElement.offsetHeight || 500, 400);
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    });
+    ro.observe(canvas.parentElement);
+
+    return () => { cancelAnimationFrame(animId); io.disconnect(); ro.disconnect(); };
   }
 
   const handleNav = (e, href) => {

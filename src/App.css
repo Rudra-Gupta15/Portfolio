@@ -367,7 +367,7 @@ body.modal-open .navbar {
 }
 
 /* tablets & phones: dots would dangle at line ends, so show each role as a small pill */
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
   .hero-roles {
     gap: 8px 18px;
   }
@@ -394,7 +394,7 @@ body.modal-open .navbar {
   }
 }
 
-@media(max-width:480px) {
+@media (max-width: 1100px) {
   .hero-roles {
     justify-content: flex-start;  /* match the left-aligned name and tagline */
     gap: 8px 16px;
@@ -569,7 +569,7 @@ section:not(#home) {
   z-index: 1;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
   section:not(#home) {
     padding: 60px 20px;
   }
@@ -833,7 +833,7 @@ section:not(#home) {
 
 /* phones & small tablets: badges keep their natural width but grow to fill each row,
    so sizes vary while both edges of every row line up */
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
   .badge-row {
     gap: 8px;
   }
@@ -1058,7 +1058,7 @@ section:not(#home) {
   margin-top: -20px;
   margin-bottom: 24px;
 }
-@media (min-width: 900px) {
+@media (min-width: 1101px) {
   .tabs-scroll-hint {
     display: none;
   }
@@ -1818,7 +1818,7 @@ footer {
 }
 
 /* RESPONSIVE */
-@media(max-width:960px) {
+@media (max-width: 1100px) {
 
   .navbar,
   .navbar.scrolled {
@@ -1869,7 +1869,7 @@ footer {
   }
 }
 
-@media(max-width:600px) {
+@media (max-width: 1100px) {
   .hero-name {
     font-size: clamp(40px, 13vw, 76px);
     letter-spacing: -0.05em;
@@ -1923,7 +1923,7 @@ footer {
   }
 }
 
-@media(max-width:480px) {
+@media (max-width: 1100px) {
 
   .navbar,
   .navbar.scrolled {
@@ -3219,7 +3219,7 @@ footer {
 }
 
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
   .pmodal-split {
     flex-direction: column;
     height: 90vh;
@@ -3253,7 +3253,7 @@ footer {
 }
 
 /* Mobile adjustments */
-@media (max-width: 600px) {
+@media (max-width: 1100px) {
   .ptile-card {
     width: 300px;
     height: 175px;
@@ -3422,7 +3422,7 @@ footer {
   border-color: rgba(212, 168, 67, 0.5);
 }
 
-@media (max-width: 560px) {
+@media (max-width: 1100px) {
   .ab-trait-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
@@ -3642,7 +3642,7 @@ footer {
   letter-spacing: 1px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .about-bento {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -3656,7 +3656,7 @@ footer {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1100px) {
   .about-bento {
     grid-template-columns: 1fr;
   }
@@ -4185,7 +4185,7 @@ footer {
   border-radius: 3px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .pcard {
     width: calc(100vw - 80px);
     max-width: 400px;
@@ -4504,7 +4504,7 @@ footer {
   color: rgba(255, 255, 255, 0.2);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .footer-content {
     padding: 50px 30px 100px;
   }
@@ -4552,7 +4552,7 @@ footer {
   gap: 16px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .ab-row1 {
     grid-template-columns: 1fr;
   }
@@ -4566,7 +4566,7 @@ footer {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1100px) {
   .ab-stats-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -4922,7 +4922,7 @@ footer {
 }
 
 /* Responsive */
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .ab-bento {
     grid-template-columns: 1fr 1fr;
   }
@@ -4956,7 +4956,7 @@ footer {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1100px) {
   .ab-bento {
     grid-template-columns: 1fr;
   }
@@ -5307,7 +5307,7 @@ footer {
   transform: translateX(4px);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .cert-header-row,
   .cert-scroll-wrap {
     padding-left: 0;
@@ -5677,7 +5677,7 @@ footer {
   letter-spacing: 1px;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .abt-bento {
     grid-template-columns: 1fr 1fr;
   }
@@ -5709,7 +5709,7 @@ footer {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1100px) {
   .abt-bento {
     grid-template-columns: 1fr;
   }
@@ -6324,7 +6324,7 @@ footer {
   letter-spacing: 1px;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .abt-bento {
     grid-template-columns: 1fr 1fr;
   }
@@ -6369,7 +6369,7 @@ footer {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1100px) {
   .abt-bento {
     grid-template-columns: 1fr;
   }
@@ -6480,7 +6480,7 @@ footer {
 }
 
 /* Responsive */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .abt-row1 {
     grid-template-columns: 1fr;
   }
@@ -6500,7 +6500,7 @@ footer {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1100px) {
   .abt-stats-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -6790,7 +6790,7 @@ footer {
     0 0 0 3px rgba(255, 255, 255, 0.08);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
 
   /* Publications section */
   .pub-scroll-wrap {
@@ -7086,7 +7086,7 @@ footer {
   background-position: -200% 0;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1100px) {
   .ach-tile {
     width: 280px;
     min-height: 280px;
@@ -7511,7 +7511,7 @@ footer {
    Publications / Certifications / Achievements used extra left padding and a narrower
    publication card, so they didn't line up with the other sections. Line them up with
    the standard 60px section edge. (Phones keep their own layout.) */
-@media (min-width: 769px) {
+@media (min-width: 1101px) {
   #publications {
     padding: 100px 60px;
   }
@@ -7535,5 +7535,12 @@ footer {
     width: calc(100vw - 130px);
     min-width: calc(100vw - 130px);
     max-width: none;
+  }
+}
+
+/* tablets: the phone 2x2 stat grid turns into huge squares, so show all four in one row */
+@media (min-width: 601px) and (max-width: 1100px) {
+  .abt-stats-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
