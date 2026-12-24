@@ -457,6 +457,9 @@ const ACHIEVEMENTS = [
 /* ══════════════════════════════════════════
    CERT MODAL
 ══════════════════════════════════════════ */
+const ACRONYMS = /^(AWS|AI|ML|DL|NLP|LLM|LLMS|API|APIS|IOT|CNN|GCP|SQL|UI|UX|IBM|AR|VR|3D|2D)$/i;
+const niceTag = (t) => t.split(/(\s+|-|\/)/).map(w => ACRONYMS.test(w) ? w.toUpperCase().replace('LLMS', 'LLMs').replace('APIS', 'APIs').replace('IOT', 'IoT') : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');
+
 function CertModal({ cert, onClose }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden';
@@ -473,51 +476,58 @@ function CertModal({ cert, onClose }) {
   if (!cert) return null;
 
   return createPortal(
-    <div className="cert-modal-overlay" onClick={onClose}>
-      <div className="cert-modal" onClick={e => e.stopPropagation()} style={{ '--cm-accent': cert.accent }}>
-        <button className="cert-modal-close" onClick={onClose}>✕</button>
-        <div
-          className="cert-modal-header"
-          style={{
-            background: `linear-gradient(135deg, color-mix(in srgb, ${cert.accent} 25%, #18181b), #18181b)`,
-            borderBottom: `1px solid ${cert.accent}33`,
-          }}
-        >
-          <div className="cert-modal-header-top">
-            <span className="cert-modal-icon">{cert.icon}</span>
-            <div>
-              <div className="cert-modal-program">{cert.program}</div>
-              <h3 className="cert-modal-title">{cert.title}</h3>
-              <div className="cert-modal-issuer">{cert.issuer}</div>
-            </div>
-          </div>
-          <div className="cert-modal-meta">
-            <span className="cert-modal-date">📅 {cert.date}</span>
-            <span
-              className="cert-modal-badge"
-              style={{ '--acc': cert.accent }}
-            >{cert.badge}</span>
-          </div>
+    <div className="cm2-overlay" onClick={onClose}>
+      <div className="cm2" onClick={e => e.stopPropagation()} role="dialog" aria-label={cert.title}>
+        <button className="cm2-close" onClick={onClose} aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+
+        <div className="cm2-shot">
+          {cert.image
+            ? <a href={cert.image} target="_blank" rel="noreferrer"><img src={cert.image} alt={cert.title} /></a>
+            : <div className="cm2-shot-empty"><span>{cert.program}</span><b>{cert.title}</b></div>}
         </div>
-        {cert.image && (
-          <div className="cert-modal-img-wrap">
-            <img src={cert.image} alt={cert.title} className="cert-modal-img" />
+
+        <div className="cm2-info">
+          <div className="cm2-eyebrow">{cert.program}</div>
+          <h3 className="cm2-title">{cert.title}</h3>
+          <div className="cm2-issuer">{cert.issuer}</div>
+
+          <div className="cm2-meta">
+            <span className="cm2-date">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>
+              {cert.date}
+            </span>
+            <span className="cm2-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 5 5L20 7" /></svg>
+              {cert.badge}
+            </span>
           </div>
-        )}
-        <div className="cert-modal-body">
-          <div className="cert-modal-desc">{cert.desc}</div>
-          <div className="cert-modal-tags">
-            {cert.tags.map(t => (
-              <span
-                key={t}
-                className="cert-modal-tag"
-                style={{ '--acc': cert.accent }}
-              >{t}</span>
-            ))}
+
+          <p className="cm2-desc">{cert.desc}</p>
+
+          {cert.highlights && cert.highlights.length > 0 && (
+            <ul className="cm2-points">
+              {cert.highlights.map(h => <li key={h}>{h}</li>)}
+            </ul>
+          )}
+
+          <div className="cm2-tags">
+            {cert.tags.map(t => {
+              const logo = tagLogo(t);
+              return (
+                <span key={t} className="cm2-tag">
+                  {logo && <img src={logo} alt="" />}
+                  {niceTag(t)}
+                </span>
+              );
+            })}
           </div>
+
           {cert.verifyUrl && (
-            <a href={cert.verifyUrl} target="_blank" rel="noreferrer" className="cert-modal-verify" style={{ '--acc': cert.accent }}>
-              Verify Certificate <span className="cert-modal-verify-arrow">↗</span>
+            <a href={cert.verifyUrl} target="_blank" rel="noreferrer" className="cm2-verify">
+              Verify Certificate
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
             </a>
           )}
         </div>

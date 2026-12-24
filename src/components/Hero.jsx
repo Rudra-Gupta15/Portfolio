@@ -193,8 +193,8 @@ export default function Hero() {
           <p className="hero-tag">{text}<span className="hero-cursor">_</span></p>
           <h1 className="hero-name"><span className="fn">Rudra</span>{' '}<span className="gn">Gupta</span></h1>
           <p className="hero-tagline">
-            Building intelligent systems, games, browser extensions<br />
-            and full-stack apps that bridge the gap between<br />
+            Building intelligent systems, games, browser extensions{' '}<br />
+            and full-stack apps that bridge the gap between{' '}<br />
             hardware and artificial intelligence.
           </p>
           <div className="hero-roles hr2">
