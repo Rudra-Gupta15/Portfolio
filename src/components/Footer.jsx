@@ -1,4 +1,5 @@
 import React, { memo, useMemo } from 'react';
+import Skyline from './Skyline';
 
 // ============================================================================
 // DATA & ICONS
@@ -223,10 +224,9 @@ export default function PortfolioFooter() {
           min-height: 700px;
           --walk: 96px;  /* sidewalk strip under the road, where the copyright sits */
           padding-bottom: 0;  /* drop the global footer padding so the copyright sits low on the sidewalk */
-          /* 20% dim over the city image */
-          background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('images/city-night-skyline-footer.jpg') no-repeat #111113;
-          background-position: 0 0, center bottom var(--walk);
-          background-size: 100% 100%, cover;
+          /* night: same black as the page, no separate sky box */
+          background: var(--bg, #0a0a0b);
+          transition: background 0.8s ease;
           overflow: hidden;
           display: flex;
           flex-direction: column;
@@ -235,6 +235,120 @@ export default function PortfolioFooter() {
           /* Fading effect at the top */
           mask-image: linear-gradient(180deg, transparent 0%, black 50px, black 100%);
           -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 50px, black 100%);
+        }
+
+        /* light mode: morning sky */
+        html.light .footer-container {
+          background: linear-gradient(180deg, #ffffff 0%, #eef5fc 45%, #fde7d3 100%);
+        }
+
+        /* ── drawn skyline: night (dark mode) / morning (light mode) ── */
+        .skyline {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: calc(var(--walk) + max(20%, 9.85vw) - 2px);
+          height: clamp(190px, 23vw, 350px);
+          z-index: 1;
+          pointer-events: none;
+          /* night palette */
+          --sk-f0: #0c1527; --sk-f1: #0e182c;
+          --sk-m0: #111d35; --sk-m1: #14223d; --sk-m2: #172744;
+          --sk-n0: #182a49; --sk-n1: #1b2f52; --sk-n2: #1e3358;
+          --sk-t: #15274a; --sk-edge: #2a4a80;
+          --sk-w: #34507f; --sk-on: #ffcf72; --sk-cool: #9fd6ff;
+          --sk-ant: #3a4a66; --sk-beacon: #ff4d4d;
+          --sk-sun: 0; --sk-cloud: 0;
+        }
+        html.light .skyline {
+          /* morning palette */
+          --sk-f0: #d6dfea; --sk-f1: #cdd7e4;
+          --sk-m0: #b9c6d6; --sk-m1: #aebdd0; --sk-m2: #a4b4c9;
+          --sk-n0: #93a5bc; --sk-n1: #8a9db6; --sk-n2: #8296b0;
+          --sk-t: #9fb2ca; --sk-edge: #dfe8f3;
+          --sk-w: #e4eef8; --sk-on: #e4eef8; --sk-cool: #e4eef8;
+          --sk-ant: #7a8aa0; --sk-beacon: #ff6b6b;
+          --sk-sun: 1; --sk-cloud: 1;
+        }
+        /* night sky layer: moon + stars, fades out in light mode */
+        .sk-night {
+          position: absolute;
+          left: 0; right: 0; top: 40px;
+          bottom: calc(var(--walk) + max(20%, 9.85vw) + 120px);
+          z-index: 1;
+          pointer-events: none;
+          opacity: 1;
+          transition: opacity 0.8s ease;
+        }
+        html.light .sk-night { opacity: 0; }
+        /* crescent moon (SVG path) with a soft glow */
+        .sk-moon {
+          position: absolute;
+          right: 9%;
+          top: 6%;
+          width: clamp(54px, 5.5vw, 86px);
+          height: auto;
+          aspect-ratio: 1;
+          transform: rotate(-20deg);
+          filter: drop-shadow(0 0 10px rgba(255, 246, 214, 0.45)) drop-shadow(0 0 32px rgba(255, 246, 214, 0.18));
+        }
+        .sk-star {
+          position: absolute;
+          border-radius: 50%;
+          background: #ffffff;
+          box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+          animation: sk-star ease-in-out infinite;
+        }
+        @keyframes sk-star { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+        .skyline svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        .skyline rect, .skyline circle { transition: fill 0.8s ease; }
+        .sk-f0 { fill: var(--sk-f0); } .sk-f1 { fill: var(--sk-f1); }
+        .sk-m0 { fill: var(--sk-m0); } .sk-m1 { fill: var(--sk-m1); } .sk-m2 { fill: var(--sk-m2); }
+        .sk-n0 { fill: var(--sk-n0); } .sk-n1 { fill: var(--sk-n1); } .sk-n2 { fill: var(--sk-n2); }
+        .sk-t { fill: var(--sk-t); }
+        .sk-edge { fill: var(--sk-edge); opacity: 0.6; }
+        .sk-w { fill: var(--sk-w); }
+        .sk-w.sk-on { fill: var(--sk-on); }
+        .sk-w.sk-on.sk-cool { fill: var(--sk-cool); }
+        .sk-tw { animation: sk-twinkle 7s ease-in-out infinite; }
+        html.light .sk-tw { animation: none; }
+        @keyframes sk-twinkle { 0%, 100% { opacity: 1; } 45% { opacity: 1; } 55% { opacity: 0.15; } 70% { opacity: 1; } }
+        .sk-ant { stroke: var(--sk-ant); stroke-width: 2; transition: stroke 0.8s ease; }
+        .sk-beacon { fill: var(--sk-beacon); animation: sk-blink 2s ease-in-out infinite; }
+        @keyframes sk-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+
+        .sk-sun {
+          position: absolute;
+          right: 7%;
+          bottom: 78%;
+          width: clamp(60px, 7vw, 110px);
+          aspect-ratio: 1;
+          border-radius: 50%;
+          background: radial-gradient(circle, #fff3d6 0%, #ffd79a 55%, #ffc178 100%);
+          box-shadow: 0 0 60px 20px rgba(255, 200, 130, 0.45);
+          opacity: var(--sk-sun);
+          transition: opacity 0.8s ease;
+        }
+        .sk-clouds { position: absolute; inset: -40% 0 40% 0; opacity: var(--sk-cloud); transition: opacity 0.8s ease; }
+        .sk-cloud {
+          position: absolute;
+          height: 26px;
+          border-radius: 26px;
+          background: #ffffff;
+          box-shadow: 0 6px 18px rgba(120, 150, 190, 0.15);
+          animation: sk-drift linear infinite;
+        }
+        .sk-cloud::before, .sk-cloud::after { content: ''; position: absolute; background: #ffffff; border-radius: 50%; }
+        .sk-cloud::before { width: 46%; height: 180%; left: 14%; bottom: 20%; }
+        .sk-cloud::after { width: 34%; height: 140%; right: 14%; bottom: 25%; }
+        .sk-cloud.c1 { width: 150px; top: 30%; animation-duration: 90s; animation-delay: -10s; }
+        .sk-cloud.c2 { width: 110px; top: 48%; animation-duration: 120s; animation-delay: -60s; transform: scale(0.8); }
+        .sk-cloud.c3 { width: 190px; top: 18%; animation-duration: 140s; animation-delay: -95s; }
+        .sk-cloud.c4 { width: 90px; top: 58%; animation-duration: 100s; animation-delay: -35s; }
+        @keyframes sk-drift { from { left: -220px; } to { left: 105%; } }
+        @media (prefers-reduced-motion: reduce) {
+          .sk-tw, .sk-beacon, .sk-cloud, .sk-star { animation: none; }
         }
 
         /* centre the copyright pill in the sidewalk strip */
@@ -634,6 +748,7 @@ export default function PortfolioFooter() {
         }
       `}</style>
 
+      <Skyline />
       <Asteroids />
 
 

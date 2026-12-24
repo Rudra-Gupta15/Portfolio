@@ -11,6 +11,14 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
+  const [light, setLight] = useState(() => document.documentElement.classList.contains('light'));
+  const toggleTheme = () => {
+    const next = !light;
+    setLight(next);
+    document.documentElement.classList.toggle('light', next);
+    try { localStorage.setItem('theme', next ? 'light' : 'dark'); } catch (e) { /* ignore */ }
+  };
+
   const [scrolled, setScrolled]   = useState(false);
   const progressRef = useRef(null);
   const [active,   setActive]     = useState('home');
@@ -84,6 +92,14 @@ export default function Navbar() {
 
         {/* Right side */}
         <div className="nav-right">
+          <button type="button" className="mode-toggle" onClick={toggleTheme}
+            aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'} title={light ? 'Dark mode' : 'Light mode'}>
+            {light ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" /></svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+            )}
+          </button>
           <a href="#contact" className="btn-lets-talk" onClick={e => handleNav(e, '#contact')}>
             Let's Talk
           </a>

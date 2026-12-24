@@ -13,8 +13,8 @@ html {
 }
 
 :root {
-  --bg: #121214;
-  --bg2: #18181b;
+  --bg: #101012;
+  --bg2: #151517;
   --card: rgba(255, 255, 255, 0.04);
   --card-h: rgba(255, 255, 255, 0.07);
   --border: rgba(255, 255, 255, 0.08);
@@ -11330,4 +11330,140 @@ body::-webkit-scrollbar {
 @media (max-width: 1100px) {
   .cm2-shot { padding-top: 62px; }
   .cm2-close { background: rgba(0,0,0,0.6); }
+}
+
+/* publications: no graduation-cap mark */
+.pub-card::after { content: none !important; display: none !important; }
+
+/* ══ Light mode — flips black ↔ white across the site ══
+   The whole page is inverted (hue kept), then real-colour content is flipped back:
+   photos/screenshots/colour logos, the colourful skill badges, project cards,
+   the project popup's colour panel and the night-city footer. White icons stay inverted (→ black). */
+html { background: var(--bg); }
+html.light { filter: invert(1) hue-rotate(180deg); }
+html.light img:where(:not([src$="/ffffff"]):not([src^="data:image/svg"])),
+html.light video,
+html.light .pcard,
+html.light .badge-row .badge,
+html.light .pm2-left,
+html.light .footer-container {
+  filter: invert(1) hue-rotate(180deg);
+}
+/* inside blocks that are already flipped back, images show as they are */
+html.light .pcard img,
+html.light .badge-row .badge img,
+html.light .pm2-left img,
+html.light .footer-container img { filter: none !important; }
+
+/* theme toggle in the navbar */
+.mode-toggle {
+  width: 38px; height: 38px; margin-right: 12px;
+  display: inline-grid; place-items: center;
+  border-radius: 50%; cursor: pointer;
+  color: #f4f4f5; background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.16);
+  transition: background .2s ease, border-color .2s ease, transform .3s ease;
+}
+.mode-toggle:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); transform: rotate(15deg); }
+.mode-toggle svg { width: 17px; height: 17px; }
+.nav-right { display: flex; align-items: center; }
+.mode-toggle svg { fill: none !important; }
+
+/* light mode: pure white page (black flips to #fff) and softer stars */
+html.light { --bg: #000000; --bg2: #060607; }
+html.light body { background: #000 !important; }
+
+html.light body::before { background: #000 !important; }
+
+/* light mode v2: brighten after the flip so dark cards land on clean white,
+   and restore real-colour blocks with the exact reverse filter */
+html.light { filter: invert(1) hue-rotate(180deg) brightness(1.12); }
+html.light img:where(:not([src$="/ffffff"]):not([src^="data:image/svg"])),
+html.light video,
+html.light .pcard,
+html.light .badge-row .badge,
+html.light .pm2-left,
+html.light .footer-container,
+html.light .ct-banner {
+  filter: brightness(0.893) hue-rotate(180deg) invert(1);
+}
+html.light .ct-banner img { filter: none !important; }
+/* light mode: keep the white clean — faint stars, crisper globe */
+
+html.light .hero-right canvas { filter: contrast(1.35); }
+
+/* light mode: every card gets the same crisp light-grey outline
+   (colours here are pre-flip: #3a3a3c renders as a clean ~#dcdcdc line) */
+html.light .ab-card,
+html.light .abt-specs-row > div,
+html.light .htl-card,
+html.light .pub-card,
+html.light .cert-tile,
+html.light .ach-tile,
+html.light .ct-card,
+html.light .ct-form,
+html.light .act-panel,
+html.light .cm2 {
+  border: 1px solid #3a3a3c !important;
+  box-shadow: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+html.light .ab-spec-bar { display: none !important; }
+
+/* light mode: slightly stronger outline everywhere, cert image sits inside the border */
+html.light .ab-card,
+html.light .abt-specs-row > div,
+html.light .htl-card,
+html.light .pub-card,
+html.light .cert-tile,
+html.light .ach-tile,
+html.light .ct-card,
+html.light .ct-form,
+html.light .act-panel,
+html.light .cm2 { border: 1.5px solid #4c4c50 !important; }
+html.light .cert-tile { overflow: hidden !important; transform: none; }
+html.light .cert-tile .cc-frame { border-bottom: 1px solid #4c4c50; }
+html.light .cc-curve, html.light .htl-card::before, html.light .htl-card::after { display: none !important; }
+
+/* light mode footer: just the buildings on white (sky cut out) */
+html.light .footer-container .meteor-layer { display: none; }
+html.light .footer-container .status-pill,
+html.light .footer-container .social-btn {
+  background: #111113 !important;
+  border-color: #111113 !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18) !important;
+}
+
+/* light mode: thin outlines on pills/tags + marquee rails stay visible after the flip */
+html.light .marquee { border-top-color: #4c4c50 !important; border-bottom-color: #4c4c50 !important; }
+html.light .mq-item,
+html.light .ab-trait,
+html.light .bio-status,
+html.light .cc-tag,
+html.light .cm2-tag,
+html.light .ab-spec-chips > *,
+html.light .hb2-ghost,
+html.light .mode-toggle { border-color: #4c4c50 !important; }
+
+/* light mode: inline colour logos keep their real colours */
+html.light .keep-color { filter: brightness(0.893) hue-rotate(180deg) invert(1); }
+html.light .pcard .keep-color,
+html.light .badge-row .badge .keep-color,
+html.light .footer-container .keep-color { filter: none; }
+
+/* ══ Deeper blacks (dark mode; light mode flips these to clean white) ══ */
+body::before { background: var(--bg) !important; }
+.navbar.scrolled { background: rgba(18, 18, 20, 0.92) !important; }
+.ab-card,
+.abt-specs-row > div,
+.htl-card,
+.pub-card,
+.cert-tile,
+.ach-tile,
+.ct-card,
+.ct-form,
+.act-panel,
+.cm2 {
+  background: linear-gradient(160deg, #1d1d20 0%, #18181a 60%, #141416 100%) !important;
 }

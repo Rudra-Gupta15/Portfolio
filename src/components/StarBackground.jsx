@@ -53,6 +53,8 @@ export default function StarBackground() {
     function draw() {
       animId = requestAnimationFrame(draw);
       ctx.clearRect(0, 0, W, H);
+      // light mode (page is colour-flipped): crisp solid dots, no soft glow, stronger lines
+      const light = document.documentElement.classList.contains('light');
 
       const mx = mouse.current.x;
       const my = mouse.current.y;
@@ -87,15 +89,17 @@ export default function StarBackground() {
         const finalOpacity = Math.max(0.05, Math.min(1, pulsed));
 
         // Draw star (glow sprite + core)
-        const gr = p.r * 4;
-        ctx.globalAlpha = finalOpacity;
-        ctx.drawImage(glow, p.x - gr, p.y - gr, gr * 2, gr * 2);
-        ctx.globalAlpha = 1;
+        if (!light) {
+          const gr = p.r * 4;
+          ctx.globalAlpha = finalOpacity;
+          ctx.drawImage(glow, p.x - gr, p.y - gr, gr * 2, gr * 2);
+          ctx.globalAlpha = 1;
+        }
 
         // Solid core
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${ACCENT.r},${ACCENT.g},${ACCENT.b},${finalOpacity})`;
+        ctx.arc(p.x, p.y, light ? p.r * 0.9 : p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${ACCENT.r},${ACCENT.g},${ACCENT.b},${light ? Math.min(1, finalOpacity + 0.35) : finalOpacity})`;
         ctx.fill();
       }
 
@@ -106,7 +110,7 @@ export default function StarBackground() {
           const dx = a.x - b.x, dy = a.y - b.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < CONNECTION_DIST) {
-            const alpha = 0.12 * (1 - dist / CONNECTION_DIST);
+            const alpha = (light ? 0.22 : 0.12) * (1 - dist / CONNECTION_DIST);
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -121,7 +125,7 @@ export default function StarBackground() {
         const pdy = particles[i].y - my;
         const pdist = Math.sqrt(pdx * pdx + pdy * pdy);
         if (pdist < 180) {
-          const alpha = 0.25 * (1 - pdist / 180);
+          const alpha = (light ? 0.6 : 0.25) * (1 - pdist / 180);
           ctx.beginPath();
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(mx, my);
@@ -132,7 +136,7 @@ export default function StarBackground() {
       }
 
       // Mouse glow orb
-      if (mx > 0 && mx < W) {
+      if (!light && mx > 0 && mx < W) {
         const mgrd = ctx.createRadialGradient(mx, my, 0, mx, my, 60);
         mgrd.addColorStop(0, `rgba(${ACCENT.r},${ACCENT.g},${ACCENT.b},0.08)`);
         mgrd.addColorStop(1, `rgba(${ACCENT.r},${ACCENT.g},${ACCENT.b},0)`);
@@ -165,6 +169,7 @@ export default function StarBackground() {
   return (
     <canvas
       ref={canvasRef}
+      className="star-canvas"
       style={{
         position: 'fixed',
         inset: 0,

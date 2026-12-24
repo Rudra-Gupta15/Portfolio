@@ -16,7 +16,7 @@ const KaggleLogo = () => (
 );
 
 const ChromeLogo = () => (
-  <svg width="22" height="22" viewBox="0 0 48 48" style={{ display: 'block', margin: '0 auto' }}>
+  <svg className="keep-color" width="22" height="22" viewBox="0 0 48 48" style={{ display: 'block', margin: '0 auto' }}>
     <circle cx="24" cy="24" r="24" fill="#DB4437" />
     <path d="M24 24 L44 24 A20 20 0 0 1 12 42 Z" fill="#0F9D58" />
     <path d="M24 24 L12 42 A20 20 0 0 1 4 16 Z" fill="#F4B400" />

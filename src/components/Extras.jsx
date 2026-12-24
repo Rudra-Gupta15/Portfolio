@@ -361,7 +361,7 @@ const CERTS = [
    ACHIEVEMENTS DATA
 ══════════════════════════════════════════ */
 const ChromeLogo = ({ size = 22 }) => (
-  <svg width={size} height={size} viewBox="0 0 48 48">
+  <svg className="keep-color" width={size} height={size} viewBox="0 0 48 48">
     <circle cx="24" cy="24" r="24" fill="#DB4437" />
     <path d="M24 24 L44 24 A20 20 0 0 1 12 42 Z" fill="#0F9D58" />
     <path d="M24 24 L12 42 A20 20 0 0 1 4 16 Z" fill="#F4B400" />
@@ -1125,7 +1125,7 @@ export function Publications() {
             <div className="pub-card sr-item sr-d3">
               <div className="pub-card-left">
                 <div className="pub-img-frame">
-                  <img src="/images/proj-vaultcraft.png" alt="VaultCraft Extension" className="pub-cert-img" />
+                  <img src="/images/proj-vaultcraft.png?v=2" alt="VaultCraft Extension" className="pub-cert-img" />
                 </div>
                 <a
                   href="https://chromewebstore.google.com/detail/vaultcraft-smart-inventor/aeadbbachelnncoamakagcidapdenglb"
@@ -1169,7 +1169,7 @@ export function Publications() {
             <div className="pub-card sr-item sr-d4">
               <div className="pub-card-left">
                 <div className="pub-img-frame">
-                  <img src="/images/proj-gamevalue.png" alt="GameValue Extension" className="pub-cert-img" />
+                  <img src="/images/proj-gamevalue.png?v=2" alt="GameValue Extension" className="pub-cert-img" />
                 </div>
                 <a
                   href="https://chromewebstore.google.com/detail/gamevalue-%E2%80%94-steam-deal-pr/obfhccegbcmojihajljanhnnpfikkhii"
