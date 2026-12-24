@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 const PARTICLE_COUNT = 80;
 const CONNECTION_DIST = 130;
 const MOUSE_REPEL_DIST = 100;
-const ACCENT = { r: 212, g: 168, b: 67 }; // gold
+const ACCENT = { r: 255, g: 255, b: 255 }; // white
 
 function rand(min, max) { return Math.random() * (max - min) + min; }
 

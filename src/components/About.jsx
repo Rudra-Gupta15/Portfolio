@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 const ProjectsLogo = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a855f7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', margin: '0 auto' }}>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', margin: '0 auto' }}>
     <polygon points="12 2 2 7 12 12 22 7 12 2" />
     <polyline points="2 17 12 22 22 17" />
     <polyline points="2 12 12 17 22 12" />
@@ -9,16 +9,9 @@ const ProjectsLogo = () => (
 );
 
 const KaggleLogo = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style={{ display: 'block', margin: '0 auto' }}>
-    <defs>
-      <linearGradient id="kaggleBadgeAbout" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#f59e0b" />
-        <stop offset="50%" stopColor="#fde68a" />
-        <stop offset="100%" stopColor="#e6f4ea" />
-      </linearGradient>
-    </defs>
-    <rect x="1.5" y="1.5" width="21" height="21" rx="4.5" fill="url(#kaggleBadgeAbout)" stroke="rgba(255,255,255,0.45)" strokeWidth="0.8" />
-    <path d="M8.5 5v14M16 9.5L9.8 14.5l6.2 4.5M14.3 9.5h2.2" stroke="#18181b" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+  <svg width="26" height="26" viewBox="0 0 24 24" style={{ display: 'block', margin: '0 auto', color: '#f4f4f5' }} aria-hidden="true">
+    <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="6" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+    <g transform="translate(2.4 2.4) scale(0.8)"><path d="M7.5 3.5v17M16.5 8.5 7.6 15.6M11.2 12.8 16.8 20.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></g>
   </svg>
 );
 
@@ -32,7 +25,7 @@ const ChromeLogo = () => (
 );
 
 const DownloadsLogo = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4da8e8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', margin: '0 auto' }}>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', margin: '0 auto' }}>
     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
     <circle cx="9" cy="7" r="4" />
     <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
@@ -41,7 +34,7 @@ const DownloadsLogo = () => (
 );
 
 const AgentChipLogo = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d4a843" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
     <rect x="4" y="4" width="16" height="16" rx="2" />
     <rect x="9" y="9" width="6" height="6" />
     <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
@@ -49,14 +42,14 @@ const AgentChipLogo = () => (
 );
 
 const VisionLogo = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4da8e8" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
     <circle cx="12" cy="12" r="3" />
   </svg>
 );
 
 const FullStackLogo = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a855f7" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
     <polyline points="16 18 22 12 16 6" />
     <polyline points="8 6 2 12 8 18" />
     <line x1="14" y1="4" x2="10" y2="20" />
@@ -64,22 +57,22 @@ const FullStackLogo = () => (
 );
 
 const STATS = [
-  { n: '15+', icon: <ProjectsLogo />, label: 'Projects Built', sub: 'in production', color: '#a855f7' },
+  { n: '15+', icon: <ProjectsLogo />, label: 'Projects Built', sub: 'in production', color: '#ffffff' },
   { n: 'Top 2.1%', icon: <KaggleLogo />, label: 'Kaggle Global', sub: (
     <span style={{ display: 'flex', flexDirection: 'column', gap: '2px', alignItems: 'center' }}>
       <span>Datasets: 263 / 12.7k</span>
       <span>Notebooks: 2.3k / 61k</span>
     </span>
-  ), color: '#d4a843' },
-  { n: '5', icon: <ChromeLogo />, label: 'Extensions Built', sub: 'Chrome + Firefox compatible', color: '#5be05b' },
-  { n: '7,230+', icon: <DownloadsLogo />, label: 'Downloads', sub: 'Across 5 Chrome Extensions', color: '#4da8e8' },
+  ), color: '#ffffff' },
+  { n: '5', icon: <ChromeLogo />, label: 'Extensions Built', sub: 'Chrome + Firefox compatible', color: '#ffffff' },
+  { n: '7,230+', icon: <DownloadsLogo />, label: 'Downloads', sub: 'Across 5 Chrome Extensions', color: '#ffffff' },
 ];
 
 const TRAITS = [
   {
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="rgba(212,168,67,0.18)" />
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="rgba(255, 255, 255,0.18)" />
       </svg>
     ),
     label: 'Fast Learner',
@@ -87,7 +80,7 @@ const TRAITS = [
   {
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9 3h6M10 3v6l-4.5 8.5A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-2.5L14 9V3" fill="rgba(212,168,67,0.18)" />
+        <path d="M9 3h6M10 3v6l-4.5 8.5A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-2.5L14 9V3" fill="rgba(255, 255, 255,0.18)" />
       </svg>
     ),
     label: 'Research-Driven',
@@ -116,7 +109,7 @@ const TRAITS = [
   {
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" fill="rgba(212,168,67,0.18)" />
+        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" fill="rgba(255, 255, 255,0.18)" />
         <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
       </svg>
     ),
@@ -125,7 +118,7 @@ const TRAITS = [
   {
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9 18h6M10 22h4M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" fill="rgba(212,168,67,0.18)" />
+        <path d="M9 18h6M10 22h4M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" fill="rgba(255, 255, 255,0.18)" />
       </svg>
     ),
     label: 'Innovator',
@@ -136,21 +129,21 @@ const SPECS = [
   {
     icon: <AgentChipLogo />, title: 'LLM & Autonomous Agents',
     desc: 'Building self-correcting AI systems like CodeFix and privacy-first local LLM assistants.',
-    accent: '#d4a843', accentRgb: '212,168,67',
+    accent: '#ffffff', accentRgb: '255,255,255',
     chips: ['Ollama', 'FastAPI', 'LangChain'],
     stat: 'Zero', statLabel: 'Cloud Cost',
   },
   {
     icon: <VisionLogo />, title: 'Computer Vision',
     desc: 'Developing high-precision biometric systems and real-time ASL recognition models.',
-    accent: '#4da8e8', accentRgb: '77,168,232',
+    accent: '#ffffff', accentRgb: '255,255,255',
     chips: ['Face-API', 'OpenCV', 'YOLOv8'],
     stat: 'Local', statLabel: 'Processing',
   },
   {
     icon: <FullStackLogo />, title: 'Full-Stack Platforms',
     desc: 'Architecting production-ready platforms like PrepMaster and ConvoSec AI.',
-    accent: '#a855f7', accentRgb: '168,85,247',
+    accent: '#ffffff', accentRgb: '255,255,255',
     chips: ['React', 'Node.js', 'Vercel'],
     stat: '4K+', statLabel: 'Users',
   },
@@ -168,26 +161,31 @@ export default function About() {
       <div className="abt-row1">
         {/* Bio card */}
         <div className="ab-card abt-bio-card">
-          <div className="ab-bio-tag">
-            <span className="ab-dot" />
-            Kaggle: Dataset Expert (Rank 263/12,666 • 3/4 Silver to Master) • Code Expert (Rank 2,336/61,392) • 11 datasets, 13 notebooks & 2 models
+          {/* status line */}
+          <div className="bio-meta">
+            <span className="bio-status"><i />Open to opportunities</span>
+            <span>Nagpur, India</span>
+            <span>B.Tech Electronics · 8.64 CGPA</span>
           </div>
-          <p className="ab-bio-text">
-            I am an <strong>Electronics Engineering graduate</strong> and <strong>Jr. Software Developer (AI/ML)</strong> focused on building high-impact, AI-driven solutions that bridge hardware, software, and intelligent systems. I specialize in developing intelligent, privacy-first systems such as <strong>CodeFix</strong> and <strong>Biometric Attendance System</strong>, alongside production-grade platforms like <strong>PrepMaster</strong> and <strong>ResumeAI</strong>.
-          </p>
 
-          <p className="ab-bio-text">
-            I thrive on the full journey: <strong>Concept → Model → Deployment</strong>. My technical stack spans Python, C/C++, OpenCV, Flask, React, and Node.js.
-          </p>
+          {/* headline */}
+          <h3 className="bio-lead">
+            I build <span>privacy-first AI</span> and ship <span>products people actually use</span>.
+          </h3>
 
-          <p className="ab-bio-text">
-            As founder of <strong>Oudrin Studio</strong>, I have shipped <strong>5 Chrome extensions</strong> with <strong>7,230+ installs</strong> and published datasets that rank me in the <strong>top 2.1% on Kaggle</strong>.
-          </p>
+          <div className="bio-story">
+            <p>
+              It started with Science and Computer Science at <b>St. Paul School, Nagpur</b>, where I wrote my first lines of code. I went on to study <b>Electronics Engineering at YCCE Nagpur</b> (2022–2026, 8.64 CGPA), specialising in VLSI and embedded systems, and got hands-on with real hardware as an <b>Engineering Intern at Raj Food Machine</b>, wiring sensors and automating industrial machines.
+            </p>
+            <p>
+              Bridging hardware and AI became my focus. I built a multi-scale <b>ASL recognition system</b> with YOLOv8 and CNNs, published research on a sign language translator at <b>IEEE ICETEMS 2026</b>, and led sponsorship as Vice President of the ICON Technical Fest. On the side I taught myself Unity, shipped 2 games, and published <b>Chrome extensions with 7,230+ installs</b>.
+            </p>
+            <p>
+              In 2026 I joined <b>Prevoyance IT Solutions</b> as an AI/ML Intern and moved into the <b>Jr. Software Developer (AI/ML)</b> role, where I now build LLM-powered applications and ML pipelines from concept to deployment.
+            </p>
+          </div>
 
-          <p className="ab-bio-text">
-            <strong style={{ color: '#c084fc' }}>My ultimate philosophy is delivering impact.</strong>{' '}
-            Whether I'm architecting a computer vision system, fine-tuning an LLM, or deploying a full-stack platform, my focus remains the same: <strong>building seamless, interactive technology that works in the real world.</strong>
-          </p>
+          <div className="bio-divider"><span>Strengths</span></div>
           <div className="ab-trait-row">
             {TRAITS.map(t => (
               <span key={t.label} className="ab-trait">
@@ -236,12 +234,6 @@ export default function About() {
         ))}
       </div>
 
-      {/* ROW 3: Quote */}
-      <div className="ab-card abt-quote-card" style={{ marginTop: 14 }}>
-        <div className="abt-q-mark">"</div>
-        <p className="abt-q-text">Continuously learning and looking for opportunities where I can apply my skills, grow as a developer, and contribute to impactful software and AI-driven solutions.</p>
-        <div className="abt-q-author">— Rudra Kumar Gupta</div>
-      </div>
 
     </section>
   );

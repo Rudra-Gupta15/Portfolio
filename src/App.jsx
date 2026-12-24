@@ -11,9 +11,11 @@ import { Publications, Certifications, Achievements } from './components/Extras'
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import useMagneticTilt from './components/useMagneticTilt';
+import useScrollReveal from './hooks/useScrollReveal';
 
 export default function App() {
   useMagneticTilt('.pcard');
+  useScrollReveal();
   return (
     <>
       <StarBackground />

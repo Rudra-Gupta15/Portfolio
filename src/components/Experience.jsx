@@ -1,5 +1,7 @@
 import { useRef, useEffect } from 'react';
+import usePinnedScroll from '../hooks/usePinnedScroll';
 import useAutoScroll from '../hooks/useAutoScroll';
+import { tagLogo } from './Extras';
 
 const TIMELINE = [
   /* {
@@ -21,7 +23,7 @@ const TIMELINE = [
   role: 'Jr. Software Developer (AI/ML)',
   org: 'Prevoyance IT Solutions Pvt Ltd',
   type: 'work',
-  accent: '#d4a843',
+  accent: '#ffffff',
   desc: 'Building and developing real-world software solutions with a focus on AI/ML, LLMs, and scalable intelligent systems.',
   bullets: [
     'Developing production-ready AI/ML and software solutions.',
@@ -79,7 +81,7 @@ const TIMELINE = [
     role: 'AIML Intern',
     org: 'Prevoyance IT Solutions Pvt Ltd',
     type: 'work',
-    accent: '#d4a843',
+    accent: '#ffffff',
     desc: 'Engineering real-world AI/ML solutions, focusing on LLMs and deep learning to solve complex problems.',
     bullets: [
       'Architecting & deploying production-grade LLM and DL solutions.',
@@ -150,42 +152,96 @@ const TIMELINE = [
   },
 ];
 
+// ── card helpers ──
+const Ico = ({ d, children }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {d ? <path d={d} /> : children}
+  </svg>
+);
+const ICONS = {
+  box: <Ico><path d="M21 8 12 3 3 8v8l9 5 9-5z" /><path d="m3 8 9 5 9-5M12 13v8" /></Ico>,
+  rocket: <Ico><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9A2.2 2.2 0 0 0 5 15z" /><path d="M12 15 9 12a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z" /></Ico>,
+  shield: <Ico><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><rect x="9.5" y="10.5" width="5" height="4" rx="1" /><path d="M10.5 10.5V9a1.5 1.5 0 0 1 3 0v1.5" /></Ico>,
+  code: <Ico d="m8 17-5-5 5-5M16 7l5 5-5 5M14 4l-4 16" />,
+  chart: <Ico d="M3 3v18h18M7 15l4-4 3 3 5-6" />,
+  cpu: <Ico><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></Ico>,
+  brief: <Ico><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5h6v2M3 12h18" /></Ico>,
+  cap: <Ico><path d="M2 9 12 4l10 5-10 5z" /><path d="M6 11v5c2 2 10 2 12 0v-5" /></Ico>,
+  game: <Ico><rect x="2" y="7" width="20" height="11" rx="5" /><path d="M7 12.5h4M9 10.5v4M15.5 11.5h.01M17.5 13.5h.01" /></Ico>,
+  user: <Ico><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6" /></Ico>,
+  chrome: <Ico><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.5" /><path d="M12 8.5h8.5M8.97 13.75 4.7 6.4M15.03 13.75 10.8 21" /></Ico>,
+};
+const POINT_ICONS = [ICONS.box, ICONS.rocket, ICONS.shield, ICONS.code, ICONS.chart, ICONS.cpu];
+const TYPE_ICON = { work: ICONS.brief, self: ICONS.user, edu: ICONS.cap };
+
+const orgLogo = (item) => {
+  if (/oudrin/i.test(item.org)) return <img src="/images/oudrin-round.png" alt="" />;
+  if (/chrome/i.test(item.org)) return ICONS.chrome;
+  if (/unity/i.test(item.org)) return ICONS.game;
+  if (item.type === 'edu') return ICONS.cap;
+  return ICONS.brief;
+};
+
+// "Founder & Software Architect" -> "Founder &" / "Software Architect" (second part dimmed)
+const splitRole = (role) => {
+  const amp = role.indexOf(' & ');
+  if (amp > 0) return <>{role.slice(0, amp + 2)}<span>{role.slice(amp + 2)}</span></>;
+  const w = role.split(' ');
+  if (w.length < 3) return role;
+  const cut = Math.ceil(w.length / 2);
+  return <>{w.slice(0, cut).join(' ')} <span>{w.slice(cut).join(' ')}</span></>;
+};
+
+// bold the organisation's name where it appears in the description
+const highlightOrg = (desc, org) => {
+  const name = org.split(' · ')[0].split(',')[0].trim();
+  const i = name.length > 3 ? desc.indexOf(name) : -1;
+  if (i < 0) return desc;
+  return <>{desc.slice(0, i)}<strong>{name}</strong>{desc.slice(i + name.length)}</>;
+};
+
 const TYPE_BADGE = {
-  work: { label: 'Work', color: '#d4a843' },
+  work: { label: 'Work', color: '#ffffff' },
   self: { label: 'Self', color: '#a855f7' },
   edu: { label: 'Edu', color: '#4da8e8' },
 };
 
 export default function Experience() {
   const scrollRef = useRef(null);
-  useAutoScroll(scrollRef, 5000);
   const sectionRef = useRef(null);
+  const pinRef = useRef(null);
 
-  // Scroll-reveal: each card fades + slides up when section enters viewport
+  // Laptops & desktops: the section pins and scrolling down slides the timeline sideways
+  const pinned = usePinnedScroll(sectionRef, pinRef, scrollRef, {
+    onMove: (pos, max) => {
+      const fill = sectionRef.current?.querySelector('.htl-progress-fill');
+      if (fill && max > 0) fill.style.width = `${(pos / max) * 100}%`;
+    },
+  });
+  // phones/tablets keep the swipe carousel with auto-advance
+  useAutoScroll(scrollRef, 5000, { enabled: !pinned });
+
+  // Reveal: all cards fade in (staggered) when the timeline scrolls into view.
+  // Observing the strip, not each card, so cards parked off to the side still appear.
   useEffect(() => {
-    const items = sectionRef.current?.querySelectorAll('.htl-item');
-    if (!items) return;
-
+    const strip = scrollRef.current;
+    if (!strip) return undefined;
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('htl-item--visible');
-            observer.unobserve(entry.target);
-          }
-        });
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        strip.querySelectorAll('.htl-item').forEach(el => el.classList.add('htl-item--visible'));
+        observer.disconnect();
       },
-      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.1 }
     );
-
-    items.forEach((el) => observer.observe(el));
+    observer.observe(strip);
     return () => observer.disconnect();
   }, []);
 
   const scroll = (dir) => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollBy({ left: dir * 380, behavior: 'smooth' });
-    }
+    // when pinned, the cards follow the page scroll, so move the page instead
+    if (pinned) window.scrollBy({ top: dir * 380, behavior: 'smooth' });
+    else if (scrollRef.current) scrollRef.current.scrollBy({ left: dir * 380, behavior: 'smooth' });
   };
 
   return (
@@ -230,9 +286,9 @@ export default function Experience() {
         .htl-scroll-btn {
           width: 38px; height: 38px;
           border-radius: 50%;
-          border: 1px solid rgba(212,168,67,0.3);
-          background: rgba(212,168,67,0.07);
-          color: #d4a843;
+          border: 1px solid rgba(255, 255, 255,0.3);
+          background: rgba(255, 255, 255,0.07);
+          color: #ffffff;
           font-size: 1.1rem;
           cursor: pointer;
           display: flex;
@@ -243,8 +299,8 @@ export default function Experience() {
           line-height: 1;
         }
         .htl-scroll-btn:hover {
-          background: rgba(212,168,67,0.18);
-          border-color: rgba(212,168,67,0.6);
+          background: rgba(255, 255, 255,0.18);
+          border-color: rgba(255, 255, 255,0.6);
         }
 
         /* ─── Scroll track ─── */
@@ -338,7 +394,7 @@ export default function Experience() {
           border: 1px solid color-mix(in srgb, var(--accent) 26%, rgba(255,255,255,0.08));
           border-radius: 18px;
           padding: 20px;
-          background: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(25, 55, 105, 0.22) 100%);
+          background: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(40, 40, 45, 0.22) 100%);
           backdrop-filter: blur(4px);
           box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
           display: flex;
@@ -375,7 +431,7 @@ export default function Experience() {
         .htl-role {
           font-size: 0.95rem;
           font-weight: 700;
-          color: #f0e6c8;
+          color: #ffffff;
           line-height: 1.3;
         }
         .htl-org {
@@ -449,8 +505,8 @@ export default function Experience() {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: var(--accent, #d4a843);
-          box-shadow: 0 0 8px color-mix(in srgb, var(--accent, #d4a843) 65%, transparent);
+          background: var(--accent, #ffffff);
+          box-shadow: 0 0 8px color-mix(in srgb, var(--accent, #ffffff) 65%, transparent);
           flex-shrink: 0;
         }
 
@@ -471,7 +527,7 @@ export default function Experience() {
         }
         .htl-progress-fill {
           height: 100%;
-          background: linear-gradient(90deg, #d4a843, #a855f7);
+          background: linear-gradient(90deg, rgba(255,255,255,0.55), #ffffff);
           border-radius: 2px;
           transition: width 0.1s ease;
           width: 0%;
@@ -489,6 +545,7 @@ export default function Experience() {
         }
       `}</style>
 
+      <div className="htl-pin" ref={pinRef}>
       <div className="sec-label">04 — Professional Path</div>
 
       <div className="htl-header">
@@ -523,51 +580,78 @@ export default function Experience() {
           if (fill) fill.style.width = pct + '%';
         }}
       >
+        <div className="htl-track">
         {TIMELINE.map((item, i) => {
           const badge = TYPE_BADGE[item.type];
           return (
             <div className="htl-item" key={i}>
-              <div className="htl-node">
+              <div className={`htl-node${item.date === 'Current' ? ' is-now' : ''}`}>
                 <div className="htl-dot" style={{ '--dc': item.accent }} />
-                <div className="htl-date-pill" style={{ '--dc': item.accent }}>{item.date}</div>
-              </div>
-              <div className="htl-card" style={{ '--accent': item.accent }}>
-                <div className="htl-card-top">
-                  <div>
-                    <div className="htl-role">{item.role}</div>
-                    <div className="htl-org">{item.org}</div>
-                  </div>
-                  <span
-                    className="htl-type-badge"
-                    style={{
-                      background: badge.color + '22',
-                      color: badge.color,
-                      border: `1px solid ${badge.color}44`,
-                    }}
-                  >{badge.label}</span>
+                <div className="htl-date-pill" style={{ '--dc': item.accent }}>
+                  {item.date === 'Current' ? 'Now' : item.date}
                 </div>
-                <div className="htl-desc">{item.desc}</div>
+              </div>
+              <div className="htl-card xc" style={{ '--accent': item.accent }}>
+                <span className="xc-curve xc-curve-tl" aria-hidden="true" />
+                <span className="xc-curve xc-curve-br" aria-hidden="true" />
+
+                <div className="xc-head">
+                  <div className="xc-logo">{orgLogo(item)}</div>
+                  <div className="xc-head-text">
+                    <h3 className="xc-role">{splitRole(item.role)}</h3>
+                    <div className="xc-org">{item.org.split(' · ').join('  •  ')}</div>
+                  </div>
+                  <span className="xc-badge">{TYPE_ICON[item.type]}{badge.label}</span>
+                </div>
+
+                <div className="xc-rule"><i /></div>
+
+                <p className="xc-desc">{highlightOrg(item.desc, item.org)}</p>
+
                 {item.bullets.length > 0 && (
-                  <ul className="htl-bullets">
-                    {item.bullets.map(b => <li key={b}>{b}</li>)}
+                  <ul className="xc-points">
+                    {item.bullets.map((b, bi) => {
+                      const k = b.indexOf(':');
+                      return (
+                        <li key={b}>
+                          <span className="xc-point-ico">{POINT_ICONS[bi % POINT_ICONS.length]}</span>
+                          <span className="xc-point-text">
+                            {k > 0 && k < 60
+                              ? <><strong>{b.slice(0, k + 1)}</strong> {b.slice(k + 1).trim()}</>
+                              : b}
+                          </span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
+
                 {item.chips.length > 0 && (
-                  <div className="htl-chips">
-                    {item.chips.map(c => <span className="htl-chip" key={c}>{c}</span>)}
+                  <div className="xc-chips">
+                    {item.chips.map(c => {
+                      const logo = tagLogo(c);
+                      return (
+                        <span className="cc-tag xc-icon-tag" key={c} title={c}>
+                          {logo ? <img src={logo} alt="" /> : <i />}
+                          <em>{c}</em>
+                        </span>
+                      );
+                    })}
                   </div>
                 )}
               </div>
             </div>
           );
         })}
+        </div>
       </div>
 
       <div className="htl-progress-wrap">
         <div className="htl-progress-track">
           <div className="htl-progress-fill" />
         </div>
-        <span className="htl-hint">drag or use arrows to explore</span>
+        <span className="htl-hint">{pinned ? 'keep scrolling to follow the timeline' : 'drag or use arrows to explore'}</span>
+      </div>
       </div>
     </section>
   );

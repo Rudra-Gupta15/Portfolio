@@ -22,7 +22,7 @@ const SOCIAL_LINKS = [
   { 
     label: 'Kaggle', 
     href: 'https://www.kaggle.com/rudrakumargupta', 
-    icon: 'M9 3v18h3v-6.5l5.5 6.5H21l-6.5-7.5L21 3h-3.5L12 9.5V3H9z' 
+    icon: 'M7.5 3.5v17M16.5 8.5 7.6 15.6M11.2 12.8 16.8 20.5', stroke: true 
   },
   {
     label: 'Oudrin Studio',
@@ -95,7 +95,7 @@ const Car = ({ bodyColor, windowColor, direction = true }) => {
         </linearGradient>
         <linearGradient id={`glass-${uid}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor={windowColor} stopOpacity="0.85" />
-          <stop offset="100%" stopColor="#0f172a" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#18181b" stopOpacity="0.9" />
         </linearGradient>
         <radialGradient id={`glow-${uid}`}>
           <stop offset="0%" stopColor="#fef08a" stopOpacity="0.8" />
@@ -204,7 +204,7 @@ const Bike = ({ bodyColor, riderColor, helmetColor, direction = false }) => {
         <path d="M44 29 L51 15" stroke={riderColor} strokeWidth="7.5" strokeLinecap="round" />
         <path d="M51 18 L65 23" stroke={riderColor} strokeWidth="3.8" strokeLinecap="round" />
         <circle cx="54" cy="10" r="6.2" fill={helmetColor} />
-        <path d="M55 7.5 Q60.5 8 60 12 L55 12 Z" fill="#0f172a" opacity="0.85" />
+        <path d="M55 7.5 Q60.5 8 60 12 L55 12 Z" fill="#18181b" opacity="0.85" />
         <path d="M49.5 8 Q52 4.5 56 4.6" stroke="#fff" strokeOpacity="0.4" strokeWidth="1.2" fill="none" />
       </g>
     </svg>
@@ -220,20 +220,21 @@ export default function PortfolioFooter() {
         .footer-container {
           position: relative;
           width: 100%;
-          min-height: 580px;
+          min-height: 700px;
           --walk: 96px;  /* sidewalk strip under the road, where the copyright sits */
           padding-bottom: 0;  /* drop the global footer padding so the copyright sits low on the sidewalk */
-          background: #0a0e27 url('images/background-city.jpg') no-repeat;
-          background-position: center bottom var(--walk);
-          background-size: cover;
+          /* 20% dim over the city image */
+          background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('images/city-night-skyline-footer.jpg') no-repeat #111113;
+          background-position: 0 0, center bottom var(--walk);
+          background-size: 100% 100%, cover;
           overflow: hidden;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
           font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
           /* Fading effect at the top */
-          mask-image: linear-gradient(180deg, transparent 0%, black 150px, black 100%);
-          -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 150px, black 100%);
+          mask-image: linear-gradient(180deg, transparent 0%, black 50px, black 100%);
+          -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 50px, black 100%);
         }
 
         /* centre the copyright pill in the sidewalk strip */
@@ -242,18 +243,7 @@ export default function PortfolioFooter() {
         }
 
         .footer-container::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(
-            to bottom,
-            rgba(2, 6, 23, 0.25) 0%,
-            rgba(2, 6, 23, 0.3) 55%,
-            rgba(2, 6, 23, 0.45) 78%,
-            rgba(2, 6, 23, 0.85) 100%
-          );
-          pointer-events: none;
-          z-index: 1;
+          content: none;
         }
 
         .meteor-layer { 
@@ -305,9 +295,10 @@ export default function PortfolioFooter() {
           right: 80px;
           width: 120px;
           height: 120px;
-          background: #fef3c7;
+          background: url('images/moon.png') center / cover no-repeat;
           border-radius: 50%;
-          box-shadow: 0 0 40px rgba(254, 243, 199, 0.4), inset -20px -20px 40px rgba(0, 0, 0, 0.2);
+          box-shadow: 0 0 40px rgba(255, 255, 255, 0.22), 0 0 90px rgba(255, 255, 255, 0.08);
+          filter: brightness(1.15) contrast(1.05);
           z-index: 3;
         }
 
@@ -426,7 +417,7 @@ export default function PortfolioFooter() {
           content: '';
           position: absolute;
           inset: 0;
-          background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+          background: #f4f4f5;
           opacity: 0;
           transition: opacity 0.4s ease;
         }
@@ -438,11 +429,9 @@ export default function PortfolioFooter() {
         }
         
         .social-btn:hover {
-          border-color: #22d3ee;
+          border-color: #f4f4f5;
           transform: translateY(-8px) scale(1.05);
-          box-shadow: 
-            0 12px 28px rgba(34, 211, 238, 0.4),
-            0 0 40px rgba(34, 211, 238, 0.2);
+          box-shadow: 0 12px 28px rgba(255, 255, 255, 0.15);
         }
 
         .social-btn:hover::before {
@@ -450,7 +439,7 @@ export default function PortfolioFooter() {
         }
 
         .social-btn:hover svg {
-          color: #ffffff;
+          color: #0b0b0c;
           transform: scale(1.1);
         }
 
@@ -459,25 +448,27 @@ export default function PortfolioFooter() {
         }
 
         /* The road covers the image's ground: 20% of the (bottom-anchored, cover-sized) image height */
+        /* The road covers the image's ground: 20% of the (bottom-anchored, cover-sized) image height */
         .road {
           position: absolute;
           left: 0;
           right: 0;
           bottom: 0;
           /* sidewalk + the image's ground (20% of the cover-sized image, which sits var(--walk) up) */
-          height: calc(var(--walk) + max(20%, 7.66vw));
+          height: calc(var(--walk) + max(20%, 9.85vw));
           z-index: 14;
           pointer-events: none;
+          /* black asphalt, grey curbs, dark pavement */
           background:
             linear-gradient(to top,
-              #0b0a18 0,
-              #13112a var(--walk),
-              #6a6296 var(--walk),
-              #6a6296 calc(var(--walk) + 2px),
-              #17152c calc(var(--walk) + 2px),
-              #1d1a35 calc(100% - 4px),
-              #4a4372 calc(100% - 4px),
-              #4a4372 100%);
+              #0a0a0b 0,
+              #111113 var(--walk),
+              #8a8a90 var(--walk),
+              #8a8a90 calc(var(--walk) + 2px),
+              #161617 calc(var(--walk) + 2px),
+              #1b1b1d calc(100% - 4px),
+              #6b6b70 calc(100% - 4px),
+              #6b6b70 100%);
         }
 
         /* subtle asphalt grain */
@@ -488,17 +479,18 @@ export default function PortfolioFooter() {
           right: 0;
           bottom: calc(var(--walk) + 2px);
           top: 4px;
-          background: repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0 2px, transparent 2px 7px);
+          background: repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0 2px, transparent 2px 7px);
         }
 
+        /* white dashed centre line */
         .road-lane {
           position: absolute;
           left: 0;
           right: 0;
           bottom: calc(var(--walk) + (100% - var(--walk)) * 0.46);
-          height: 2px;
-          background: repeating-linear-gradient(90deg, rgba(250, 204, 21, 0.75) 0 30px, transparent 30px 62px);
-          box-shadow: 0 0 6px rgba(250, 204, 21, 0.25);
+          height: 3px;
+          background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 34px, transparent 34px 70px);
+          box-shadow: 0 0 6px rgba(255, 255, 255, 0.15);
         }
 
         .vehicle-stage {
@@ -644,8 +636,6 @@ export default function PortfolioFooter() {
 
       <Asteroids />
 
-      {/* Moon */}
-      <div className="moon" />
 
       <div className="top-content">
         <div className="status-pill">
@@ -667,7 +657,7 @@ export default function PortfolioFooter() {
                 <img src={link.img} alt="" />
               ) : (
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <path d={link.icon} />
+                  {link.stroke ? <path d={link.icon} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /> : <path d={link.icon} />}
                 </svg>
               )}
             </a>

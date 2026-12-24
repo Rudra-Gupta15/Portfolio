@@ -109,24 +109,24 @@ const SHOWCASE_CSS = `
   .oudrin-browser {
     display: flex;
     flex-direction: column;
-    background: linear-gradient(165deg, rgba(255, 255, 255, 0.05) 0%, rgba(25, 55, 105, 0.22) 100%);
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.05) 0%, rgba(40, 40, 45, 0.22) 100%);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
-    border: 1px solid rgba(212, 168, 67, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 20px;
     overflow: hidden;
     box-shadow:
       0 24px 56px rgba(0, 0, 0, 0.55),
-      0 0 36px rgba(212, 168, 67, 0.08),
+      0 0 36px rgba(255, 255, 255, 0.08),
       inset 0 1px 0 rgba(255, 255, 255, 0.08);
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
   }
   .oudrin-browser:hover {
     transform: translateY(-4px);
-    border-color: rgba(232, 197, 116, 0.45);
+    border-color: rgba(255, 255, 255, 0.45);
     box-shadow:
       0 30px 64px rgba(0, 0, 0, 0.62),
-      0 0 44px rgba(212, 168, 67, 0.15),
+      0 0 44px rgba(255, 255, 255, 0.15),
       inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
   .oudrin-screen {
@@ -135,7 +135,7 @@ const SHOWCASE_CSS = `
     display: block;
     min-height: 310px;
     overflow: hidden;
-    background: #070b14;
+    background: #0b0b0c;
   }
   .oudrin-screen img {
     width: 100%;
@@ -151,7 +151,7 @@ const SHOWCASE_CSS = `
   .oudrin-screen-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 58%, rgba(5, 10, 20, 0.88) 100%);
+    background: linear-gradient(180deg, transparent 58%, rgba(10, 10, 12, 0.88) 100%);
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -165,7 +165,7 @@ const SHOWCASE_CSS = `
 
   /* Right: Standalone Info Card */
   .oudrin-info-card {
-    --acc: #8fbfee;
+    --acc: #d4d4d8;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -173,17 +173,17 @@ const SHOWCASE_CSS = `
     justify-content: space-between;
     gap: 16px;
     background:
-      radial-gradient(circle at 92% 8%, rgba(212, 168, 67, 0.08) 0%, transparent 48%),
-      radial-gradient(circle at 8% 95%, rgba(77, 168, 232, 0.06) 0%, transparent 48%),
-      linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(25, 55, 105, 0.22) 100%);
-    border: 1px solid rgba(143, 191, 238, 0.16);
+      radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.08) 0%, transparent 48%),
+      radial-gradient(circle at 8% 95%, rgba(255, 255, 255, 0.03) 0%, transparent 48%),
+      linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(40, 40, 45, 0.22) 100%);
+    border: 1px solid rgba(200, 200, 206, 0.16);
     border-radius: 20px;
     padding: 24px 22px 22px;
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     box-shadow:
       0 24px 56px rgba(0, 0, 0, 0.5),
-      0 0 36px rgba(37, 99, 168, 0.1),
+      0 0 36px rgba(255, 255, 255, 0.04),
       inset 0 1px 0 rgba(255, 255, 255, 0.09);
   }
   .oudrin-info-card::after {
@@ -194,7 +194,7 @@ const SHOWCASE_CSS = `
     width: 190px;
     height: 190px;
     border-radius: 50%;
-    border: 1px solid rgba(143, 191, 238, 0.1);
+    border: 1px solid rgba(200, 200, 206, 0.1);
     pointer-events: none;
   }
   .oudrin-top-row {
@@ -220,7 +220,7 @@ const SHOWCASE_CSS = `
     gap: 6px;
     font-size: 11px;
     font-weight: 600;
-    color: #f1f5f9;
+    color: #f4f4f5;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.14);
     padding: 4px 12px;
@@ -239,7 +239,7 @@ const SHOWCASE_CSS = `
   .oudrin-desc {
     font-size: 12px;
     line-height: 1.5;
-    color: rgba(226, 232, 240, 0.78);
+    color: rgba(212, 212, 216, 0.75);
     margin-top: 6px;
   }
   .oudrin-tabs {
@@ -271,13 +271,13 @@ const SHOWCASE_CSS = `
   }
   .oudrin-tab.active {
     position: relative;
-    background: linear-gradient(180deg, rgba(37, 99, 168, 0.38) 0%, rgba(30, 77, 140, 0.22) 100%);
-    border-color: rgba(143, 191, 238, 0.45);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(63, 63, 70, 0.22) 100%);
+    border-color: rgba(200, 200, 206, 0.45);
     color: #ffffff;
     font-weight: 700;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.1),
-      0 6px 18px rgba(10, 30, 70, 0.45);
+      0 6px 18px rgba(20, 20, 22, 0.45);
   }
   .oudrin-tab.active::after {
     content: '';
@@ -288,7 +288,7 @@ const SHOWCASE_CSS = `
     height: 2px;
     border-radius: 999px;
     background: var(--gold2);
-    box-shadow: 0 0 8px rgba(232, 197, 116, 0.6);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
     transform-origin: left center;
     animation: oudrinProgress var(--rotate-ms, 5000ms) linear forwards;
   }
@@ -306,8 +306,8 @@ const SHOWCASE_CSS = `
   }
   .oudrin-features {
     background:
-      linear-gradient(180deg, rgba(37, 99, 168, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%);
-    border: 1px solid rgba(143, 191, 238, 0.14);
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(200, 200, 206, 0.14);
     transition: border-color 0.3s ease, background 0.3s ease;
     border-radius: 14px;
     padding: 13px 14px;
@@ -332,13 +332,13 @@ const SHOWCASE_CSS = `
     gap: 8px;
     padding-bottom: 9px;
     margin-bottom: 2px;
-    border-bottom: 1px solid rgba(143, 191, 238, 0.12);
+    border-bottom: 1px solid rgba(200, 200, 206, 0.12);
     font-family: var(--fdisp);
     font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #cfe2f7;
+    color: #e4e4e7;
   }
   .oudrin-features-ico {
     display: inline-grid;
@@ -346,8 +346,8 @@ const SHOWCASE_CSS = `
     width: 22px;
     height: 22px;
     border-radius: 7px;
-    background: rgba(143, 191, 238, 0.1);
-    border: 1px solid rgba(143, 191, 238, 0.22);
+    background: rgba(200, 200, 206, 0.1);
+    border: 1px solid rgba(200, 200, 206, 0.22);
   }
   .oudrin-points {
     list-style: none;
@@ -362,7 +362,7 @@ const SHOWCASE_CSS = `
     padding-left: 16px;
     font-size: 11.5px;
     line-height: 1.5;
-    color: rgba(176, 196, 222, 0.82);
+    color: rgba(200, 200, 206, 0.8);
   }
   /* glowing diamond bullet */
   .oudrin-points li::before {
@@ -375,7 +375,7 @@ const SHOWCASE_CSS = `
     transform: rotate(45deg);
     border-radius: 1.5px;
     background: var(--gold2);
-    box-shadow: 0 0 8px rgba(232, 197, 116, 0.55);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
   }
   .oudrin-points strong {
     font-family: var(--fdisp);
@@ -396,7 +396,7 @@ const SHOWCASE_CSS = `
     border-radius: 12px;
     padding: 5px;
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(143, 191, 238, 0.2);
+    border: 1px solid rgba(200, 200, 206, 0.2);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 12px rgba(0, 0, 0, 0.25);
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
@@ -409,8 +409,8 @@ const SHOWCASE_CSS = `
   }
   .oudrin-logo:hover {
     transform: translateY(-3px);
-    border-color: rgba(143, 191, 238, 0.5);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35), 0 0 14px rgba(143, 191, 238, 0.18);
+    border-color: rgba(200, 200, 206, 0.5);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35), 0 0 14px rgba(200, 200, 206, 0.18);
   }
   /* name tooltip on hover */
   .oudrin-logo::after {
@@ -421,9 +421,9 @@ const SHOWCASE_CSS = `
     transform: translate(-50%, 4px);
     padding: 4px 8px;
     border-radius: 6px;
-    background: #0b1424;
-    border: 1px solid rgba(143, 191, 238, 0.25);
-    color: #e2e8f0;
+    background: #121214;
+    border: 1px solid rgba(200, 200, 206, 0.25);
+    color: #e4e4e7;
     font-size: 10px;
     font-weight: 600;
     white-space: nowrap;
@@ -456,7 +456,7 @@ const SHOWCASE_CSS = `
     transition: border-color 0.2s ease, transform 0.2s ease;
   }
   .oudrin-stat:hover {
-    border-color: rgba(212, 168, 67, 0.35);
+    border-color: rgba(255, 255, 255, 0.35);
     transform: translateY(-2px);
   }
   .oudrin-stat-val {
@@ -489,17 +489,17 @@ const SHOWCASE_CSS = `
     padding: 9px 10px;
     border-radius: 10px;
     background: linear-gradient(135deg, var(--gold2) 0%, var(--gold) 100%);
-    color: #0a1628;
+    color: #121214;
     font-size: 11.5px;
     font-weight: 700;
     white-space: nowrap;
     text-decoration: none;
-    box-shadow: 0 6px 20px rgba(212, 168, 67, 0.22);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.22);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
   .oudrin-btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(212, 168, 67, 0.42);
+    box-shadow: 0 10px 26px rgba(255, 255, 255, 0.42);
   }
   .oudrin-btn-secondary {
     display: inline-flex;
@@ -510,7 +510,7 @@ const SHOWCASE_CSS = `
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #f1f5f9;
+    color: #f4f4f5;
     font-size: 11.5px;
     font-weight: 600;
     white-space: nowrap;
@@ -519,7 +519,7 @@ const SHOWCASE_CSS = `
   }
   .oudrin-btn-secondary:hover {
     background: rgba(255, 255, 255, 0.09);
-    border-color: rgba(212, 168, 67, 0.38);
+    border-color: rgba(255, 255, 255, 0.38);
     transform: translateY(-1px);
   }
   @media (max-width: 1100px) {
@@ -592,7 +592,7 @@ export default function StudioShowcase() {
               <span style={{ fontSize: 12, fontWeight: 700, color: '#ffffff' }}>
                 Oudrin Studio · Official Website
               </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 700, color: '#fde047' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 700, color: '#f4f4f5' }}>
                 Open Live <ArrowUpRight size={14} />
               </span>
             </div>
@@ -609,7 +609,7 @@ export default function StudioShowcase() {
           <div>
             <div className="oudrin-top-row">
               <span className="oudrin-eyebrow">
-                <Box size={13} color="#e8c574" />
+                <Box size={13} color="#e5e7eb" />
                 Independent Product Studio
               </span>
             </div>
@@ -631,7 +631,7 @@ export default function StudioShowcase() {
                   className={`oudrin-tab${isActive ? ' active' : ''}`}
                   onClick={() => setActiveId(d.id)}
                 >
-                  <Icon size={13} color={isActive ? '#9cc9f5' : '#7d8fa8'} />
+                  <Icon size={13} color={isActive ? '#d4d4d8' : '#a1a1aa'} />
                   {d.label}
                 </button>
               );
@@ -647,7 +647,7 @@ export default function StudioShowcase() {
                 aria-hidden={d.id !== current.id}
               >
                 <div className="oudrin-features-head">
-                  <span className="oudrin-features-ico"><Layers size={12} color="#9cc9f5" /></span>
+                  <span className="oudrin-features-ico"><Layers size={12} color="#d4d4d8" /></span>
                   {d.label} Highlights
                 </div>
                 <ul className="oudrin-points">
@@ -676,17 +676,17 @@ export default function StudioShowcase() {
 
           <div className="oudrin-stats">
             <div className="oudrin-stat">
-              <Layers size={13} color="#e8c574" />
+              <Layers size={13} color="#e5e7eb" />
               <div className="oudrin-stat-val">5</div>
               <div className="oudrin-stat-lbl">Disciplines</div>
             </div>
             <div className="oudrin-stat">
-              <Package size={13} color="#e8c574" />
+              <Package size={13} color="#e5e7eb" />
               <div className="oudrin-stat-val">8</div>
               <div className="oudrin-stat-lbl">Products</div>
             </div>
             <div className="oudrin-stat">
-              <ShieldCheck size={13} color="#e8c574" />
+              <ShieldCheck size={13} color="#e5e7eb" />
               <div className="oudrin-stat-val">100%</div>
               <div className="oudrin-stat-lbl">Local-First</div>
             </div>

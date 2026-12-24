@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import useAutoScroll from '../hooks/useAutoScroll';
+import usePinnedScroll from '../hooks/usePinnedScroll';
 import { createPortal } from 'react-dom';
 import { Target, Bot, Crown, Trophy, Rocket, BarChart3 } from 'lucide-react';
 
@@ -97,8 +98,8 @@ const CERTS = [
       'Gained hands-on experience in model training, evaluation and deployment',
       'Strengthened problem-solving, research and teamwork skills',
     ],
-    accent: '#d4a843',
-    accentRgb: '212,168,67',
+    accent: '#ffffff',
+    accentRgb: '255,255,255',
     tags: ['AI/ML', 'LLMS', 'MACHINE LEARNING', 'PREVOYANCE IT'],
     badge: 'INTERNSHIP',
     verifyUrl: null,
@@ -408,13 +409,13 @@ const ACHIEVEMENTS = [
     tags: ['Leadership', 'Product Strategy', 'Studio', 'Local-First']
   },
   {
-    icon: <Target size={22} color="#d4a843" strokeWidth={1.9} />,
+    icon: <Target size={22} color="#ffffff" strokeWidth={1.9} />,
     title: 'Vice President — Sponsorship',
     loc: 'College Technical Fest (ICON)',
     date: '2025',
     sub: 'Coordinated with sponsors and corporate partners to secure funding and support for the technical fest. Led team coordination and managed relationships throughout the event.',
-    accent: '#d4a843',
-    accentRgb: '212,168,67',
+    accent: '#ffffff',
+    accentRgb: '255,255,255',
     badge: 'Leadership',
     tags: ['Sponsorship', 'Management', 'Leadership']
   },
@@ -478,7 +479,7 @@ function CertModal({ cert, onClose }) {
         <div
           className="cert-modal-header"
           style={{
-            background: `linear-gradient(135deg, color-mix(in srgb, ${cert.accent} 25%, #0d1f3c), #0d1f3c)`,
+            background: `linear-gradient(135deg, color-mix(in srgb, ${cert.accent} 25%, #18181b), #18181b)`,
             borderBottom: `1px solid ${cert.accent}33`,
           }}
         >
@@ -526,19 +527,189 @@ function CertModal({ cert, onClose }) {
   );
 }
 
+/* ── logos for publication tags (white, to match the monochrome pills) ── */
+const SI_W = n => `https://cdn.simpleicons.org/${n}/ffffff`;
+const GLYPH = d => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>${d}</svg>`)}`;
+const TAG_GLYPHS = {
+  cpu: GLYPH("<rect x='6' y='6' width='12' height='12' rx='2'/><path d='M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4'/>"),
+  eye: GLYPH("<path d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/>"),
+  hand: GLYPH("<path d='M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-3a2 2 0 0 0-4 0'/>"),
+  shield: GLYPH("<path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/>"),
+  spark: GLYPH("<path d='M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12 4.5 10 10 8.5z'/>"),
+  layers: GLYPH("<path d='M12 2 2 7l10 5 10-5z'/><path d='m2 17 10 5 10-5M2 12l10 5 10-5'/>"),
+  brush: GLYPH("<path d='M18 2l4 4-11 11-4-4z'/><path d='M7 13c-3 0-4 3-4 6 3 0 6-1 6-4'/>"),
+  game: GLYPH("<rect x='2' y='7' width='20' height='11' rx='5'/><path d='M7 12.5h4M9 10.5v4'/>"),
+  tag: GLYPH("<path d='M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z'/><circle cx='7.5' cy='7.5' r='1.5'/>"),
+  bolt: GLYPH("<path d='M13 2 3 14h9l-1 8 10-12h-9z'/>"),
+  timer: GLYPH("<circle cx='12' cy='13' r='8'/><path d='M12 9v4l2 2M9 2h6'/>"),
+  plug: GLYPH("<path d='M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4'/>"),
+  cloud: GLYPH("<path d='M17.5 19a4.5 4.5 0 1 0-1-8.9A6 6 0 0 0 5 12a4 4 0 0 0 .5 7z'/>"),
+  code: GLYPH("<path d='m8 17-5-5 5-5M16 7l5 5-5 5'/>"),
+};
+const TAG_LOGOS = [
+  [/^html\/css$/i, SI_W('html5')], [/^express\.js$/i, SI_W('express')], [/^chrome apis$/i, SI_W('googlechrome')],
+  [/^rest apis$/i, GLYPH("<path d='M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4'/>")],
+  [/^ai\/ml$|^ml$|^dl$|deep learning|^llm$|real-world ai|ai solutions|ai integration/i, GLYPH("<path d='M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12 4.5 10 10 8.5z'/>")],
+  [/software development/i, GLYPH("<path d='m8 17-5-5 5-5M16 7l5 5-5 5'/>")],
+  [/problem solving/i, GLYPH("<path d='M9 18h6M10 22h4M15 14c.2-1 .7-1.7 1.5-2.5A4.7 4.7 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.8.8 1.3 1.5 1.5 2.5'/>")],
+  [/product design|game design/i, GLYPH("<path d='M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18z'/><circle cx='11' cy='11' r='2'/>")],
+  [/vlsi|digital electronics|embedded|^plc$/i, GLYPH("<rect x='6' y='6' width='12' height='12' rx='2'/><path d='M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4'/>")],
+  [/^iot$|sensors/i, GLYPH("<path d='M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0'/><circle cx='12' cy='19.5' r='1' fill='white'/>")],
+  [/automation/i, GLYPH("<circle cx='12' cy='12' r='3'/><path d='M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1'/>")],
+  [/mathematics/i, GLYPH("<path d='M5 7h6M8 4v6M14 7h5M5 17l5-5M10 17l-5-5M14 15h5M14 19h5'/>")],
+  [/physics/i, GLYPH("<circle cx='12' cy='12' r='1.5' fill='white'/><ellipse cx='12' cy='12' rx='10' ry='4'/><ellipse cx='12' cy='12' rx='10' ry='4' transform='rotate(60 12 12)'/><ellipse cx='12' cy='12' rx='10' ry='4' transform='rotate(120 12 12)'/>")],
+  [/chemistry/i, GLYPH("<path d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3'/>")],
+  [/computer science/i, GLYPH("<rect x='4' y='5' width='16' height='11' rx='1.5'/><path d='M2 19h20'/>")],
+  [/^chrome api$/i, SI_W('googlechrome')],
+  [/publishing/i, GLYPH("<path d='M12 3v12M7 8l5-5 5 5M4 21h16'/>")],
+  [/product dev/i, GLYPH("<path d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z'/>")],
+  [/product strategy|^strategy$/i, GLYPH("<path d='M12 2 2 7l10 5 10-5z'/><path d='m2 17 10 5 10-5M2 12l10 5 10-5'/>")],
+  [/leadership/i, GLYPH("<path d='m2 8 4 10h12l4-10-6 4-4-6-4 6z'/>")],
+  [/sponsorship/i, GLYPH("<path d='M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17'/><path d='m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.8-2.8l-4.2 3.9'/><path d='m2 16 6 6'/>")],
+  [/management|operations/i, GLYPH("<rect x='3' y='4' width='18' height='17' rx='2'/><path d='M8 2v4M16 2v4M3 10h18M8 15l2 2 4-4'/>")],
+  [/robotics/i, GLYPH("<rect x='4' y='8' width='16' height='12' rx='2'/><path d='M12 4v4M9 13h.01M15 13h.01M9 17h6'/>")],
+  [/competition|excellence/i, GLYPH("<path d='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z'/><path d='M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4'/>")],
+  [/logic/i, GLYPH("<path d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3'/>")],
+  [/data science|datasets/i, GLYPH("<ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/>")],
+  [/studio/i, GLYPH("<path d='M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6'/>")],
+  [/local-first/i, GLYPH("<rect x='4' y='4' width='16' height='12' rx='2'/><path d='M8 20h8M12 16v4'/>")],
+  [/^claude$/i, SI_W('claude')], [/^anthropic$/i, SI_W('anthropic')], [/^python$/i, SI_W('python')],
+  [/^unity/i, SI_W('unity')], [/^c\+\+$/i, SI_W('cplusplus')], [/^intel$/i, SI_W('intel')],
+  [/^aws$|cloud ai/i, GLYPH("<path d='M17.5 19a4.5 4.5 0 1 0-1-8.9A6 6 0 0 0 5 12a4 4 0 0 0 .5 7z'/>")],
+  [/prompt/i, GLYPH("<path d='m8 17-5-5 5-5M16 7l5 5-5 5M14 4l-4 16'/>")],
+  [/^c#$|programming|dsa|algorithm/i, GLYPH("<path d='m8 17-5-5 5-5M16 7l5 5-5 5'/>")],
+  [/games/i, GLYPH("<rect x='2' y='7' width='20' height='11' rx='5'/><path d='M7 12.5h4M9 10.5v4'/>")],
+  [/llm|generative|artificial intelligence|applied ai|ai\/ml|ai ethics/i, GLYPH("<path d='M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12 4.5 10 10 8.5z'/>")],
+  [/art|drawing|creative/i, GLYPH("<path d='M18 2l4 4-11 11-4-4z'/><path d='M7 13c-3 0-4 3-4 6 3 0 6-1 6-4'/>")],
+  [/iit|simplilearn|beginners|workshop|digital india|prevoyance/i, GLYPH("<path d='M2 9 12 4l10 5-10 5z'/><path d='M6 11v5c2 2 10 2 12 0v-5'/>")],
+  [/aero|mechanical/i, GLYPH("<path d='M2 16l20-8-8 12-2-5z'/>")],
+  [/^react/i, SI_W('react')], [/^lucide/i, SI_W('lucide')], [/node/i, SI_W('nodedotjs')],
+  [/vercel/i, SI_W('vercel')], [/^ieee$/i, SI_W('ieee')], [/javascript|pure js/i, SI_W('javascript')],
+  [/^express/i, SI_W('express')], [/next\.?js/i, SI_W('nextdotjs')], [/tailwind/i, SI_W('tailwindcss')],
+  [/framer/i, SI_W('framer')], [/^render$/i, SI_W('render')], [/steam/i, SI_W('steam')],
+  [/manifest|extension|chrome|storage api|content script|declarativenet/i, SI_W('googlechrome')],
+  [/machine learning/i, TAG_GLYPHS.cpu], [/computer vision/i, TAG_GLYPHS.eye], [/sign language/i, TAG_GLYPHS.hand],
+  [/cyber/i, TAG_GLYPHS.shield], [/\bai\b|groq/i, TAG_GLYPHS.spark], [/full stack|web platform/i, TAG_GLYPHS.layers],
+  [/canvas games/i, TAG_GLYPHS.game], [/canvas|svg|spline/i, TAG_GLYPHS.brush], [/price/i, TAG_GLYPHS.tag],
+  [/performance/i, TAG_GLYPHS.bolt], [/pomodoro/i, TAG_GLYPHS.timer], [/meteo/i, TAG_GLYPHS.cloud],
+  [/api/i, TAG_GLYPHS.plug], [/observer/i, TAG_GLYPHS.code],
+];
+export const tagLogo = (name) => (TAG_LOGOS.find(([re]) => re.test(name)) || [])[1];
+
+// status badges + meta-row emojis -> white line icons
+const MORE = {
+  globe: GLYPH("<circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'/>"),
+  mic: GLYPH("<rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8'/>"),
+  live: GLYPH("<circle cx='12' cy='12' r='2' fill='white'/><path d='M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8'/>"),
+  rocket: GLYPH("<path d='M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9A2.2 2.2 0 0 0 5 15z'/><path d='M12 15 9 12a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z'/>"),
+  brief: GLYPH("<rect x='3' y='7' width='18' height='13' rx='2'/><path d='M9 7V5h6v2M3 12h18'/>"),
+  building: GLYPH("<path d='M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6'/>"),
+  puzzle: GLYPH("<path d='M10 3h4v3a2 2 0 1 0 4 0h3v5h-3a2 2 0 1 0 0 4h3v6h-6v-3a2 2 0 1 0-4 0v3H5v-6h3a2 2 0 1 0 0-4H5V6h5z'/>"),
+  grid: GLYPH("<rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/>"),
+  pin: GLYPH("<path d='M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z'/><circle cx='12' cy='9' r='2.5'/>"),
+  cal: GLYPH("<rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/>"),
+  star: GLYPH("<path d='m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z'/>"),
+  user: GLYPH("<circle cx='12' cy='8' r='4'/><path d='M4 21c1-4 4.5-6 8-6s7 2 8 6'/>"),
+  laptop: GLYPH("<rect x='4' y='5' width='16' height='11' rx='1.5'/><path d='M2 19h20'/>"),
+  down: GLYPH("<path d='M3 7l7 7 4-4 7 7M21 12v5h-5'/>"),
+  dl: GLYPH("<path d='M12 3v12M7 10l5 5 5-5M4 21h16'/>"),
+  box: GLYPH("<path d='M21 8 12 3 3 8v8l9 5 9-5z'/><path d='m3 8 9 5 9-5M12 13v8'/>"),
+};
+const BADGE_ICONS = [
+  [/^ieee$/i, SI_W('ieee')], [/conference/i, MORE.globe], [/presented/i, MORE.mic], [/live/i, MORE.live],
+  [/launch|startup/i, MORE.rocket], [/freelance/i, MORE.brief], [/full stack/i, TAG_GLYPHS.layers],
+  [/studio|enterprise/i, MORE.building], [/disciplines/i, MORE.grid], [/^v\d/i, TAG_GLYPHS.tag],
+  [/.*/, MORE.puzzle],   // extension / product names
+];
+const META_ICONS = [
+  ['\u26A1', TAG_GLYPHS.bolt], ['\u2B50', MORE.star], ['\u{1F30D}', MORE.globe], ['\u{1F310}', MORE.globe],
+  ['\u{1F3DB}', MORE.building], ['\u{1F464}', MORE.user], ['\u{1F4BB}', MORE.laptop], ['\u{1F4C5}', MORE.cal],
+  ['\u{1F4C9}', MORE.down], ['\u{1F4CD}', MORE.pin], ['\u{1F4E5}', MORE.dl], ['\u{1F4E6}', MORE.box],
+];
+const EMOJI_RE = /^[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D]+\s*/u;
+const makeIcon = (src, cls) => {
+  const img = document.createElement('img');
+  img.src = src; img.alt = ''; img.className = cls;
+  return img;
+};
+
 /* ══════════════════════════════════════════
    PUBLICATIONS
 ══════════════════════════════════════════ */
 export function Publications() {
   const sectionRef = useScrollReveal('.sr-item');
   const scrollRef = useRef(null);
-  useAutoScroll(scrollRef, 5000);
   const progressRef = useRef(null);
   const [canScroll, setCanScroll] = useState({ left: false, right: true });
+  const pinRef = useRef(null);
+  // laptops & desktops: section pins and scrolling down slides the cards sideways
+  const pinned = usePinnedScroll(sectionRef, pinRef, scrollRef, {
+    snap: true,
+    onMove: (pos, max) => {
+      if (progressRef.current && max > 0) progressRef.current.style.width = `${(pos / max) * 100}%`;
+      setCanScroll({ left: pos > 10, right: pos < max - 10 });
+    },
+  });
+  useAutoScroll(scrollRef, 5000, { enabled: !pinned });
+
+  // two-tone titles: dim the last few words (plain-text titles only); logos in the tags
+  useEffect(() => {
+    const root = sectionRef.current;
+    if (!root) return;
+    root.querySelectorAll('.pub-tag').forEach(tag => {
+      if (tag.dataset.logo) return;
+      const src = tagLogo(tag.textContent.trim());
+      if (!src) return;
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      img.className = 'pub-tag-logo';
+      img.onerror = () => { img.remove(); tag.classList.remove('has-logo'); };
+      tag.prepend(img);
+      tag.classList.add('has-logo');
+      tag.dataset.logo = '1';
+    });
+    // status badges: icon instead of dot (and strip any emoji from the label)
+    root.querySelectorAll('.pub-badge').forEach(badge => {
+      if (badge.dataset.icon) return;
+      const t = badge.firstChild;
+      if (t && t.nodeType === 3) t.textContent = t.textContent.replace(EMOJI_RE, '');
+      const src = (BADGE_ICONS.find(([re]) => re.test(badge.textContent.trim())) || [])[1];
+      badge.prepend(makeIcon(src, 'pub-badge-ico'));
+      badge.classList.add('has-ico');
+      badge.dataset.icon = '1';
+    });
+    // meta row: replace the leading emoji with a matching line icon
+    root.querySelectorAll('.pub-meta > span').forEach(span => {
+      if (span.dataset.icon) return;
+      const t = span.firstChild;
+      if (!t || t.nodeType !== 3) return;
+      const m = t.textContent.match(EMOJI_RE);
+      if (!m) return;
+      const hit = META_ICONS.find(([e]) => m[0].startsWith(e));
+      t.textContent = t.textContent.slice(m[0].length);
+      span.prepend(makeIcon(hit ? hit[1] : MORE.globe, 'pub-meta-ico'));
+      span.dataset.icon = '1';
+    });
+    root.querySelectorAll('.pub-title').forEach(h => {
+      if (h.dataset.split || h.children.length) return;
+      const text = h.textContent.trim();
+      const words = text.split(/\s+/);
+      if (words.length < 3) return;
+      const n = Math.min(3, Math.max(1, Math.floor(words.length / 3)));
+      h.textContent = words.slice(0, -n).join(' ') + ' ';
+      const span = document.createElement('span');
+      span.className = 'pub-title-accent';
+      span.textContent = words.slice(-n).join(' ');
+      h.appendChild(span);
+      h.dataset.split = '1';
+    });
+  }, [sectionRef]);
 
   const scroll = (dir) => {
     if (!scrollRef.current) return;
     const { clientWidth } = scrollRef.current;
+    if (pinned) { window.scrollBy({ top: dir * clientWidth * 0.8, behavior: 'smooth' }); return; }
     scrollRef.current.scrollBy({ left: dir * (clientWidth + 80), behavior: 'smooth' });
   };
 
@@ -558,6 +729,7 @@ export function Publications() {
 
   return (
     <section id="publications" ref={sectionRef}>
+      <div className="xs-pin" ref={pinRef}>
       <style>{REVEAL_CSS}</style>
       <div className="sec-label sr-item sr-d0">05 — Research &amp; Publications</div>
       <div className="cert-header-row">
@@ -932,7 +1104,7 @@ export function Publications() {
                   Tracks real browsing behavior all day and grows a live SVG tree based on actual productivity — not a manually started timer. Features Pomodoro mode, declarativeNetRequest site blocking, YouTube smart detection, weekly stats, and a full task manager. Zero data collection, 100% local.
                 </p>
                 <div className="pub-tags">
-                  {['Manifest V3', 'declarativeNetRequest', 'SVG Animation', 'Chrome Storage API', 'Pomodoro', 'Pure JS'].map(t => (
+                  {['declarativeNetRequest', 'SVG Animation', 'Chrome Storage API', 'Pomodoro', 'Pure JS'].map(t => (
                     <span key={t} className="pub-tag">{t}</span>
                   ))}
                 </div>
@@ -1030,10 +1202,11 @@ export function Publications() {
         </div>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8, padding: '0 24px' }}>
-        <div style={{ flex: 1, height: 2, background: 'rgba(255,255,255,0.07)', borderRadius: 2, overflow: 'hidden' }}>
-          <div ref={progressRef} style={{ height: '100%', background: 'linear-gradient(90deg, #d4a843, #a855f7)', borderRadius: 2, transition: 'width 0.1s ease', width: '0%' }} />
+        <div className="scrollbar-track">
+          <div ref={progressRef} className="scrollbar-fill" style={{ width: '0%' }} />
         </div>
         <span style={{ fontSize: '0.62rem', color: 'rgba(255,255,255,0.2)', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>drag or use arrows to explore</span>
+      </div>
       </div>
     </section>
   );
@@ -1044,15 +1217,24 @@ export function Publications() {
 ══════════════════════════════════════════ */
 export function Certifications() {
   const scrollRef = useRef(null);
-  useAutoScroll(scrollRef, 5000);
   const progressRef = useRef(null);
   const sectionRef = useScrollReveal('.sr-item');
   const [selected, setSelected] = useState(null);
   const [canScroll, setCanScroll] = useState({ left: false, right: true });
+  const pinRef = useRef(null);
+  // laptops & desktops: section pins and scrolling down slides the cards sideways
+  const pinned = usePinnedScroll(sectionRef, pinRef, scrollRef, {
+    onMove: (pos, max) => {
+      if (progressRef.current && max > 0) progressRef.current.style.width = `${(pos / max) * 100}%`;
+      setCanScroll({ left: pos > 10, right: pos < max - 10 });
+    },
+  });
+  useAutoScroll(scrollRef, 5000, { enabled: !pinned });
 
   const scroll = (dir) => {
     if (!scrollRef.current) return;
     const { clientWidth } = scrollRef.current;
+    if (pinned) { window.scrollBy({ top: dir * clientWidth * 0.8, behavior: 'smooth' }); return; }
     scrollRef.current.scrollBy({ left: dir * clientWidth * 0.8, behavior: 'smooth' });
   };
 
@@ -1072,6 +1254,7 @@ export function Certifications() {
 
   return (
     <section id="certs" ref={sectionRef}>
+      <div className="xs-pin" ref={pinRef}>
       <div className="sec-label sr-item sr-d0">06 — Certifications &amp; Courses</div>
       <div className="cert-header-row">
         <div>
@@ -1097,54 +1280,62 @@ export function Certifications() {
                 key={c.title}
                 className={`cert-tile sr-item sr-d${Math.min(i, 7)}`}
                 style={{
-                  '--accent': c.badge === 'INTERNSHIP' ? '#d4a843' : '#4da8e8',
-                  '--accent-rgb': c.badge === 'INTERNSHIP' ? '212,168,67' : '77,168,232',
+                  '--accent': c.badge === 'INTERNSHIP' ? '#ffffff' : '#4da8e8',
+                  '--accent-rgb': c.badge === 'INTERNSHIP' ? '255,255,255' : '77,168,232',
                 }}
                 onClick={() => setSelected(c)}
               >
-                <div className="cert-tile-glow" />
-                <div className="cert-tile-bar" />
+                <span className="cc-curve cc-curve-tl" aria-hidden="true" />
+                <span className="cc-curve cc-curve-br" aria-hidden="true" />
 
-                {/* Certificate image preview */}
-                {c.image && (
-                  <div className="cert-tile-img-strip">
-                    <img src={c.image} alt={c.title} className="cert-tile-img" />
-                    <div className="cert-tile-img-overlay" />
+                {/* Certificate preview in a framed tile */}
+                <div className="cc-frame">
+                  {c.image ? (
+                    <img src={c.image} alt={c.title} />
+                  ) : (
+                    /* no scan available: drawn placeholder certificate keeps the layout consistent */
+                    <div className="cc-demo" aria-label={`${c.title} certificate`}>
+                      <div className="cc-demo-inner">
+                        <span className="cc-demo-kicker">Certificate of {c.badge === 'INTERNSHIP' ? 'Internship' : 'Completion'}</span>
+                        <span className="cc-demo-name">Rudra Gupta</span>
+                        <span className="cc-demo-line">has successfully completed</span>
+                        <span className="cc-demo-course">{c.title}</span>
+                        <div className="cc-demo-foot">
+                          <span>{c.issuer}</span>
+                          <i className="cc-demo-seal" />
+                          <span>{c.dateShort || c.date}</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="cert-tile-content cc-body">
+                  <span className="cc-badge"><i />{c.badge}</span>
+                  <h3 className="cc-title">{c.title}</h3>
+                  <div className="cc-rule"><i /></div>
+
+                  <div className="cc-meta">
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z" /></svg>
+                      {c.issuer}
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+                      {c.dateShort || c.date}
+                    </span>
                   </div>
-                )}
 
-                <div className="cert-tile-content">
-                  {/* Badge + Date row */}
-                  <div className="cert-tile-top">
-                    <span className="cert-tile-badge">{c.badge}</span>
-                    <span className="cert-tile-date">{c.dateShort || c.date}</span>
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="cert-tile-title">{c.title}</h3>
-
-                  {/* Issuer */}
-                  <div className="cert-tile-issuer">{c.issuer}</div>
-
-                  {/* Date line */}
-                  <div className="cert-tile-dateline">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{flexShrink:0,opacity:0.55}}>
-                      <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-                    </svg>
-                    <span>{c.date}</span>
-                  </div>
-
-                  {/* Key Highlights */}
                   {c.highlights && c.highlights.length > 0 && (
-                    <div className="cert-tile-highlights">
-                      <div className="cert-tile-hl-label">KEY HIGHLIGHTS</div>
-                      <ul className="cert-tile-hl-list">
-                        {c.highlights.slice(0, 3).map((h, hi) => (
-                          <li key={hi} className="cert-tile-hl-item">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{flexShrink:0,color:'var(--accent)'}}>
-                              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                              <polyline points="22 4 12 14.01 9 11.01"/>
-                            </svg>
+                    <div className="cc-hl">
+                      <div className="cc-hl-label">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /></svg>
+                        Key Highlights
+                      </div>
+                      <ul>
+                        {c.highlights.slice(0, 2).map((h, hi) => (
+                          <li key={hi}>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></svg>
                             <span>{h}</span>
                           </li>
                         ))}
@@ -1152,17 +1343,22 @@ export function Certifications() {
                     </div>
                   )}
 
-                  {/* Tags */}
-                  <div className="cert-tile-tags">
-                    {c.tags.slice(0, 3).map(t => (
-                      <span key={t} className="cert-tile-tag">{t}</span>
-                    ))}
+                  <div className="cc-tags">
+                    {c.tags.slice(0, 3).map(t => {
+                      const logo = tagLogo(t);
+                      return (
+                        <span key={t} className="cc-tag" title={t}>
+                          {logo ? <img src={logo} alt="" /> : <i />}
+                          <em>{t}</em>
+                        </span>
+                      );
+                    })}
                   </div>
 
-                  {/* Footer link */}
-                  <div className="cert-tile-tap">
-                    <span>CLICK TO VIEW CERTIFICATE</span>
-                    <span className="cert-tile-arrow">→</span>
+                  <div className="cc-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+                    <span>Click to View Certificate</span>
+                    <b>→</b>
                   </div>
                 </div>
               </div>
@@ -1171,10 +1367,11 @@ export function Certifications() {
         </div>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 16, padding: '0 24px' }}>
-        <div style={{ flex: 1, height: 2, background: 'rgba(255,255,255,0.07)', borderRadius: 2, overflow: 'hidden' }}>
-          <div ref={progressRef} style={{ height: '100%', background: 'linear-gradient(90deg, #d4a843, #a855f7)', borderRadius: 2, transition: 'width 0.1s ease', width: '0%' }} />
+        <div className="scrollbar-track">
+          <div ref={progressRef} className="scrollbar-fill" style={{ width: '0%' }} />
         </div>
         <span style={{ fontSize: '0.62rem', color: 'rgba(255,255,255,0.2)', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>drag or use arrows to explore</span>
+      </div>
       </div>
       {selected && <CertModal cert={selected} onClose={() => setSelected(null)} />}
     </section>
@@ -1186,14 +1383,23 @@ export function Certifications() {
 ══════════════════════════════════════════ */
 export function Achievements() {
   const scrollRef = useRef(null);
-  useAutoScroll(scrollRef, 5000);
   const progressRef = useRef(null);
   const sectionRef = useScrollReveal('.sr-item');
   const [canScroll, setCanScroll] = useState({ left: false, right: true });
+  const pinRef = useRef(null);
+  // laptops & desktops: section pins and scrolling down slides the cards sideways
+  const pinned = usePinnedScroll(sectionRef, pinRef, scrollRef, {
+    onMove: (pos, max) => {
+      if (progressRef.current && max > 0) progressRef.current.style.width = `${(pos / max) * 100}%`;
+      setCanScroll({ left: pos > 10, right: pos < max - 10 });
+    },
+  });
+  useAutoScroll(scrollRef, 5000, { enabled: !pinned });
 
   const scroll = (dir) => {
     if (!scrollRef.current) return;
     const { clientWidth } = scrollRef.current;
+    if (pinned) { window.scrollBy({ top: dir * clientWidth * 0.8, behavior: 'smooth' }); return; }
     scrollRef.current.scrollBy({ left: dir * clientWidth * 0.8, behavior: 'smooth' });
   };
 
@@ -1213,6 +1419,7 @@ export function Achievements() {
 
   return (
     <section id="achievements" ref={sectionRef}>
+      <div className="xs-pin" ref={pinRef}>
       <div className="sec-label sr-item sr-d0">07 — Leadership &amp; Achievements</div>
       <div className="cert-header-row">
         <div>
@@ -1253,9 +1460,15 @@ export function Achievements() {
                   </div>
                   <div className="ach-tile-desc">{a.sub}</div>
                   <div className="ach-tile-tags">
-                    {a.tags.map(t => (
-                      <span key={t} className="ach-tile-tag">{t}</span>
-                    ))}
+                    {a.tags.map(t => {
+                      const logo = tagLogo(t);
+                      return (
+                        <span key={t} className="cc-tag ach-icon-tag" title={t}>
+                          {logo ? <img src={logo} alt="" /> : <i />}
+                          <em>{t}</em>
+                        </span>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
@@ -1264,10 +1477,11 @@ export function Achievements() {
         </div>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8, padding: '0 24px' }}>
-        <div style={{ flex: 1, height: 2, background: 'rgba(255,255,255,0.07)', borderRadius: 2, overflow: 'hidden' }}>
-          <div ref={progressRef} style={{ height: '100%', background: 'linear-gradient(90deg, #d4a843, #a855f7)', borderRadius: 2, transition: 'width 0.1s ease', width: '0%' }} />
+        <div className="scrollbar-track">
+          <div ref={progressRef} className="scrollbar-fill" style={{ width: '0%' }} />
         </div>
         <span style={{ fontSize: '0.62rem', color: 'rgba(255,255,255,0.2)', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>drag or use arrows to explore</span>
+      </div>
       </div>
     </section>
   );

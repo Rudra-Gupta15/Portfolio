@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import usePinnedScroll from '../hooks/usePinnedScroll';
 import useAutoScroll from '../hooks/useAutoScroll';
 import { createPortal } from 'react-dom';
 
@@ -27,15 +28,45 @@ function useScrollReveal(selector) {
   return ref;
 }
 
-/* ─── TECHNICAL STEP 1: Define the Icon component ─── */
-const ChromeIcon = ({ size = 15, margin = 6 }) => (
-  <svg width={size} height={size} viewBox="0 0 48 48" style={{ marginRight: margin }}>
-    <circle cx="24" cy="24" r="24" fill="#DB4437" />
-    <path d="M24 24 L44 24 A20 20 0 0 1 12 42 Z" fill="#0F9D58" />
-    <path d="M24 24 L12 42 A20 20 0 0 1 4 16 Z" fill="#F4B400" />
-    <circle cx="24" cy="24" r="10" fill="#4285F4" stroke="#fff" strokeWidth="2" />
-  </svg>
-);
+// card blurb: dashes (— – and spaced -) read as pauses, so turn them into commas
+const cardText = (t = '') => t
+  .replace(/\s*[—–]\s*/g, ', ')
+  .replace(/\s+-\s+/g, ', ')
+  .replace(/,\s*,/g, ',');
+
+// ── Card colour theme ──
+// Every card uses one shared recipe (deep navy + a glow of the project's accent colour).
+// The accent comes from the project's own gradient, normalised to the same vividness and
+// brightness so all cards match; greyish accents get a colour from a curated jewel palette.
+const ACCENT_PALETTE = [230, 199, 172, 152, 262, 346, 38, 292, 188, 217]; // hues
+const hexToHsl = (hex) => {
+  const m = /^#?([0-9a-f]{6})/i.exec(hex || '');
+  if (!m) return null;
+  const n = parseInt(m[1], 16);
+  const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
+  if (max === min) return { h: 0, s: 0, l };
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let h;
+  if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+  else if (max === g) h = (b - r) / d + 2;
+  else h = (r - g) / d + 4;
+  return { h: h * 60, s, l };
+};
+const accentFor = (p) => {
+  const idx = Math.max(0, PROJECTS.indexOf(p));
+  // try the brighter gradient stop first, then the other one
+  const cand = [p.gradient && p.gradient[1], p.gradient && p.gradient[0]]
+    .map(hexToHsl).find(c => c && c.s >= 0.3 && c.l > 0.12 && c.l < 0.92);
+  if (!cand) return `hsl(${ACCENT_PALETTE[idx % ACCENT_PALETTE.length]} 50% 33%)`;
+  // deeper, slightly muted tones: red -> light maroon, green -> olive, blue -> deep teal/navy
+  let h = Math.round(cand.h);
+  if (h >= 85 && h <= 160) h = Math.round(h - (h - 75) * 0.45);  // pull greens toward olive
+  const sat = Math.round(Math.min(0.6, Math.max(0.45, cand.s)) * 100);
+  const light = h >= 40 && h <= 160 ? 30 : 34;
+  return `hsl(${h} ${sat}% ${light}%)`;
+};
 
 const REVEAL_CSS = `
   .proj-sr {
@@ -63,7 +94,7 @@ const PROJECTS = [
     title: 'Personal Portfolio',
     subtitle: 'Dynamic 3D & Glassmorphic UI',
     gradient: ['#1e1b4b', '#06b6d4'],
-    gradientBg: 'linear-gradient(135deg, #020617 0%, #1e1b4b 40%, #0284c7 80%, #22d3ee 100%)',
+    gradientBg: 'linear-gradient(135deg, #09090b 0%, #1e1b4b 40%, #0284c7 80%, #22d3ee 100%)',
     overview: 'My personal portfolio built to showcase my projects and skills with a highly interactive, animated, and dynamic glassmorphic design system.',
     bullets: [
       'Built from scratch using React, Vite, and custom CSS for a blazing fast experience',
@@ -84,8 +115,8 @@ const PROJECTS = [
     type: 'Studio Platform · React',
     title: 'Oudrin Studio',
     subtitle: 'Consumer Apps, Extensions & AI Tools',
-    gradient: ['#0f172a', '#0ea5e9'],
-    gradientBg: 'linear-gradient(135deg, #0b132b 0%, #1c2541 50%, #3a506b 100%)',
+    gradient: ['#18181b', '#0ea5e9'],
+    gradientBg: 'linear-gradient(135deg, #131315 0%, #1f1f23 50%, #3a506b 100%)',
     overview: 'Official studio platform for Oudrin Studio (formerly RG Studio) — a software studio building local-first Chrome extensions, 60 FPS HTML5 Canvas games, offline-first Android apps, high-velocity web platforms, and dual-engine AI tools.',
     bullets: [
       'Showcases 5 core disciplines: Chrome Extensions, Web Games, Mobile Apps, Web Platforms, and AI Tools',
@@ -106,7 +137,7 @@ const PROJECTS = [
     title: 'SpendingLeft',
     logo: '/images/logos/spendingleft.png',
     subtitle: 'Daily Safe-to-Spend & Salary Planner',
-    gradient: ['#0d3b42', '#eab308'],
+    gradient: ['#0d3b42', '#e5e7eb'],
     gradientBg: 'linear-gradient(135deg, #071e22 0%, #0f363c 55%, #164e56 100%)',
     overview: 'An offline-first Android personal finance app that turns your monthly salary, bills, and multi-account balances into one clear daily safe-to-spend allowance — built with zero cloud tracking.',
     bullets: [
@@ -146,7 +177,7 @@ const PROJECTS = [
     title: 'ML Algorithm Comparison',
     subtitle: 'Benchmarking Framework',
     gradient: ['#1e293b', '#ea580c'],
-    gradientBg: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 85%, #475569 100%)',
+    gradientBg: 'linear-gradient(135deg, #18181b 0%, #1e293b 50%, #334155 85%, #475569 100%)',
     overview: 'A comprehensive ML benchmarking framework that evaluates and visually compares multiple supervised and unsupervised algorithms across key performance metrics — helping pick the right model fast.',
     bullets: [
       'Side-by-side comparison of Accuracy, Precision, Recall, F1-Score',
@@ -406,7 +437,7 @@ const PROJECTS = [
     type: 'AI Assistant · Python · FastAPI',
     title: 'AI Mail Assistant',
     subtitle: 'Local LLM-Powered Email & Messaging Automation',
-    textColor: '#0f172a',
+    textColor: '#18181b',
     gradient: ['#f8fafc', '#e2e8f0'],
     gradientBg: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 55%, #e2e8f0 100%)',
     overview: 'A powerful, privacy-first email and messaging assistant powered by Llama 3.1 via Ollama. Automatically classifies incoming messages and generates professional AI replies — fully local, zero cloud cost, with Gmail and WhatsApp integrations.',
@@ -477,7 +508,7 @@ const PROJECTS = [
     type: 'Data Science · Dataset Creation',
     title: 'Animation Movies Dataset',
     subtitle: '147 Years of Cinema (1878–2029)',
-    gradient: ['#0d1b2a', '#d97706'],
+    gradient: ['#151517', '#d97706'],
     gradientBg: 'linear-gradient(135deg, #09131f 0%, #16263a 45%, #4a3512 80%, #85580a 100%)',
     overview: '25,390 animated films spanning 147 years of cinema history, enriched with 44 features via TMDB API — including Director, Voice Cast, Animation Style, MPAA Rating, and a custom Data Quality Score system.',
     bullets: [
@@ -540,7 +571,7 @@ const PROJECTS = [
     title: 'JARVIS',
     subtitle: 'Advanced Desktop AI Assistant',
     gradient: ['#0a0a1a', '#00c2ff'],
-    gradientBg: 'linear-gradient(135deg, #020617 0%, #0a0a1a 40%, #0f172a 70%, #00c2ff 100%)',
+    gradientBg: 'linear-gradient(135deg, #09090b 0%, #0a0a1a 40%, #18181b 70%, #00c2ff 100%)',
     overview: 'A premium, always-on desktop AI assistant inspired by Tony Stark\'s JARVIS — combining local LLM reasoning, offline voice recognition, and a 3D glassmorphic interface for an immersive experience.',
     bullets: [
       'Dual interaction modes: LIVE_SPEECH (wake-word "Jarvis") and TEXT_ONLY — switchable from dashboard',
@@ -563,7 +594,7 @@ const PROJECTS = [
     subtitle: 'Specs, Price & Performance of 229 AI Models',
     gradient: ['#38bdf8', '#0284c7'],
     gradientBg: 'linear-gradient(135deg, #f8fafc 0%, #e0f2fe 55%, #bae6fd 100%)',
-    textColor: '#0f172a',
+    textColor: '#18181b',
     overview: '229 large language models compared across 57 columns — covering specs, API pricing, hallucination rates, context windows, platform support, and capabilities. Hand-curated from official model cards and provider documentation across 40+ companies.',
     bullets: [
       '229 models from 40+ providers — OpenAI, Anthropic, Google, Meta, Mistral & more',
@@ -675,7 +706,7 @@ const PROJECTS = [
     title: 'CodeFix',
     subtitle: 'Multi-Language AI Autonomous Debugger',
     gradient: ['#111827', '#1f2937'],
-    gradientBg: 'linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e293b 100%)',
+    gradientBg: 'linear-gradient(135deg, #09090b 0%, #18181b 50%, #1e293b 100%)',
     overview: 'A professional AI-powered online IDE that supports 10+ programming languages with runtime-assisted debugging — local Ollama models handle live stack trace analysis and autonomous fix generation entirely offline.',
     bullets: [
       'Runtime-assisted debugging — live stack traces injected directly into the AI prompt for zero-shot accurate bug fixing',
@@ -914,133 +945,152 @@ function ProjectModal({ project, onClose, index, onPrev, onNext }) {
   const [lightbox, setLightbox] = useState(false);
 
   useEffect(() => {
-    document.body.style.overflow = 'hidden';
+    // Lock the page behind the popup. The page scrolls on <html> (not <body>), so lock that,
+    // and pad by the scrollbar width so the layout doesn't jump when the scrollbar disappears.
+    const html = document.documentElement;
+    const scrollbar = window.innerWidth - html.clientWidth;
+    const prev = { overflow: html.style.overflow, paddingRight: html.style.paddingRight };
+    html.style.overflow = 'hidden';
+    if (scrollbar > 0) html.style.paddingRight = `${scrollbar}px`;
     document.body.classList.add('modal-open');
-    const handleKey = (e) => { if (e.key === 'Escape') onClose(); };
+    const handleKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') onPrev?.();
+      if (e.key === 'ArrowRight') onNext?.();
+    };
     window.addEventListener('keydown', handleKey);
     return () => {
-      document.body.style.overflow = '';
+      html.style.overflow = prev.overflow;
+      html.style.paddingRight = prev.paddingRight;
       document.body.classList.remove('modal-open');
       window.removeEventListener('keydown', handleKey);
     };
-  }, [onClose]);
+  }, [onClose, onPrev, onNext]);
   if (!project) return null;
 
-  const techVal1 = project.tags && project.tags[0] ? project.tags[0] : "Frontend";
-  const techDesc1 = project.type ? project.type.split(' · ')[0] : "Web Development";
-  const outcomeDesc = project.outcome ? project.outcome : "Production-ready deployment";
+  const num = index !== undefined && index >= 0 ? String(index + 1).padStart(2, '0') : '01';
+  const primaryStack = project.tags && project.tags[0] ? project.tags[0] : 'Frontend';
+  const category = project.type ? project.type.split(' · ')[0] : 'Web Development';
+  const outcome = project.outcome || 'Production-ready deployment';
 
   return createPortal(
     <div className="pmodal-overlay" onClick={onClose}>
-      <div className="pmodal-split" onClick={e => e.stopPropagation()}>
+      <div className="pm2" style={{ '--acc': accentFor(project) }} onClick={e => e.stopPropagation()}>
 
-        {/* LEFT PANEL - Immersive Visuals */}
-        <div className="pmodal-split-left" style={{ backgroundImage: `url(${project.image || '/images/default-project.png'})` }}>
-          <div className="pmodal-left-overlay" />
-          <div className="pmodal-left-content">
-            <div className="pmodal-left-num">{index !== undefined ? String(index + 1).padStart(2, '0') : '01'}</div>
-            <div className="pmodal-left-cat">{project.cat ? project.cat.toUpperCase() : 'PROJECT'}</div>
-            {project.logo && <img src={project.logo} alt="" className="pmodal-logo" />}
-            <h2 className="pmodal-left-title">{project.title}</h2>
-            <p className="pmodal-left-sub">{project.subtitle}</p>
+        {/* LEFT — full-bleed screenshot on top, identity + actions below */}
+        <aside className="pm2-left">
+          <div className="pm2-left-bg" />
 
-            <div className="pmodal-left-tags">
-              {project.tags && project.tags.slice(0, 4).map(t => (
-                <span key={t} className="pmodal-left-tag">{t}</span>
-              ))}
+          <button type="button" className="pm2-shot" onClick={() => project.image && setLightbox(true)}
+            aria-label={project.image ? 'View full image' : undefined}>
+            {project.image ? (
+              <img src={project.image} alt={project.title} />
+            ) : (
+              <span className="pm2-shot-empty">
+                {project.logo ? <img src={project.logo} alt="" /> : project.title.trim()[0]}
+              </span>
+            )}
+            {project.image && <span className="pm2-zoom">⤢ View full image</span>}
+          </button>
+
+          <div className="pm2-id">
+            <h2 className="pm2-title">
+              {(() => {
+                const words = project.title.trim().split(/\s+/);
+                return words.length > 1
+                  ? <>{words[0]} <span className="pm2-title-accent">{words.slice(1).join(' ')}</span></>
+                  : <span className="pm2-title-accent">{words[0]}</span>;
+              })()}
+            </h2>
+            <p className="pm2-sub">{project.subtitle}</p>
+            {project.outcome && <p className="pm2-blurb">{cardText(project.outcome)}</p>}
+
+            <div className="pm2-stack">
+              <div className="pm2-stack-label">Tech stack</div>
+              <div className="pm2-tags">
+                {project.tags && project.tags.slice(0, 5).map(t => (
+                  <span key={t} className="pm2-tag"><i className="pm2-tag-ico" />{t}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="pm2-actions">
+              {(() => {
+                const acts = [];
+                if (project.live) acts.push({ href: project.live, label: project.liveLabel || 'Live Demo', kind: 'live' });
+                if (project.webstore) acts.push({ href: project.webstore, label: 'Chrome Web Store', kind: 'live' });
+                if (project.kaggle) acts.push({ href: project.kaggle, label: 'Kaggle', kind: 'kaggle' });
+                if (project.github) acts.push({ href: project.github, label: 'GitHub', kind: 'github' });
+                return acts.map((a, i) => (
+                  <a key={a.label} href={a.href} target="_blank" rel="noreferrer"
+                    className={`pm2-btn${i === 0 ? ' pm2-btn-primary' : ''}`}>
+                    {a.kind === 'github' ? (
+                      <svg className="pm2-btn-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" /></svg>
+                    ) : a.kind === 'kaggle' ? (
+                      <svg className="pm2-btn-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5v17M16.5 8.5 7.6 15.6M11.2 12.8 16.8 20.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    ) : (
+                      <svg className="pm2-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" /><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></svg>
+                    )}
+                    <span>{a.label}</span>
+                    <span className="pm2-btn-arrow">{i === 0 ? '›' : '↗'}</span>
+                  </a>
+                ));
+              })()}
             </div>
           </div>
-        </div>
+        </aside>
 
-        {/* RIGHT PANEL - Editorial Architecture Details */}
-        <div className="pmodal-split-right">
-          <div className="pmodal-control-group">
-            <button className="pmodal-nav-btn" onClick={onPrev} title="Previous Project">‹</button>
-            <button className="pmodal-nav-btn" onClick={onNext} title="Next Project">›</button>
-            <button className="pmodal-split-close" onClick={onClose} title="Close Modal">✕</button>
-          </div>
+        {/* RIGHT — details */}
+        <div className="pm2-right">
+          <header className="pm2-head">
+            <span className="pm2-count">Project <b>{num}</b> / {String(PROJECTS.length).padStart(2, '0')}</span>
+            <div className="pm2-controls">
+              <button className="pm2-ctrl" onClick={onPrev} title="Previous project (←)">‹</button>
+              <button className="pm2-ctrl" onClick={onNext} title="Next project (→)">›</button>
+              <button className="pm2-ctrl pm2-close" onClick={onClose} title="Close (Esc)">✕</button>
+            </div>
+          </header>
 
-          <div className="pmodal-right-scroll">
-            <div className="pmodal-right-section">
-              <div className="pmodal-right-arch-label">PROJECT ARCHITECTURE</div>
+          <div className="pm2-scroll">
+            <div className="pm2-block">
+              <h4 className="pm2-h">Overview</h4>
+              <p className="pm2-overview">{project.overview}</p>
+            </div>
 
-              <div className="pmodal-right-overview">
-                <strong>Project Overview:</strong> {project.overview}
-              </div>
-
-              <div className="pmodal-right-concepts">
-                <strong>Key Concepts:</strong>
-                <ul className="pmodal-right-bullets">
-                  {project.bullets && project.bullets.map(b => (
-                    <li key={b}>{b}</li>
-                  ))}
+            {project.bullets && project.bullets.length > 0 && (
+              <div className="pm2-block">
+                <h4 className="pm2-h">Key features</h4>
+                <ul className="pm2-list">
+                  {project.bullets.map(b => <li key={b}>{b}</li>)}
                 </ul>
               </div>
+            )}
 
-              {project.techDetails && (
-                <div className="pmodal-right-tech-details">
-                  <strong>Technical Details:</strong>
-                  <p>{project.techDetails}</p>
-                </div>
-              )}
-            </div>
-
-            {/* Bottom Stack Cards */}
-            <div className="pmodal-right-grid">
-              <div className="pmodal-grid-card">
-                <div className="pmodal-grid-label">PRIMARY STACK</div>
-                <div className="pmodal-grid-value">{techVal1}</div>
-                <div className="pmodal-grid-desc">{techDesc1}</div>
+            {project.techDetails && (
+              <div className="pm2-block">
+                <h4 className="pm2-h">Technical details</h4>
+                <p className="pm2-tech">{project.techDetails}</p>
               </div>
-              <div className="pmodal-grid-card">
-                <div className="pmodal-grid-label">KEY OUTCOME</div>
-                <div className="pmodal-grid-value">Success</div>
-                <div className="pmodal-grid-desc">{outcomeDesc}</div>
-              </div>
-            </div>
+            )}
 
-            {/* Action Buttons */}
-            <div className="pmodal-split-footer">
-              {project.live && (
-                <a href={project.live} target="_blank" rel="noreferrer"
-                  className="pmodal-action-btn primary-btn" style={{ background: project.gradient ? project.gradient[1] : '#d4a843' }}>
-                  {project.liveLabel || 'Live Demo'} ↗
-                </a>
-              )}
-              {project.webstore && (
-                <a href={project.webstore} target="_blank" rel="noreferrer"
-                  className="pmodal-action-btn webstore-btn">
-                  Web-Store ↗
-                </a>
-              )}
-              {project.kaggle && (
-                <a href={project.kaggle} target="_blank" rel="noreferrer"
-                  className="pmodal-action-btn kaggle-btn">
-                  Kaggle ↗
-                </a>
-              )}
-              {project.image && (
-                <button onClick={() => setLightbox(true)}
-                  className="pmodal-action-btn webstore-btn"
-                  style={{ cursor: 'pointer' }}>
-                  View Image ↗
-                </button>
-              )}
-              {project.github && (
-                <a href={project.github} target="_blank" rel="noreferrer"
-                  className="pmodal-action-btn github-btn">
-                  GitHub ↗
-                </a>
-              )}
+            <div className="pm2-stats">
+              <div className="pm2-stat">
+                <div className="pm2-stat-label">Primary stack</div>
+                <div className="pm2-stat-value">{primaryStack}</div>
+                <div className="pm2-stat-desc">{category}</div>
+              </div>
+              <div className="pm2-stat">
+                <div className="pm2-stat-label">Key outcome</div>
+                <div className="pm2-stat-desc pm2-stat-outcome">{outcome}</div>
+              </div>
             </div>
           </div>
         </div>
-
       </div>
 
-      {/* Lightbox for Full-Size Design Image */}
+      {/* Lightbox for the full-size screenshot */}
       {lightbox && (
-        <div className="plightbox-overlay" onClick={() => setLightbox(false)}>
+        <div className="plightbox-overlay" onClick={(e) => { e.stopPropagation(); setLightbox(false); }}>
           <button className="plightbox-close" onClick={() => setLightbox(false)}>✕</button>
           <img src={project.image} alt={project.title} className="plightbox-img" onClick={e => e.stopPropagation()} />
         </div>
@@ -1056,10 +1106,25 @@ export default function Projects() {
   const scrollRef = useRef(null);
   const progressRef = useRef(null);
   const sectionRef = useScrollReveal('.proj-sr');
-  // auto-advance; restart when the filter changes the card list, stop while a project is open
-  useAutoScroll(scrollRef, 5000, { enabled: !selected, deps: [filter] });
+  const pinRef = useRef(null);
+
+  // Laptops & desktops: the section pins and scrolling down slides the cards sideways.
+  const trackMoveRef = useRef(() => {});
+  const pinned = usePinnedScroll(sectionRef, pinRef, scrollRef, {
+    deps: [filter],
+    onMove: (pos, max) => trackMoveRef.current(pos, max),
+  });
+
+  // auto-advance on phones/tablets only; restart when the filter changes, stop while a project is open
+  useAutoScroll(scrollRef, 5000, { enabled: !selected && !pinned, deps: [filter] });
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+
+  trackMoveRef.current = (pos, max) => {
+    if (progressRef.current && max > 0) progressRef.current.style.width = `${(pos / max) * 100}%`;
+    setCanScrollLeft(pos > 10);
+    setCanScrollRight(pos < max - 10);
+  };
 
   const checkScroll = () => {
     const el = scrollRef.current;
@@ -1084,15 +1149,18 @@ export default function Projects() {
   const scroll = (dir) => {
     const el = scrollRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir * 440, behavior: 'smooth' });
+    // when pinned, the cards follow the page scroll, so move the page instead
+    if (pinned) window.scrollBy({ top: dir * 440, behavior: 'smooth' });
+    else el.scrollBy({ left: dir * 440, behavior: 'smooth' });
   };
 
-  const visible = PROJECTS.filter(p => {
-    if (filter === 'best') return BEST_TITLES.has(p.title);
-    if (filter === 'all') return true;
-    if (filter === 'live') return !!(p.live || p.webstore);
-    return (p.cat || '').includes(filter);
-  });
+  const inTab = (p, tab) => {
+    if (tab === 'best') return BEST_TITLES.has(p.title);
+    if (tab === 'all') return true;
+    if (tab === 'live') return !!(p.live || p.webstore);
+    return (p.cat || '').includes(tab);
+  };
+  const visible = PROJECTS.filter(p => inTab(p, filter));
 
   const handlePrev = () => {
     if (!selected) return;
@@ -1109,8 +1177,9 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" ref={sectionRef}>
+    <section id="projects" ref={sectionRef} className={pinned ? 'proj-pinned' : undefined}>
       <style>{REVEAL_CSS}</style>
+      <div className="proj-pin" ref={pinRef}>
 
       <div className="sec-label proj-sr proj-sr-d0">03 — Selected Work</div>
 
@@ -1138,7 +1207,7 @@ export default function Projects() {
       <div className="pcard-nav proj-sr proj-sr-d3">
         <div className="pscroll-hint">
           <span className="pscroll-arrow-anim">←</span>
-          swipe to explore
+          {pinned ? 'scroll to explore' : 'swipe to explore'}
           <span className="pscroll-arrow-anim" style={{ animationDelay: '0.5s' }}>→</span>
         </div>
         <div className="pnav-btns">
@@ -1156,35 +1225,46 @@ export default function Projects() {
       }}>
         <div className="pcard-track">
           {visible.map((p, i) => (
-            <div key={p.title} className="pcard" style={{ animationDelay: `${i * 0.07}s`, color: p.textColor || 'inherit' }} onClick={() => setSelected(p)}>
-              <div className="pcard-bg" style={{ background: p.gradientBg }} />
-              <div className="pcard-blob1" style={{ background: p.gradient[1] }} />
-              <div className="pcard-blob2" style={{ background: p.gradient[0] }} />
+            <div key={p.title} className="pcard" style={{ animationDelay: `${i * 0.07}s`, '--acc': accentFor(p) }} onClick={() => setSelected(p)}>
+              <div className="pcard-bg" />
+              <div className="pcard-blob1" />
+              <div className="pcard-blob2" />
               <div className="pcard-badges-container">
-                {p.cat.includes('freelancer') && (
-                  <div className="pcard-live-badge badge-expandable" style={{ background: 'linear-gradient(135deg, #4b5563, #1f2937)', color: '#fff', boxShadow: '0 4px 12px rgba(0, 0, 0, 0.4)' }}>
-                    <span className="badge-icon">💼</span>
-                    <span className="badge-text">FREELANCE</span>
-                  </div>
-                )}
-
                 {(p.live || p.webstore) && (
-                  <div className="pcard-live-badge badge-expandable">
-                    <span className="badge-icon">🚀</span>
-                    <span className="badge-text">LIVE</span>
-                  </div>
+                  <span className="pcard-sym" title="Launched">
+                    {/* rocket launching out of an open box */}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M12 1.8c1.6 1.4 2.3 3.2 2.3 5.1v3.6H9.7V6.9c0-1.9.7-3.7 2.3-5.1z" />
+                      <circle cx="12" cy="6.4" r="0.9" />
+                      <path d="M9.7 8.6 7.9 10.4v1.3h1.8M14.3 8.6l1.8 1.8v1.3h-1.8M12 10.5v2.3" />
+                      <path d="M5 15.3 12 13l7 2.3v5.4L12 23l-7-2.3z" />
+                      <path d="M5 15.3l7 2.3 7-2.3M12 17.6V23" />
+                      <path d="M5 15.3 3 13.2l7-2.1M19 15.3l2-2.1-7-2.1" />
+                    </svg>
+                    <span className="pcard-sym-label">Launched</span>
+                  </span>
+                )}
+                {p.cat.includes('freelancer') && (
+                  <span className="pcard-sym" title="Freelance">
+                    {/* person working at a laptop under a roof */}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M2.5 9.5 12 2.8l9.5 6.7" />
+                      <circle cx="12" cy="8.6" r="2.1" />
+                      <path d="M8.3 15.2c.3-2.2 1.8-3.6 3.7-3.6s3.4 1.4 3.7 3.6" />
+                      <rect x="8.4" y="13.6" width="7.2" height="4.4" rx="0.8" />
+                      <path d="M3.5 19.6h17M5.5 19.6v2.2M18.5 19.6v2.2" />
+                      <path d="M4.6 19.4v-4l2.4-1.8" />
+                    </svg>
+                    <span className="pcard-sym-label">Freelance</span>
+                  </span>
                 )}
               </div>
               <div className="pcard-top">
-                <div className="pcard-type" style={{ display: 'flex', alignItems: 'center', gap: 6, color: p.textColor ? p.textColor : 'inherit' }}>
-                  {p.cat.includes('chrome') && <ChromeIcon size={20} margin={0} />}
-                  {p.type}
-                </div>
-                <h3 className="pcard-title" style={{ color: p.textColor ? p.textColor : 'inherit' }}>
+                <h3 className="pcard-title">
                   {p.logo && <img src={p.logo} alt="" className="pcard-logo" loading="lazy" />}
                   {p.title}
                 </h3>
-                <p className="pcard-sub" style={{ color: p.textColor ? p.textColor : 'inherit' }}>{p.subtitle}</p>
+                <p className="pcard-sub">{p.subtitle}</p>
               </div>
               <div className="pcard-img-stage">
                 <div className="pcard-img-frame">
@@ -1196,12 +1276,15 @@ export default function Projects() {
                 </div>
               </div>
               <div className="pcard-bottom">
-                <p className="pcard-desc" style={{ color: p.textColor ? p.textColor : 'inherit' }}>{p.outcome}</p>
+                <p className="pcard-desc">{cardText(p.overview || p.outcome)}</p>
                 <div className="pcard-tags">
                   {p.tags.slice(0, 3).map(t => <span key={t} className="pcard-tag">{t}</span>)}
                 </div>
               </div>
-              <div className="pcard-tap">tap to expand ↗</div>
+              <div className="pcard-tap" aria-hidden="true">
+                <span className="pcard-tap-label">View details</span>
+                <span className="pcard-tap-icon">↗</span>
+              </div>
             </div>
           ))}
         </div>
@@ -1209,12 +1292,13 @@ export default function Projects() {
 
       {/* Progress bar */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8, padding: '0 24px' }}>
-        <div style={{ flex: 1, height: 2, background: 'rgba(255,255,255,0.07)', borderRadius: 2, overflow: 'hidden' }}>
-          <div ref={progressRef} style={{ height: '100%', background: 'linear-gradient(90deg, #d4a843, #a855f7)', borderRadius: 2, transition: 'width 0.1s ease', width: '0%' }} />
+        <div className="scrollbar-track">
+          <div ref={progressRef} className="scrollbar-fill" style={{ width: '0%' }} />
         </div>
         <span style={{ fontSize: '0.62rem', color: 'rgba(255,255,255,0.2)', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
-          drag or use arrows to explore
+          {pinned ? 'keep scrolling to see every project' : 'drag or use arrows to explore'}
         </span>
+      </div>
       </div>
 
       {selected && (

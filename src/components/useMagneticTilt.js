@@ -39,7 +39,7 @@ export default function useMagneticTilt(selector = '.proj-card, .cert-card, .ach
       const px = ((e.clientX - rect.left) / rect.width) * 100;
       const py = ((e.clientY - rect.top) / rect.height) * 100;
       card.style.background = `
-        radial-gradient(circle at ${px}% ${py}%, rgba(212,168,67,0.08) 0%, transparent 60%),
+        radial-gradient(circle at ${px}% ${py}%, rgba(255,255,255,0.08) 0%, transparent 60%),
         rgba(13,31,60,0.5)
       `;
     }
