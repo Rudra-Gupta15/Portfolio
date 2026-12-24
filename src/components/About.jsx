@@ -175,13 +175,7 @@ export default function About() {
 
           <div className="bio-story">
             <p>
-              It started with Science and Computer Science at <b>St. Paul School, Nagpur</b>, where I wrote my first lines of code. I went on to study <b>Electronics Engineering at YCCE Nagpur</b> (2022–2026, 8.64 CGPA), specialising in VLSI and embedded systems, and got hands-on with real hardware as an <b>Engineering Intern at Raj Food Machine</b>, wiring sensors and automating industrial machines.
-            </p>
-            <p>
-              Bridging hardware and AI became my focus. I built a multi-scale <b>ASL recognition system</b> with YOLOv8 and CNNs, published research on a sign language translator at <b>IEEE ICETEMS 2026</b>, and led sponsorship as Vice President of the ICON Technical Fest. On the side I taught myself Unity, shipped 2 games, and published <b>Chrome extensions with 7,230+ installs</b>.
-            </p>
-            <p>
-              In 2026 I joined <b>Prevoyance IT Solutions</b> as an AI/ML Intern and moved into the <b>Jr. Software Developer (AI/ML)</b> role, where I now build LLM-powered applications and ML pipelines from concept to deployment.
+              <b>Jr. Software Developer (AI/ML)</b> at Prevoyance IT Solutions and <b>B.Tech Electronics Engineering</b> graduate (YCCE Nagpur, 8.64 CGPA) with hands-on experience building LLM-powered applications, computer vision systems and end-to-end ML pipelines. Published researcher at <b>IEEE ICETEMS 2026</b> on sign language recognition. Developer of <b>5 Chrome extensions (7,230+ installs)</b> and 2 Unity games, with an industrial hardware background from an engineering internship at Raj Food Machine. Skilled in Python, PyTorch, TensorFlow, OpenCV, LLMs, React and Node.js.
             </p>
           </div>
 

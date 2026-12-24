@@ -298,7 +298,7 @@ const PROJECTS = [
   },
   {
     cat: 'hardware',
-    image: '/images/proj-food-machine.png',
+    image: '/images/proj-raj-food-machines2.jpg',
     type: 'Electronics & IoT',
     title: 'Raj Food Machine',
     subtitle: 'Industrial Automation',
@@ -823,8 +823,8 @@ const PROJECTS = [
   subtitle: 'Smart Inventory & Price Vault',
 
   textColor: '#2c1810',
-  gradient: ['#8b5a2b', '#c69c6d'],
-  gradientBg: 'linear-gradient(135deg, #fbf6ef 0%, #f0e2ce 55%, #d6b892 100%)',
+  gradient: ['#13305e', '#2a5ca6'],
+  gradientBg: 'linear-gradient(135deg, #0b1d3a 0%, #13305e 55%, #2a5ca6 100%)',
 
   overview:
     'A Chrome extension to organize what you own, track prices across stores, and plan monthly purchases — all stored locally with zero accounts.',
@@ -1232,28 +1232,22 @@ export default function Projects() {
               <div className="pcard-badges-container">
                 {(p.live || p.webstore) && (
                   <span className="pcard-sym" title="Launched">
-                    {/* rocket launching out of an open box */}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M12 1.8c1.6 1.4 2.3 3.2 2.3 5.1v3.6H9.7V6.9c0-1.9.7-3.7 2.3-5.1z" />
-                      <circle cx="12" cy="6.4" r="0.9" />
-                      <path d="M9.7 8.6 7.9 10.4v1.3h1.8M14.3 8.6l1.8 1.8v1.3h-1.8M12 10.5v2.3" />
-                      <path d="M5 15.3 12 13l7 2.3v5.4L12 23l-7-2.3z" />
-                      <path d="M5 15.3l7 2.3 7-2.3M12 17.6V23" />
-                      <path d="M5 15.3 3 13.2l7-2.1M19 15.3l2-2.1-7-2.1" />
+                    {/* rocket — launched */}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                      <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                      <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
                     </svg>
                     <span className="pcard-sym-label">Launched</span>
                   </span>
                 )}
                 {p.cat.includes('freelancer') && (
                   <span className="pcard-sym" title="Freelance">
-                    {/* person working at a laptop under a roof */}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M2.5 9.5 12 2.8l9.5 6.7" />
-                      <circle cx="12" cy="8.6" r="2.1" />
-                      <path d="M8.3 15.2c.3-2.2 1.8-3.6 3.7-3.6s3.4 1.4 3.7 3.6" />
-                      <rect x="8.4" y="13.6" width="7.2" height="4.4" rx="0.8" />
-                      <path d="M3.5 19.6h17M5.5 19.6v2.2M18.5 19.6v2.2" />
-                      <path d="M4.6 19.4v-4l2.4-1.8" />
+                    {/* laptop under a roof — freelance / remote */}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M3 10.5 12 4l9 6.5" />
+                      <rect x="7" y="11" width="10" height="6.5" rx="1" />
+                      <path d="M5 20.5h14" />
                     </svg>
                     <span className="pcard-sym-label">Freelance</span>
                   </span>

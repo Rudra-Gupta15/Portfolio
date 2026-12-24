@@ -11200,3 +11200,29 @@ body::-webkit-scrollbar {
 .bio-story p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.8; color: rgba(190,190,198,0.85); }
 .bio-story p:last-child { margin-bottom: 0; }
 .bio-story b { color: #f4f4f5; font-weight: 500; }
+
+/* project card status symbols: stacked up & down */
+.pcard-badges-container { flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; }
+
+/* project status symbols — clean glass circles */
+.pcard .pcard-badges-container .pcard-sym,
+.pcard .pcard-badges-container .pcard-sym-free {
+  height: 32px !important;
+  min-width: 32px;
+  padding: 0 8px !important;
+  justify-content: center;
+  color: #fff !important;
+  background: rgba(12, 12, 14, 0.55) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+  filter: none !important;
+}
+.pcard .pcard-badges-container .pcard-sym:hover {
+  background: rgba(12, 12, 14, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+.pcard .pcard-badges-container .pcard-sym svg { width: 15px !important; height: 15px !important; }
+.pcard .pcard-badges-container .pcard-sym svg path { animation: none !important; }
+.pcard .pcard-badges-container .pcard-sym-label { font-size: 10.5px; letter-spacing: 0.1em; }
