@@ -1,5 +1,5 @@
 import './App.css';
-import StarBackground from './components/StarBackground';
+import MountainBackground from './components/MountainBackground';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -18,7 +18,7 @@ export default function App() {
   useScrollReveal();
   return (
     <>
-      <StarBackground />
+      <MountainBackground />
       <Navbar />
       <Hero />
       <About />

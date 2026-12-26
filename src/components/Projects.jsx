@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { Fragment, useState, useEffect, useRef, useLayoutEffect } from 'react';
 import usePinnedScroll from '../hooks/usePinnedScroll';
 import useAutoScroll from '../hooks/useAutoScroll';
 import { createPortal } from 'react-dom';
@@ -67,6 +67,10 @@ const accentFor = (p) => {
   const light = h >= 40 && h <= 160 ? 30 : 34;
   return `hsl(${h} ${sat}% ${light}%)`;
 };
+
+// shared line-icon style
+const INK = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
+const projectNo = (p) => String(PROJECTS.indexOf(p) + 1).padStart(2, '0');
 
 const REVEAL_CSS = `
   .proj-sr {
@@ -929,9 +933,9 @@ const BEST_TITLES = new Set([
 
 const TABS = ['best', 'all', 'live', 'aiml', 'web', 'app', 'hardware', 'dataset', 'chrome', 'freelancer'];
 const TABS_LABELS = {
-  best: '⭐ Best',
+  best: 'Best',
   all: 'All',
-  live: 'Live / Launched',
+  live: 'Launched',
   aiml: 'AI / ML',
   web: 'Web & Game',
   app: 'Mobile Apps',
@@ -939,6 +943,19 @@ const TABS_LABELS = {
   dataset: 'Datasets',
   chrome: 'Chrome Ext',
   freelancer: 'Live Web',
+};
+// small line icon for each filter
+const TAB_ICONS = {
+  best: <path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.200 9.400l6.1-.8z" />,
+  all: <><rect x="4" y="4" width="6.500" height="6.500" rx="1.500" /><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500" /><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500" /><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500" /></>,
+  live: <path d="M4.500 16.500c-1.500 1.300-2 5-2 5s3.700-.5 5-2c.7-.8.7-2.100-.1-2.900a2.200 2.200 0 0 0-2.900-.1zM12 15l-3-3a22 22 0 0 1 2-4A12.900 12.900 0 0 1 22 2c0 2.700-.8 7.500-6 11a22 22 0 0 1-4 2z" />,
+  aiml: <><circle cx="12" cy="5" r="2.200" /><circle cx="5" cy="18" r="2.200" /><circle cx="19" cy="18" r="2.200" /><path d="M11 7 6 16M13 7l5 9M7.200 18h9.600" /></>,
+  web: <><rect x="3" y="4.500" width="18" height="15" rx="2" /><path d="M3 9h18M6.500 6.800h.01M9.500 6.800h.01" /></>,
+  app: <><rect x="7" y="2.500" width="10" height="19" rx="2.500" /><path d="M11 18.500h2" /></>,
+  hardware: <><rect x="7" y="7" width="10" height="10" rx="1.500" /><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" /></>,
+  dataset: <><ellipse cx="12" cy="5.500" rx="7.500" ry="2.700" /><path d="M4.500 5.500v13c0 1.500 3.400 2.700 7.500 2.700s7.500-1.200 7.500-2.700v-13M4.500 12c0 1.500 3.400 2.700 7.500 2.700s7.500-1.200 7.500-2.700" /></>,
+  chrome: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.600" /><path d="M12 8.400h8.200M8.900 13.800 4.800 6.700M15.100 13.800 11 20.900" /></>,
+  freelancer: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.500 2.600 3.800 5.600 3.800 9S14.500 18.400 12 21c-2.500-2.600-3.800-5.600-3.800-9S9.500 5.600 12 3z" /></>,
 };
 
 function ProjectModal({ project, onClose, index, onPrev, onNext }) {
@@ -952,7 +969,7 @@ function ProjectModal({ project, onClose, index, onPrev, onNext }) {
     const prev = { overflow: html.style.overflow, paddingRight: html.style.paddingRight };
     html.style.overflow = 'hidden';
     if (scrollbar > 0) html.style.paddingRight = `${scrollbar}px`;
-    document.body.classList.add('modal-open');
+    document.body.classList.add('modal-open', 'project-open');
     const handleKey = (e) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowLeft') onPrev?.();
@@ -962,128 +979,108 @@ function ProjectModal({ project, onClose, index, onPrev, onNext }) {
     return () => {
       html.style.overflow = prev.overflow;
       html.style.paddingRight = prev.paddingRight;
-      document.body.classList.remove('modal-open');
+      document.body.classList.remove('modal-open', 'project-open');
       window.removeEventListener('keydown', handleKey);
     };
   }, [onClose, onPrev, onNext]);
+
+  // Laptops: grow the text beside the picture until it fills the free height, without causing scrolling.
+  const bodyRef = useRef(null);
+  useLayoutEffect(() => {
+    let live = true;
+    const fit = () => {
+      const el = bodyRef.current;
+      if (!live || !el) return;
+      el.style.removeProperty('--fs');
+      if (window.innerWidth <= 900) return;
+      // measure without a scrollbar: its width would squeeze the columns and change the result
+      el.style.overflowY = 'hidden';
+      let best = 14.5;
+      for (let fs = 15; fs <= 19; fs += 0.5) {
+        el.style.setProperty('--fs', `${fs}px`);
+        if (el.scrollHeight > el.clientHeight) break;
+        best = fs;
+      }
+      // one size below the largest that fits, so the text keeps some air around it
+      el.style.setProperty('--fs', `${Math.max(14.5, best - 1)}px`);
+      void el.offsetHeight;
+      el.style.overflowY = '';
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    document.fonts?.addEventListener?.('loadingdone', fit);
+    window.addEventListener('resize', fit);
+    return () => { live = false; window.removeEventListener('resize', fit); document.fonts?.removeEventListener?.('loadingdone', fit); };
+  }, [project]);
   if (!project) return null;
 
+  // up to 6 points sit in one row, longer lists use two
+  const points = (project.bullets || []).length;
+  const stepCols = points > 6 ? Math.ceil(points / 2) : Math.max(points, 1);
+
   const num = index !== undefined && index >= 0 ? String(index + 1).padStart(2, '0') : '01';
-  const primaryStack = project.tags && project.tags[0] ? project.tags[0] : 'Frontend';
-  const category = project.type ? project.type.split(' · ')[0] : 'Web Development';
-  const outcome = project.outcome || 'Production-ready deployment';
 
   return createPortal(
-    <div className="pmodal-overlay" onClick={onClose}>
-      <div className="pm2" style={{ '--acc': accentFor(project) }} onClick={e => e.stopPropagation()}>
+    <div className="pmodal-overlay pj-overlay" onClick={onClose}>
+      <div className="pj" role="dialog" aria-modal="true" aria-label={project.title} style={{ '--acc': accentFor(project), '--n': project.title.length + 4 }} onClick={e => e.stopPropagation()}>
+        <div className="pj-bar">
+          <span className="pj-count">Project <b>{num}</b> / {String(PROJECTS.length).padStart(2, '0')}</span>
+          <span className="pj-type">{project.type}</span>
+          <div className="pj-controls">
+            <button type="button" onClick={onPrev} title="Previous project (←)" aria-label="Previous project"><svg {...INK}><path d="m14.5 6-6 6 6 6" /></svg></button>
+            <button type="button" onClick={onNext} title="Next project (→)" aria-label="Next project"><svg {...INK}><path d="m9.5 6 6 6-6 6" /></svg></button>
+            <button type="button" onClick={onClose} title="Close (Esc)" aria-label="Close"><svg {...INK}><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+          </div>
+        </div>
 
-        {/* LEFT — full-bleed screenshot on top, identity + actions below */}
-        <aside className="pm2-left">
-          <div className="pm2-left-bg" />
-
-          <button type="button" className="pm2-shot" onClick={() => project.image && setLightbox(true)}
-            aria-label={project.image ? 'View full image' : undefined}>
-            {project.image ? (
-              <img src={project.image} alt={project.title} />
-            ) : (
-              <span className="pm2-shot-empty">
-                {project.logo ? <img src={project.logo} alt="" /> : project.title.trim()[0]}
-              </span>
-            )}
-            {project.image && <span className="pm2-zoom">⤢ View full image</span>}
-          </button>
-
-          <div className="pm2-id">
-            <h2 className="pm2-title">
-              {(() => {
-                const words = project.title.trim().split(/\s+/);
-                return words.length > 1
-                  ? <>{words[0]} <span className="pm2-title-accent">{words.slice(1).join(' ')}</span></>
-                  : <span className="pm2-title-accent">{words[0]}</span>;
-              })()}
-            </h2>
-            <p className="pm2-sub">{project.subtitle}</p>
-            {project.outcome && <p className="pm2-blurb">{cardText(project.outcome)}</p>}
-
-            <div className="pm2-stack">
-              <div className="pm2-stack-label">Tech stack</div>
-              <div className="pm2-tags">
-                {project.tags && project.tags.slice(0, 5).map(t => (
-                  <span key={t} className="pm2-tag"><i className="pm2-tag-ico" />{t}</span>
-                ))}
-              </div>
-            </div>
-
-            <div className="pm2-actions">
-              {(() => {
-                const acts = [];
-                if (project.live) acts.push({ href: project.live, label: project.liveLabel || 'Live Demo', kind: 'live' });
-                if (project.webstore) acts.push({ href: project.webstore, label: 'Chrome Web Store', kind: 'live' });
-                if (project.kaggle) acts.push({ href: project.kaggle, label: 'Kaggle', kind: 'kaggle' });
-                if (project.github) acts.push({ href: project.github, label: 'GitHub', kind: 'github' });
-                return acts.map((a, i) => (
-                  <a key={a.label} href={a.href} target="_blank" rel="noreferrer"
-                    className={`pm2-btn${i === 0 ? ' pm2-btn-primary' : ''}`}>
-                    {a.kind === 'github' ? (
-                      <svg className="pm2-btn-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" /></svg>
-                    ) : a.kind === 'kaggle' ? (
-                      <svg className="pm2-btn-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5v17M16.5 8.5 7.6 15.6M11.2 12.8 16.8 20.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    ) : (
-                      <svg className="pm2-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" /><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></svg>
-                    )}
-                    <span>{a.label}</span>
-                    <span className="pm2-btn-arrow">{i === 0 ? '›' : '↗'}</span>
-                  </a>
-                ));
-              })()}
+        <div className="pj-body" key={project.title} ref={bodyRef}>
+          <div className="pj-top">
+            <button type="button" className="pj-shot" onClick={() => project.image && setLightbox(true)}
+              aria-label={project.image ? 'View full image' : undefined}>
+              {project.image ? <img src={project.image} alt={project.title} /> : <b>{project.title.trim()[0]}</b>}
+              {project.image && <span>⤢ View full image</span>}
+            </button>
+            <div className="pj-info">
+              <p className="pj-sub">{project.logo && <img src={project.logo} alt="" />}{project.subtitle}</p>
+              <p className="pj-over">{cardText(project.overview)}</p>
+              {project.techDetails && <p className="pj-tech"><b>Technical details</b>{cardText(project.techDetails)}</p>}
+              <p className="pj-tags"><b>Tech stack</b>{(project.tags || []).slice(0, 5).join(' / ')}</p>
             </div>
           </div>
-        </aside>
+          {project.outcome && <p className="pj-band">{cardText(project.outcome)}</p>}
+          {project.bullets && project.bullets.length > 0 && (
+            <ol className="pj-steps" style={{ '--cols': stepCols }}>
+              {project.bullets.map((t, i) => <li key={t} className={i % stepCols === 0 ? 'first' : undefined} style={{ '--i': i % stepCols }}><b aria-hidden="true">{i + 1}</b><span>{cardText(t)}</span></li>)}
+            </ol>
+          )}
+        </div>
 
-        {/* RIGHT — details */}
-        <div className="pm2-right">
-          <header className="pm2-head">
-            <span className="pm2-count">Project <b>{num}</b> / {String(PROJECTS.length).padStart(2, '0')}</span>
-            <div className="pm2-controls">
-              <button className="pm2-ctrl" onClick={onPrev} title="Previous project (←)">‹</button>
-              <button className="pm2-ctrl" onClick={onNext} title="Next project (→)">›</button>
-              <button className="pm2-ctrl pm2-close" onClick={onClose} title="Close (Esc)">✕</button>
-            </div>
-          </header>
-
-          <div className="pm2-scroll">
-            <div className="pm2-block">
-              <h4 className="pm2-h">Overview</h4>
-              <p className="pm2-overview">{project.overview}</p>
-            </div>
-
-            {project.bullets && project.bullets.length > 0 && (
-              <div className="pm2-block">
-                <h4 className="pm2-h">Key features</h4>
-                <ul className="pm2-list">
-                  {project.bullets.map(b => <li key={b}>{b}</li>)}
-                </ul>
-              </div>
-            )}
-
-            {project.techDetails && (
-              <div className="pm2-block">
-                <h4 className="pm2-h">Technical details</h4>
-                <p className="pm2-tech">{project.techDetails}</p>
-              </div>
-            )}
-
-            <div className="pm2-stats">
-              <div className="pm2-stat">
-                <div className="pm2-stat-label">Primary stack</div>
-                <div className="pm2-stat-value">{primaryStack}</div>
-                <div className="pm2-stat-desc">{category}</div>
-              </div>
-              <div className="pm2-stat">
-                <div className="pm2-stat-label">Key outcome</div>
-                <div className="pm2-stat-desc pm2-stat-outcome">{outcome}</div>
-              </div>
-            </div>
+        <div className="pj-end">
+          <div className="pj-name">
+            <h2 className="pj-title"><i aria-hidden="true">{num}</i> {project.title}<em>.</em></h2>
+          </div>
+          <div className="pj-links">
+          {(() => {
+            const acts = [];
+            if (project.live) acts.push({ href: project.live, label: project.liveLabel || 'Live Demo', kind: 'live' });
+            if (project.webstore) acts.push({ href: project.webstore, label: 'Chrome Web Store', kind: 'live' });
+            if (project.kaggle) acts.push({ href: project.kaggle, label: 'Kaggle', kind: 'kaggle' });
+            if (project.github) acts.push({ href: project.github, label: 'GitHub', kind: 'github' });
+            return acts.map((a, i) => (
+              <a key={a.label} href={a.href} target="_blank" rel="noreferrer"
+                className={`pj-btn${i === 0 ? ' pj-btn-primary' : ''}`}>
+                {a.kind === 'github' ? (
+                  <svg className="pj-btn-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" /></svg>
+                ) : a.kind === 'kaggle' ? (
+                  <svg className="pj-btn-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5v17M16.5 8.5 7.6 15.6M11.2 12.8 16.8 20.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                ) : (
+                  <svg className="pj-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" /><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></svg>
+                )}
+                <span>{a.label}</span>
+                <span className="pj-btn-arrow">{i === 0 ? '›' : '↗'}</span>
+              </a>
+            ));
+          })()}
           </div>
         </div>
       </div>
@@ -1184,17 +1181,24 @@ export default function Projects() {
       <div className="sec-label proj-sr proj-sr-d0">03 — Selected Work</div>
 
       <div className="proj-header-row proj-sr proj-sr-d1">
-        <h2 className="sec-h"><em>Projects</em></h2>
-        <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, maxWidth: 340 }}>
-          Showing {PROJECTS.length} curated systems — real pipelines solving real problems.
-        </p>
+        <h2 className="sec-h">Selected <em>Projects</em></h2>
+        <div className="proj-side">
+          <div className="pnav-btns">
+            <button className="pnav-btn" onClick={() => scroll(-1)} disabled={!canScrollLeft} aria-label="Previous projects">‹</button>
+            <button className="pnav-btn" onClick={() => scroll(1)} disabled={!canScrollRight} aria-label="Next projects">›</button>
+          </div>
+        </div>
       </div>
 
       <div className="proj-tabs proj-sr proj-sr-d2">
-        {TABS.map(tab => (
-          <button key={tab} className={`p-tab${filter === tab ? ' active' : ''}`} onClick={() => setFilter(tab)}>
+        {TABS.map((tab, ti) => (
+          <Fragment key={tab}>
+          {ti > 0 && <i className="p-sep" aria-hidden="true" />}
+          <button className={`p-tab${filter === tab ? ' active' : ''}`} onClick={() => setFilter(tab)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{TAB_ICONS[tab]}</svg>
             {TABS_LABELS[tab]}
           </button>
+          </Fragment>
         ))}
       </div>
 
@@ -1225,61 +1229,31 @@ export default function Projects() {
       }}>
         <div className="pcard-track">
           {visible.map((p, i) => (
-            <div key={p.title} className="pcard" style={{ animationDelay: `${i * 0.07}s`, '--acc': accentFor(p) }} onClick={() => setSelected(p)}>
-              <div className="pcard-bg" />
-              <div className="pcard-blob1" />
-              <div className="pcard-blob2" />
-              <div className="pcard-badges-container">
-                {(p.live || p.webstore) && (
-                  <span className="pcard-sym" title="Launched">
-                    {/* rocket — launched */}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
-                      <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
-                      <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
-                    </svg>
-                    <span className="pcard-sym-label">Launched</span>
-                  </span>
-                )}
-                {p.cat.includes('freelancer') && (
-                  <span className="pcard-sym" title="Freelance">
-                    {/* laptop under a roof — freelance / remote */}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M3 10.5 12 4l9 6.5" />
-                      <rect x="7" y="11" width="10" height="6.5" rx="1" />
-                      <path d="M5 20.5h14" />
-                    </svg>
-                    <span className="pcard-sym-label">Freelance</span>
-                  </span>
-                )}
+            <article key={p.title} className="pk" style={{ animationDelay: `${i * 0.07}s`, '--acc': accentFor(p), '--n': p.title.trim().length + 4 }}
+              role="button" tabIndex={0} aria-label={`${p.title}, view details`}
+              onClick={() => setSelected(p)}
+              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelected(p); } }}>
+              <div className="pk-bar">
+                <span className="pk-count">Project <b>{projectNo(p)}</b> / {PROJECTS.length}</span>
+                <span className="pk-marks">
+                  {(p.live || p.webstore) && <span><svg {...INK}><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></svg>Launched</span>}
+                  {p.cat.includes('freelancer') && <span><svg {...INK}><path d="M3 10.5 12 4l9 6.5" /><rect x="7" y="11" width="10" height="6.5" rx="1" /><path d="M5 20.5h14" /></svg>Freelance</span>}
+                </span>
               </div>
-              <div className="pcard-top">
-                <h3 className="pcard-title">
-                  {p.logo && <img src={p.logo} alt="" className="pcard-logo" loading="lazy" />}
-                  {p.title}
-                </h3>
-                <p className="pcard-sub">{p.subtitle}</p>
+              <div className="pk-shot">
+                <b aria-hidden="true">{p.title.trim()[0]}</b>
+                {p.image && <img src={p.image} alt={p.title} loading="lazy" onError={e => { e.target.style.display = 'none'; }} />}
               </div>
-              <div className="pcard-img-stage">
-                <div className="pcard-img-frame">
-                  {p.image ? (
-                    <img src={p.image} alt={p.title} className="pcard-img"
-                      onError={e => { e.target.style.display = 'none'; e.target.parentElement.classList.add('pcard-img-miss'); }} />
-                  ) : null}
-                  <div className="pcard-img-placeholder" style={{ opacity: p.image ? 0.12 : 0.5 }} />
-                </div>
+              <p className="pk-band">{p.logo && <img src={p.logo} alt="" loading="lazy" />}<span>{p.subtitle}</span></p>
+              <div className="pk-info">
+                <p>{cardText(p.overview || p.outcome)}</p>
+                <div><b>Tech stack</b>{p.tags.slice(0, 3).map(t => <span key={t}>{t}</span>)}</div>
               </div>
-              <div className="pcard-bottom">
-                <p className="pcard-desc">{cardText(p.overview || p.outcome)}</p>
-                <div className="pcard-tags">
-                  {p.tags.slice(0, 3).map(t => <span key={t} className="pcard-tag">{t}</span>)}
-                </div>
+              <div className="pk-end">
+                <div className="pk-name"><h3><i aria-hidden="true">{projectNo(p)}</i> {p.title.trim()}<em>.</em></h3></div>
+                <span className="pk-go" aria-hidden="true"><svg {...INK}><path d="M7 17 17 7M8.5 7H17v8.5" /></svg></span>
               </div>
-              <div className="pcard-tap" aria-hidden="true">
-                <span className="pcard-tap-label">View details</span>
-                <span className="pcard-tap-icon">↗</span>
-              </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
@@ -1289,7 +1263,7 @@ export default function Projects() {
         <div className="scrollbar-track">
           <div ref={progressRef} className="scrollbar-fill" style={{ width: '0%' }} />
         </div>
-        <span style={{ fontSize: '0.62rem', color: 'rgba(255,255,255,0.2)', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
+        <span className="scroll-note">
           {pinned ? 'keep scrolling to see every project' : 'drag or use arrows to explore'}
         </span>
       </div>

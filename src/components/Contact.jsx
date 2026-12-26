@@ -60,7 +60,7 @@ export default function Contact() {
         {/* LEFT: form */}
         <form className="ct-form" onSubmit={handleSubmit}>
           <div className="ct-eyebrow">Contact <i /></div>
-          <h2 className="ct-title">Let's Build<br />Something Great</h2>
+          <h2 className="ct-title">Let's Build{' '}<br />Something Great</h2>
 
           <div className="ct-intro-row">
             <p className="ct-intro">
@@ -102,12 +102,12 @@ export default function Contact() {
         {/* RIGHT: personal contact card */}
         <aside className="ct-card">
           <div className="ct-banner">
-            <img className="ct-banner-img" src="/images/city-night-color.jpg" alt="" aria-hidden="true" />
-            <div className="ct-banner-brand">
-              <span>Rudra</span>
-              <small>Gupta</small>
+            <img className="ct-pic day" src="/images/hero-valley-day.webp" alt="" loading="lazy" />
+            <img className="ct-pic night" src="/images/hero-valley-night.webp" alt="" loading="lazy" />
+            <div className="ct-hello">
+              <b>Rudra Gupta</b>
+              <span>Build, learn, ship</span>
             </div>
-            <div className="ct-banner-words"><span>Build</span><span>Learn</span><span>Ship</span></div>
           </div>
 
           <ul className="ct-rows">

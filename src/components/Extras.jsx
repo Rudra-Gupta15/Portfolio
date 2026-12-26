@@ -357,6 +357,17 @@ const CERTS = [
   },
 ];
 
+// pixel picture + short text for each achievement card
+const ACH_ART = {
+  'Kaggle Dataset & Code Expert': { pic: 'kaggle', sub: 'Expert in Datasets & Code', text: 'Ranked 263 of 12,666 in Datasets (peak 217) and 2,336 of 61,392 in Code (peak 2,271), with 3 of 4 silvers needed for Master.' },
+  'Chrome Extension Developer': { pic: 'extensions', sub: '7,230+ installs', text: 'Designed, built and launched 5 browser extensions on the Chrome Web Store with Manifest V3.' },
+  'Founder — Oudrin Studio': { pic: 'founder', sub: '5 disciplines, 8 products', text: 'Independent studio building local-first extensions, web games, Android apps and AI tools.' },
+  'Vice President — Sponsorship': { pic: 'sponsor', sub: 'ICON Technical Fest', text: 'Worked with sponsors and corporate partners to secure funding and support for the fest, and led team coordination.' },
+  'Event Manager — RoboRace': { pic: 'roborace', sub: 'ICON Technical Fest', text: 'Ran a flagship robotics competition end to end: event logistics, participants, judging criteria and on-ground operations.' },
+  'Nagpur District Chess Qualifier': { pic: 'chess', sub: 'Nagpur district level', text: 'Won at district level in chess, demonstrating advanced strategy and strong analytical problem-solving skills.' },
+  'Inter-School Chess Champion': { pic: 'champion', sub: 'Nagpur', text: 'Won the inter-school chess championship, showing strategic thinking and competitive excellence throughout.' },
+};
+
 /* ══════════════════════════════════════════
    ACHIEVEMENTS DATA
 ══════════════════════════════════════════ */
@@ -384,7 +395,7 @@ const ACHIEVEMENTS = [
     accent: '#4da8e8',
     accentRgb: '77,168,232',
     badge: 'Kaggle',
-    tags: ['Data Science', 'datasets', 'AI']
+    tags: ['Data Science', 'Datasets', 'AI']
   },
  {
   icon: <ChromeLogo size={22} />,
@@ -594,7 +605,7 @@ const TAG_LOGOS = [
   [/iit|simplilearn|beginners|workshop|digital india|prevoyance/i, GLYPH("<path d='M2 9 12 4l10 5-10 5z'/><path d='M6 11v5c2 2 10 2 12 0v-5'/>")],
   [/aero|mechanical/i, GLYPH("<path d='M2 16l20-8-8 12-2-5z'/>")],
   [/^react/i, SI_W('react')], [/^lucide/i, SI_W('lucide')], [/node/i, SI_W('nodedotjs')],
-  [/vercel/i, SI_W('vercel')], [/^ieee$/i, SI_W('ieee')], [/javascript|pure js/i, SI_W('javascript')],
+  [/vercel/i, SI_W('vercel')], [/^ieee$/i, GLYPH("<path d='M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z'/><path d='M14 3v6h6M8 13h8M8 17h5'/>")], [/javascript|pure js/i, SI_W('javascript')],
   [/^express/i, SI_W('express')], [/next\.?js/i, SI_W('nextdotjs')], [/tailwind/i, SI_W('tailwindcss')],
   [/framer/i, SI_W('framer')], [/^render$/i, SI_W('render')], [/steam/i, SI_W('steam')],
   [/manifest|extension|chrome|storage api|content script|declarativenet/i, SI_W('googlechrome')],
@@ -606,42 +617,96 @@ const TAG_LOGOS = [
 ];
 export const tagLogo = (name) => (TAG_LOGOS.find(([re]) => re.test(name)) || [])[1];
 
+// one symbol per certificate status
+const STATUS_ICONS = {
+  CERTIFIED: <><circle cx="12" cy="9" r="6" /><path d="m9.5 9 1.800 1.800 3.200-3.300M8.500 14.200 7 21.500l5-2.700 5 2.700-1.500-7.300" /></>,
+  COMPLETED: <path d="m4.500 12.500 5 5 10-11" />,
+  INTERNSHIP: <><rect x="3" y="7.500" width="18" height="12.500" rx="2" /><path d="M9 7.500V5.500a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 5.500v2M3 13h18" /></>,
+  PARTICIPATED: <><circle cx="9" cy="8" r="3.500" /><path d="M2.500 20c.6-4 3-6 6.500-6s5.900 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.600c1.700.9 2.700 2.700 3 5.400" /></>,
+};
+
+// achievement tags whose default symbol would repeat on the same card
+const PX_SYMBOLS = {
+  'Data Science': GLYPH("<path d='M4 4v16h16'/><path d='M8 16v-4M12 16V8M16 16v-6'/>"),
+  'Manifest V3': GLYPH("<path d='M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4h-4v-2a2 2 0 1 0-4 0v2H6v-4h2a2 2 0 1 0 0-4H6V6h4z'/>"),
+  Management: GLYPH("<circle cx='9' cy='8' r='3.5'/><path d='M2.5 20c.6-4 3-6 6.500-6s5.900 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.600c1.700.9 2.700 2.700 3 5.400'/>"),
+  Operations: GLYPH("<circle cx='12' cy='12' r='3.500'/><path d='M12 2v4M12 18v4M4.900 4.900l2.900 2.900M16.200 16.200l2.900 2.900M2 12h4M18 12h4M4.900 19.100l2.900-2.900M16.200 7.800l2.900-2.900'/>"),
+  Logic: GLYPH("<path d='M9 18h6M10 22h4M15 14c.2-1 .7-1.700 1.500-2.500A4.700 4.700 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.200 1.500 3.500.8.8 1.300 1.500 1.500 2.500'/>"),
+  Excellence: GLYPH("<path d='m12 3 2.700 5.600 6.100.8-4.500 4.300 1.100 6.100-5.400-3-5.400 3 1.100-6.100L3.200 9.400l6.100-.8z'/>"),
+  Strategy: GLYPH("<circle cx='6' cy='19' r='2.500'/><circle cx='18' cy='5' r='2.500'/><path d='M8.500 19H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6.500'/>"),
+};
+
+// issuer name short enough for the card (the popup shows it in full)
+const shortIssuer = (n) => n.split(' · ')[0].replace(/ Pvt\.? Ltd\.?$/, '').replace('Yeshwantrao Chavan College of Engineering', 'YCCE Nagpur');
+
+// Icon tile for a tag. Official logos: brand colours on white.
+// Tags with no official logo: white symbol on a solid colour (blue / green / terracotta, by position).
+const TILE_COLORS = ['#1F62AE', '#1E8767', '#C2573A'];
+const KINDS = ['work', 'self', 'edu'];
+// achievements: own products green, college fest terracotta, competitions blue
+const achKind = (a) => (/extension|founder/i.test(a.badge) ? 'self' : /leadership|event/i.test(a.badge) ? 'edu' : 'work');
+// With `tone`: quiet version, symbol in that colour on white.
+export function TagTile({ name, i = 0, logo, tone, className = '' }) {
+  let src = logo || tagLogo(name);
+  const quiet = tone && src && src.startsWith('data:');
+  if (quiet) src = src.replace(/'white'/g, `'${encodeURIComponent(tone)}'`);
+  const drawn = src && src.startsWith('data:') && !quiet;
+  if (src && !drawn && !logo) src = /\/unity\//.test(src) ? src.replace(/ffffff$/, '000000') : src.replace(/\/ffffff$/, '');
+  return (
+    <span className={`cc-tag ${className}${drawn ? ' cc-solid' : ''}${quiet ? ' cc-soft' : ''}`} style={drawn ? { '--tile': TILE_COLORS[i % 3] } : undefined} title={name}>
+      {src ? <img src={src} alt="" /> : <i />}
+      <em>{name}</em>
+    </span>
+  );
+}
+
 // status badges + meta-row emojis -> white line icons
-const MORE = {
-  globe: GLYPH("<circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'/>"),
-  mic: GLYPH("<rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8'/>"),
-  live: GLYPH("<circle cx='12' cy='12' r='2' fill='white'/><path d='M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8'/>"),
-  rocket: GLYPH("<path d='M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9A2.2 2.2 0 0 0 5 15z'/><path d='M12 15 9 12a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z'/>"),
-  brief: GLYPH("<rect x='3' y='7' width='18' height='13' rx='2'/><path d='M9 7V5h6v2M3 12h18'/>"),
-  building: GLYPH("<path d='M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6'/>"),
-  puzzle: GLYPH("<path d='M10 3h4v3a2 2 0 1 0 4 0h3v5h-3a2 2 0 1 0 0 4h3v6h-6v-3a2 2 0 1 0-4 0v3H5v-6h3a2 2 0 1 0 0-4H5V6h5z'/>"),
-  grid: GLYPH("<rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/>"),
-  pin: GLYPH("<path d='M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z'/><circle cx='12' cy='9' r='2.5'/>"),
-  cal: GLYPH("<rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/>"),
-  star: GLYPH("<path d='m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z'/>"),
-  user: GLYPH("<circle cx='12' cy='8' r='4'/><path d='M4 21c1-4 4.5-6 8-6s7 2 8 6'/>"),
-  laptop: GLYPH("<rect x='4' y='5' width='16' height='11' rx='1.5'/><path d='M2 19h20'/>"),
-  down: GLYPH("<path d='M3 7l7 7 4-4 7 7M21 12v5h-5'/>"),
-  dl: GLYPH("<path d='M12 3v12M7 10l5 5 5-5M4 21h16'/>"),
-  box: GLYPH("<path d='M21 8 12 3 3 8v8l9 5 9-5z'/><path d='m3 8 9 5 9-5M12 13v8'/>"),
+const SPEC_ICONS = {
+  cal: <><rect x="3.500" y="5" width="17" height="15.500" rx="2" /><path d="M3.500 10h17M8 3v4M16 3v4" /></>,
+  tag: <><path d="M3.500 12.500V4.500a1 1 0 0 1 1-1h8l8 8-9 9z" /><circle cx="8" cy="8" r="1.400" /></>,
+  star: <path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1.100 5.900-5.300-2.900-5.300 2.900 1.100-5.900-4.300-4.100 5.900-.8z" />,
+  user: <><circle cx="12" cy="8" r="4" /><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6" /></>,
+  globe: <><circle cx="12" cy="12" r="8.500" /><path d="M3.500 12h17M12 3.500c2.500 2.500 3.600 5.300 3.600 8.500s-1.100 6-3.600 8.500c-2.500-2.500-3.600-5.300-3.600-8.500S9.500 6 12 3.500z" /></>,
+  pin: <><path d="M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21z" /><circle cx="12" cy="9.500" r="2.500" /></>,
+  doc: <path d="M14 3H6.500a1.500 1.500 0 0 0-1.500 1.500v15A1.500 1.500 0 0 0 6.500 21h11a1.500 1.500 0 0 0 1.500-1.500V8zM14 3v5h5M8.500 13h7M8.500 17h5" />,
+  eye: <><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z" /><circle cx="12" cy="12" r="3" /></>,
+  layers: <path d="m12 3-9 5 9 5 9-5zM3 12.500l9 5 9-5M3 16.500l9 5 9-5" />,
+  shield: <path d="M12 21.500s7.500-3.700 7.500-9.500V5.500L12 3 4.500 5.500V12c0 5.800 7.500 9.500 7.500 9.500zM8.500 12l2.500 2.500 4.500-5" />,
+  gauge: <path d="M4 18a9 9 0 1 1 16 0M12 14l4-5M12 14h.01" />,
+  bolt: <path d="M13 2.500 4.500 13.500H12l-1 8 8.500-11H12z" />,
+  lock: <><rect x="5" y="10.500" width="14" height="10" rx="2" /><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3" /></>,
 };
-const BADGE_ICONS = [
-  [/^ieee$/i, SI_W('ieee')], [/conference/i, MORE.globe], [/presented/i, MORE.mic], [/live/i, MORE.live],
-  [/launch|startup/i, MORE.rocket], [/freelance/i, MORE.brief], [/full stack/i, TAG_GLYPHS.layers],
-  [/studio|enterprise/i, MORE.building], [/disciplines/i, MORE.grid], [/^v\d/i, TAG_GLYPHS.tag],
-  [/.*/, MORE.puzzle],   // extension / product names
+
+// published work, one card each: photo, specs row, headline figure and link
+export const WORKS = [
+  { kind: 'work', flag: 'Published paper', title: 'Sign Language Translator', sub: 'Machine learning algorithms on RGB color space', img: '/images/cert-ieee-icetems.jpeg',
+    text: 'Researched and presented a real-time sign language recognition system at the 3rd International Conference on Emerging Trends in Engineering and Medical Sciences.',
+    specs: [['cal', '6–7 Mar 2026', 'Presented'], ['pin', 'YCCE Nagpur', 'Venue'], ['doc', 'IEEE', 'Maharashtra Section']], big: 'ICETEMS 2026', cta: 'View IEEE paper', href: 'https://ieeexplore.ieee.org/document/11469377' },
+  { kind: 'edu', flag: 'Live website', title: 'ConvoSec AI', sub: 'Official company platform', img: '/images/convosecai.png',
+    text: 'Full-stack platform for an AI and cybersecurity firm: a learning management system, project showcases and a secure authenticated backend. It led to a full-time engineering offer.',
+    specs: [['layers', 'Full stack', 'Role'], ['bolt', 'React + Node', 'Built with'], ['shield', 'JWT', 'Security'], ['pin', 'Nagpur', 'Location']], big: 'convosecai.com', cta: 'Visit website', href: 'https://www.convosecai.com' },
+  { kind: 'edu', flag: 'Live website', title: 'Perfionix AI', sub: 'Enterprise website', img: '/images/perfionixai.png',
+    text: 'Public website designed and developed from scratch, with a Spline 3D hero, Framer Motion animations and a complete showcase of the company\'s four flagship AI products.',
+    specs: [['gauge', '92+', 'Lighthouse'], ['bolt', 'Next.js 14', 'Built with'], ['user', 'Freelance', 'Project'], ['pin', 'Nagpur', 'Location']], big: 'perfionixai.com', cta: 'Visit website', href: 'https://www.perfionixai.com' },
+  { kind: 'edu', flag: 'Live website', title: 'Oudrin Studio', sub: 'Consumer apps, extensions & AI tools', img: '/images/proj-rg-studio.png',
+    text: 'Official platform of the independent studio I founded to build useful, local-first digital tools: Chrome extensions, web games, Android apps, websites and AI tools.',
+    specs: [['layers', '5', 'Disciplines'], ['lock', 'Local-first', 'Approach'], ['bolt', 'React', 'Built with'], ['pin', 'Nagpur', 'Location']], big: '8 products', cta: 'Visit studio', href: 'https://oudrin-studio.vercel.app/' },
+  { kind: 'self', flag: 'Chrome extension', title: 'BalanceTab', sub: 'Gamer + productivity dashboard', img: '/images/proj-balancetab.png',
+    text: 'New tab replacement for Chrome and Edge that mixes gamer style with productivity: 7 canvas mini-games, real-time weather, an AI quick-launch dock and local-only storage.',
+    specs: [['star', '5.0 / 5', 'Rating'], ['user', '51', 'Active users'], ['tag', 'v2.11.1', 'Version'], ['cal', '25 Mar 2026', 'Released']], big: '1,580 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/balancetab-%E2%80%94-gamer-+-offi/nglnanlbnedkffjgncmokibcliabkpki' },
+  { kind: 'self', flag: 'Chrome extension', title: 'TimeMark', sub: 'YouTube timestamp bookmarks', img: '/images/proj-yt-bookmark.png',
+    text: 'Bookmark exact moments in any YouTube video with a native in-player button, high-precision seeking and a popup panel that updates in real time.',
+    specs: [['star', '5.0 / 5', 'Rating'], ['user', '27', 'Active users'], ['tag', 'v2.0.1', 'Version'], ['cal', '24 Mar 2026', 'Released']], big: '1,540 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/timemark-%E2%80%94-video-timestam/kdpmjbeocligojphcnadcjobbpbkkbea' },
+  { kind: 'self', flag: 'Chrome extension', title: 'Growth Tracker', sub: 'Productivity tree', img: '/images/proj-growth-tracker.png',
+    text: 'Tracks real browsing all day and grows a live tree based on actual productivity. Includes Pomodoro mode, site blocking, weekly stats and a full task manager, all stored locally.',
+    specs: [['lock', '100% local', 'Data'], ['user', '16', 'Active users'], ['tag', 'v2.8.0', 'Version'], ['cal', '10 Apr 2026', 'Released']], big: '~1,500 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/growth-tracker-productivi/npdkgjbiebohlhaielkmojlaailppjoo?hl=en-US&utm_source=ext_sidebar' },
+  { kind: 'self', flag: 'Chrome extension', title: 'VaultCraft', sub: 'Smart inventory manager', img: '/images/proj-vaultcraft.png?v=2',
+    text: 'Organise what you own, track prices across stores and plan monthly purchases with automatic price sync. Everything stays on your device, with no account and no server.',
+    specs: [['star', '5.0 / 5', 'Rating'], ['lock', '100% local', 'Data'], ['tag', 'v1.2.1', 'Version'], ['cal', 'Aug 2026', 'Released']], big: '1,310 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/vaultcraft-smart-inventor/aeadbbachelnncoamakagcidapdenglb' },
+  { kind: 'self', flag: 'Chrome extension', title: 'GameValue', sub: 'Steam deal price tracker', img: '/images/proj-gamevalue.png?v=2',
+    text: 'Finds Steam deals using real price history and gives a buy-or-wait score, with wishlist alerts and AI recommendations from a hosted backend.',
+    specs: [['star', '5.0 / 5', 'Rating'], ['bolt', 'Groq AI', 'Powered by'], ['tag', 'v1.1.1', 'Version'], ['cal', 'Aug 2026', 'Released']], big: '~1,300 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/gamevalue-%E2%80%94-steam-deal-pr/obfhccegbcmojihajljanhnnpfikkhii' },
 ];
-const META_ICONS = [
-  ['\u26A1', TAG_GLYPHS.bolt], ['\u2B50', MORE.star], ['\u{1F30D}', MORE.globe], ['\u{1F310}', MORE.globe],
-  ['\u{1F3DB}', MORE.building], ['\u{1F464}', MORE.user], ['\u{1F4BB}', MORE.laptop], ['\u{1F4C5}', MORE.cal],
-  ['\u{1F4C9}', MORE.down], ['\u{1F4CD}', MORE.pin], ['\u{1F4E5}', MORE.dl], ['\u{1F4E6}', MORE.box],
-];
-const EMOJI_RE = /^[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D]+\s*/u;
-const makeIcon = (src, cls) => {
-  const img = document.createElement('img');
-  img.src = src; img.alt = ''; img.className = cls;
-  return img;
-};
 
 /* ══════════════════════════════════════════
    PUBLICATIONS
@@ -650,87 +715,29 @@ export function Publications() {
   const sectionRef = useScrollReveal('.sr-item');
   const scrollRef = useRef(null);
   const progressRef = useRef(null);
-  const [canScroll, setCanScroll] = useState({ left: false, right: true });
   const pinRef = useRef(null);
   // laptops & desktops: section pins and scrolling down slides the cards sideways
   const pinned = usePinnedScroll(sectionRef, pinRef, scrollRef, {
     snap: true,
     onMove: (pos, max) => {
       if (progressRef.current && max > 0) progressRef.current.style.width = `${(pos / max) * 100}%`;
-      setCanScroll({ left: pos > 10, right: pos < max - 10 });
     },
   });
   useAutoScroll(scrollRef, 5000, { enabled: !pinned });
 
-  // two-tone titles: dim the last few words (plain-text titles only); logos in the tags
-  useEffect(() => {
-    const root = sectionRef.current;
-    if (!root) return;
-    root.querySelectorAll('.pub-tag').forEach(tag => {
-      if (tag.dataset.logo) return;
-      const src = tagLogo(tag.textContent.trim());
-      if (!src) return;
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = '';
-      img.className = 'pub-tag-logo';
-      img.onerror = () => { img.remove(); tag.classList.remove('has-logo'); };
-      tag.prepend(img);
-      tag.classList.add('has-logo');
-      tag.dataset.logo = '1';
-    });
-    // status badges: icon instead of dot (and strip any emoji from the label)
-    root.querySelectorAll('.pub-badge').forEach(badge => {
-      if (badge.dataset.icon) return;
-      const t = badge.firstChild;
-      if (t && t.nodeType === 3) t.textContent = t.textContent.replace(EMOJI_RE, '');
-      const src = (BADGE_ICONS.find(([re]) => re.test(badge.textContent.trim())) || [])[1];
-      badge.prepend(makeIcon(src, 'pub-badge-ico'));
-      badge.classList.add('has-ico');
-      badge.dataset.icon = '1';
-    });
-    // meta row: replace the leading emoji with a matching line icon
-    root.querySelectorAll('.pub-meta > span').forEach(span => {
-      if (span.dataset.icon) return;
-      const t = span.firstChild;
-      if (!t || t.nodeType !== 3) return;
-      const m = t.textContent.match(EMOJI_RE);
-      if (!m) return;
-      const hit = META_ICONS.find(([e]) => m[0].startsWith(e));
-      t.textContent = t.textContent.slice(m[0].length);
-      span.prepend(makeIcon(hit ? hit[1] : MORE.globe, 'pub-meta-ico'));
-      span.dataset.icon = '1';
-    });
-    root.querySelectorAll('.pub-title').forEach(h => {
-      if (h.dataset.split || h.children.length) return;
-      const text = h.textContent.trim();
-      const words = text.split(/\s+/);
-      if (words.length < 3) return;
-      const n = Math.min(3, Math.max(1, Math.floor(words.length / 3)));
-      h.textContent = words.slice(0, -n).join(' ') + ' ';
-      const span = document.createElement('span');
-      span.className = 'pub-title-accent';
-      span.textContent = words.slice(-n).join(' ');
-      h.appendChild(span);
-      h.dataset.split = '1';
-    });
-  }, [sectionRef]);
 
   const scroll = (dir) => {
     if (!scrollRef.current) return;
-    const { clientWidth } = scrollRef.current;
-    if (pinned) { window.scrollBy({ top: dir * clientWidth * 0.8, behavior: 'smooth' }); return; }
-    scrollRef.current.scrollBy({ left: dir * (clientWidth + 80), behavior: 'smooth' });
+    const cards = scrollRef.current.firstElementChild.children;
+    const step = cards[1].offsetLeft - cards[0].offsetLeft;
+    if (pinned) window.scrollBy({ top: dir * step, behavior: 'smooth' });
+    else scrollRef.current.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
 
   const onScroll = (e) => {
     const t = e.currentTarget;
     const { scrollLeft, scrollWidth, clientWidth } = t;
     const max = scrollWidth - clientWidth;
-    setCanScroll({
-      left: scrollLeft > 10,
-      right: scrollLeft < max - 10
-    });
     if (max > 0 && progressRef.current) {
       const pct = (scrollLeft / max) * 100;
       progressRef.current.style.width = pct + '%';
@@ -753,461 +760,41 @@ export function Publications() {
             <span className="cert-arrow-anim">→</span>
           </div>
         </div>
-        <div className="cert-nav-btns sr-item sr-d2">
-          <button className="cert-nav-btn" onClick={() => scroll(-1)} disabled={!canScroll.left}>‹</button>
-          <button className="cert-nav-btn" onClick={() => scroll(1)} disabled={!canScroll.right}>›</button>
-        </div>
       </div>
       <div className="pub-scroll-wrap" style={{ marginTop: 24 }}>
         <div className="pub-scroll" ref={scrollRef} onScroll={onScroll}>
           <div className="pub-track">
-            {/* IEEE Publication */}
-            <div className="pub-card sr-item sr-d2">
-              <div className="pub-card-left">
-                <div className="pub-img-frame">
-                  <img src="/images/cert-ieee-icetems.jpeg" alt="IEEE Certificate" className="pub-cert-img" />
+            {WORKS.map((w, i) => (
+              <article key={w.title} className={`gx xt-${w.kind} sr-item sr-d${Math.min(i, 5)}`}>
+                <div className="gx-photo"><img src={w.img} alt={w.title} loading="lazy" /></div>
+                <img className="gx-peak" src="/images/peak-sketch.svg" alt="" aria-hidden="true" />
+                <svg className="gx-route" viewBox="0 0 560 430" aria-hidden="true">
+                  <path d="M300 42 286 128 262 190 250 262 214 330 196 430" /><circle cx="300" cy="42" r="10" /><circle className="in" cx="300" cy="42" r="3.5" />
+                </svg>
+                <div className="gx-info">
+                  <div className="gx-flag">{w.flag}</div>
+                  <h3 className="gx-title">{w.title}</h3>
+                  <div className="gx-sub">{w.sub}</div>
+                  <p className="gx-text">{w.text}</p>
+                  <ul className="gx-specs">
+                    {w.specs.map(([ico, val, label]) => (
+                      <li key={label}><svg viewBox="0 0 24 24" aria-hidden="true">{SPEC_ICONS[ico]}</svg><b>{val}</b><small>{label}</small></li>
+                    ))}
+                  </ul>
+                  <div className="gx-foot">
+                    <strong className="gx-big">{w.big}</strong>
+                    <a className="gx-btn" href={w.href} target="_blank" rel="noreferrer"><b>{w.cta} <i>→</i></b></a>
+                  </div>
                 </div>
-                <a
-                  href="https://ieeexplore.ieee.org/document/11469377"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pub-link"
-                >
-                  View IEEE Paper ↗
-                </a>
-              </div>
-              <div className="pub-card-right">
-                <div className="pub-badge-row">
-                  <span className="pub-badge ieee">IEEE</span>
-                  <span className="pub-badge conf">International Conference</span>
-                  <span className="pub-badge presented">Presented</span>
+                <div className="gx-nav">
+                  <span><b>{String(i + 1).padStart(2, '0')}</b> / {String(WORKS.length).padStart(2, '0')}</span>
+                  <div>
+                    <button type="button" onClick={() => scroll(-1)} disabled={i === 0} aria-label="Previous work">←</button>
+                    <button type="button" onClick={() => scroll(1)} disabled={i === WORKS.length - 1} aria-label="Next work">→</button>
+                  </div>
                 </div>
-                <h3 className="pub-title">Sign Language Translator using Machine Learning Algorithms on RGB Color Space</h3>
-                <div className="pub-conf">3rd International Conference on Emerging Trends in Engineering and Medical Sciences <strong>(ICETEMS 2026)</strong></div>
-                <div className="pub-meta">
-                  <span>📅 6–7 March 2026</span>
-                  <span>📍 YCCE, Nagpur, India</span>
-                  <span>🏛️ IEEE Maharashtra Section</span>
-                </div>
-                <p className="pub-desc">Researched and presented a real-time sign language recognition system leveraging machine learning algorithms on RGB color space data.</p>
-                <div className="pub-tags">
-                  {['Machine Learning', 'Computer Vision', 'Sign Language', 'IEEE'].map(t => (
-                    <span key={t} className="pub-tag">{t}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* ConvoSec AI Official Website */}
-            <div className="pub-card sr-item sr-d3">
-              <div className="pub-card-left">
-                <div className="pub-img-frame">
-                  <img
-                    src="/images/convosecai.png"
-                    alt="ConvoSec AI Website"
-                    className="pub-cert-img"
-                  />
-                </div>
-                <a
-                  href="https://www.convosecai.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pub-link"
-                >
-                  Visit Website ↗
-                </a>
-              </div>
-
-              <div className="pub-card-right">
-                <div className="pub-badge-row">
-                  <span className="pub-badge presented" style={{ background: '#0ea5e922', border: '1px solid #0ea5e966', color: '#38bdf8' }}>FULL STACK</span>
-                  <span className="pub-badge live">Live Website</span>
-                  <span className="pub-badge startup">Startup + Education</span>
-                </div>
-
-                <h3 className="pub-title">
-                  ConvoSec AI — Official Company Platform
-                </h3>
-
-                <div className="pub-conf">
-                  End-to-end AI & Cybersecurity ecosystem designed for{" "}
-                  <strong>ConvoSec AI</strong>
-                </div>
-
-                <div className="pub-meta">
-                  <span>🌐 www.convosecai.com</span>
-                  <span>📍 Nagpur, India</span>
-                  <span>⚡ React • Node.js • JWT Security</span>
-                </div>
-
-                <p className="pub-desc">
-                  Designed and developed the full-stack infrastructure for ConvoSec AI, a multi-faceted firm focusing on AI+Cybersecurity project delivery and professional education. The platform features a high-fidelity learning management system, project showcases, and a secure authenticated backend—leading to a direct full-time engineering offer.
-                </p>
-
-                <div className="pub-tags">
-                  {[
-                    "React",
-                    "Node.js",
-                    "Cybersecurity",
-                    "AI Platform",
-                    "Full Stack",
-                    "Vercel"
-                  ].map((t) => (
-                    <span key={t} className="pub-tag">
-                      {t}
-                    </span>
-                  ))}
-
-                </div>
-              </div>
-            </div>
-
-            {/* Perfionix AI Enterprise Website */}
-            <div className="pub-card sr-item sr-d4">
-              <div className="pub-card-left">
-                <div className="pub-img-frame">
-                  <img
-                    src="/images/perfionixai.png"
-                    alt="Perfionix AI Website"
-                    className="pub-cert-img"
-                  />
-                </div>
-                <a
-                  href="https://www.perfionixai.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pub-link"
-                >
-                  Visit Website ↗
-                </a>
-              </div>
-
-              <div className="pub-card-right">
-                <div className="pub-badge-row">
-                  <span className="pub-badge presented" style={{ background: '#0ea5e922', border: '1px solid #0ea5e966', color: '#38bdf8' }}>FREELANCE</span>
-                  <span className="pub-badge live">Live Website</span>
-                  <span className="pub-badge conf" style={{ background: '#a855f722', border: '1px solid #a855f766', color: '#c084fc' }}>ENTERPRISE</span>
-                </div>
-
-                <h3 className="pub-title">
-                  Perfionix AI — Enterprise Website
-                </h3>
-
-                <div className="pub-conf">
-                  AI Consulting & Product Showcase Frontend for{" "}
-                  <strong>Perfionix AI Pvt. Ltd.</strong>
-                </div>
-
-                <div className="pub-meta">
-                  <span>🌐 www.perfionixai.com</span>
-                  <span>📍 Nagpur, India</span>
-                  <span>⚡ Next.js 14 • Framer Motion • Spline 3D</span>
-                </div>
-
-                <p className="pub-desc">
-                  Premium public-facing website designed and developed from scratch for Perfionix AI Pvt. Ltd. Features a Cyber-Ops dark aesthetic with a Spline 3D hero, Framer Motion animations, and complete product showcase sections for four flagship AI products. Delivered with a 92+ Lighthouse performance score.
-                </p>
-
-                <div className="pub-tags">
-                  {[
-                    "Next.js 14",
-                    "React 18",
-                    "Tailwind CSS",
-                    "Framer Motion",
-                    "Spline 3D",
-                    "Lucide React"
-                  ].map((t) => (
-                    <span key={t} className="pub-tag">
-                      {t}
-                    </span>
-                  ))}
-
-                </div>
-              </div>
-            </div>
-
-            {/* Oudrin Studio Official Platform */}
-            <div className="pub-card sr-item sr-d4">
-              <div className="pub-card-left">
-                <div className="pub-img-frame">
-                  <img
-                    src="/images/proj-rg-studio.png"
-                    alt="Oudrin Studio Platform"
-                    className="pub-cert-img"
-                  />
-                </div>
-                <a
-                  href="https://oudrin-studio.vercel.app/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pub-link"
-                >
-                  Visit Studio ↗
-                </a>
-              </div>
-
-              <div className="pub-card-right">
-                <div className="pub-badge-row">
-                  <span className="pub-badge presented" style={{ background: '#0ea5e922', border: '1px solid #0ea5e966', color: '#38bdf8' }}>STUDIO</span>
-                  <span className="pub-badge live">Live Website</span>
-                  <span className="pub-badge conf" style={{ background: '#a855f722', border: '1px solid #a855f766', color: '#c084fc' }}>5 DISCIPLINES</span>
-                </div>
-
-                <h3 className="pub-title">
-                  Oudrin Studio — Consumer Apps, Extensions &amp; AI Tools
-                </h3>
-
-                <div className="pub-conf">
-                  Independent Creative Studio —{" "}
-                  <strong>Extensions, Games, Mobile Apps, Web &amp; AI</strong>
-                </div>
-
-                <div className="pub-meta">
-                  <span>🌐 oudrin-studio.vercel.app</span>
-                  <span>📍 Nagpur, India</span>
-                  <span>⚡ 5 Disciplines · 8 Products</span>
-                </div>
-
-                <p className="pub-desc">
-                  Official platform for Oudrin Studio (formerly RG Studio), founded by Rudra Gupta to build useful, local-first, zero-bloat digital tools. Showcases 8 shipped products across Chrome extensions, 60 FPS HTML5 Canvas games, offline-first Android apps, high-velocity websites, and dual-engine AI tools.
-                </p>
-
-                <div className="pub-tags">
-                  {[
-                    "React",
-                    "Web Platform",
-                    "Extensions",
-                    "Canvas Games",
-                    "Local-First AI",
-                    "Vercel"
-                  ].map((t) => (
-                    <span key={t} className="pub-tag">
-                      {t}
-                    </span>
-                  ))}
-
-                </div>
-              </div>
-            </div>
-
-            {/* BalanceTab Extension */}
-            <div className="pub-card sr-item sr-d3">
-              <div className="pub-card-left">
-                <div className="pub-img-frame">
-                  <img src="/images/proj-balancetab.png" alt="BalanceTab Extension" className="pub-cert-img" />
-                </div>
-                <a
-                  href="https://chromewebstore.google.com/detail/balancetab-%E2%80%94-gamer-+-offi/nglnanlbnedkffjgncmokibcliabkpki"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pub-link"
-                >
-                  View Extension ↗
-                </a>
-              </div>
-              <div className="pub-card-right">
-                <div className="pub-badge-row">
-                  <span className="pub-badge presented" style={{ background: '#3b82f622', border: '1px solid #3b82f666', color: '#60a5fa' }}>BalanceTab</span>
-                  <span className="pub-badge conf" style={{ background: '#0ea5e922', border: '1px solid #0ea5e966', color: '#38bdf8' }}>EXTENSION</span>
-                  <span className="pub-badge conf" style={{ background: '#a855f722', border: '1px solid #a855f766', color: '#c084fc' }}>v2.11.1</span>
-                  <span className="pub-badge presented" style={{ background: '#10b98122', border: '1px solid #10b98166', color: '#34d399' }}>🚀 LAUNCHED</span>
-                </div>
-                <h3 className="pub-title">Gamer + Productivity Dashboard — BalanceTab</h3>
-                <div className="pub-conf"> Chrome &amp; Edge New Tab Replacement </div>
-                <div className="pub-meta">                
-                <span>📅 25 March 2026</span>
-                <span>📦 Chrome Web Store (v2.11.1)</span>
-                <span>👤 51 Users</span>
-                <span>📥 1,580 Installs</span>
-                <span>⭐ 5.0/5 Rating</span>
-                <span>🇷🇴 49% Romania · 🇺🇸 37% USA</span>
-                <span>💻 ChromeOS 30% · Windows 13%</span>
-                </div>
-                <p className="pub-desc">
-                  Fuses gamer aesthetics with a productivity dashboard. Features an Orbitron-font dashboard, 7 HTML5 Canvas mini-games, real-time weather, an AI quick-launch dock, and zero-cloud local storage.
-                </p>
-                <div className="pub-tags">
-                  {['Manifest V3', 'Canvas API', 'Open-Meteo API', 'Pure JS', 'Performance'].map(t => (
-                    <span key={t} className="pub-tag">{t}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* TimeMark Extension */}
-            <div className="pub-card sr-item sr-d4">
-              <div className="pub-card-left">
-                <div className="pub-img-frame">
-                  <img src="/images/proj-yt-bookmark.png" alt="TimeMark Extension" className="pub-cert-img" />
-                </div>
-                <a
-                  href="https://chromewebstore.google.com/detail/timemark-%E2%80%94-video-timestam/kdpmjbeocligojphcnadcjobbpbkkbea"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pub-link"
-                >
-                  View Extension ↗
-                </a>
-              </div>
-              <div className="pub-card-right">
-                <div className="pub-badge-row">
-                  <span className="pub-badge presented" style={{ background: '#e91e6322', border: '1px solid #e91e6366', color: '#f06292' }}>TimeMark</span>
-                  <span className="pub-badge conf" style={{ background: '#0ea5e922', border: '1px solid #0ea5e966', color: '#38bdf8' }}>EXTENSION</span>
-                  <span className="pub-badge conf" style={{ background: '#a855f722', border: '1px solid #a855f766', color: '#c084fc' }}>v2.0.1</span>
-                  <span className="pub-badge presented" style={{ background: '#10b98122', border: '1px solid #10b98166', color: '#34d399' }}>🚀 LAUNCHED</span>
-                </div>
-                <h3 className="pub-title">YouTube Timestamp Bookmarks — TimeMark</h3>
-                <div className="pub-conf"> Native Browser Integration &amp; Utility </div>
-                <div className="pub-meta">               
-                <span>📅 24 March 2026</span>
-                <span>📦 Chrome Web Store (v2.0.1)</span>
-                <span>👤 27 Users</span>
-                <span>📥 1,540 Installs</span>
-                <span>⭐ 5.0/5 Rating</span>
-                <span>📉 2.5% Uninstall Rate</span>
-                <span>🇷🇴 52% Romania · 🇺🇸 40% USA</span>
-                </div>
-                <p className="pub-desc">
-                  Lets users bookmark exact timestamps in any YouTube video with a native in-player button. Features high-precision seeking, green flash feedback, and a dynamic popup panel with real-time playback updates.
-                </p>
-                <div className="pub-tags">
-                  {['Manifest V3', 'JavaScript', 'MutationObserver', 'Content Scripts', 'Storage API'].map(t => (
-                    <span key={t} className="pub-tag">{t}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Growth Tracker Extension */}
-            <div className="pub-card sr-item sr-d5">
-              <div className="pub-card-left">
-                <div className="pub-img-frame">
-                  <img src="/images/proj-growth-tracker.png" alt="Growth Tracker Extension" className="pub-cert-img" />
-                </div>
-                <a
-                  href="https://chromewebstore.google.com/detail/growth-tracker-productivi/npdkgjbiebohlhaielkmojlaailppjoo?hl=en-US&utm_source=ext_sidebar"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pub-link"
-                >
-                  View Extension ↗
-                </a>
-              </div>
-              <div className="pub-card-right">
-                <div className="pub-badge-row">
-                  <span className="pub-badge presented" style={{ background: '#14532d22', border: '1px solid #14532d66', color: '#4ade80' }}>Growth Tracker</span>
-                  <span className="pub-badge conf" style={{ background: '#0ea5e922', border: '1px solid #0ea5e966', color: '#38bdf8' }}>EXTENSION</span>
-                  <span className="pub-badge conf" style={{ background: '#a855f722', border: '1px solid #a855f766', color: '#c084fc' }}>v2.8.0</span>
-                  <span className="pub-badge presented" style={{ background: '#10b98122', border: '1px solid #10b98166', color: '#34d399' }}>🚀 LAUNCHED</span>
-                </div>
-                <h3 className="pub-title">Productivity Tree — Growth Tracker</h3>
-                <div className="pub-conf"> Chrome New Tab · Behavioral Productivity Tracker </div>
-                <div className="pub-meta">                 
-                <span>📅 10 April 2026</span>
-                <span>📦 Chrome Web Store (v2.8.0)</span>
-                <span>👤 16 Users</span>
-                <span>📥 ~1,500 Installs</span>
-                <span>🇷🇴 55% Romania · 🇺🇸 39% USA</span>
-                <span>💻 ChromeOS 31% · Windows 6%</span>
-                </div>
-                <p className="pub-desc">
-                  Tracks real browsing behavior all day and grows a live SVG tree based on actual productivity — not a manually started timer. Features Pomodoro mode, declarativeNetRequest site blocking, YouTube smart detection, weekly stats, and a full task manager. Zero data collection, 100% local.
-                </p>
-                <div className="pub-tags">
-                  {['declarativeNetRequest', 'SVG Animation', 'Chrome Storage API', 'Pomodoro', 'Pure JS'].map(t => (
-                    <span key={t} className="pub-tag">{t}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* VaultCraft Extension */}
-            <div className="pub-card sr-item sr-d3">
-              <div className="pub-card-left">
-                <div className="pub-img-frame">
-                  <img src="/images/proj-vaultcraft.png?v=2" alt="VaultCraft Extension" className="pub-cert-img" />
-                </div>
-                <a
-                  href="https://chromewebstore.google.com/detail/vaultcraft-smart-inventor/aeadbbachelnncoamakagcidapdenglb"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pub-link"
-                >
-                  View Extension ↗
-                </a>
-              </div>
-              <div className="pub-card-right">
-                <div className="pub-badge-row">
-                  <span className="pub-badge presented" style={{ background: '#0B254522', border: '1px solid #0B254566', color: '#60a5fa' }}>VaultCraft</span>
-                  <span className="pub-badge conf" style={{ background: '#0ea5e922', border: '1px solid #0ea5e966', color: '#38bdf8' }}>EXTENSION</span>
-                  <span className="pub-badge conf" style={{ background: '#2E7D3222', border: '1px solid #2E7D3266', color: '#4ade80' }}>v1.2.1</span>
-                  <span className="pub-badge presented" style={{ background: '#10b98122', border: '1px solid #10b98166', color: '#34d399' }}>🚀 LAUNCHED</span>
-                </div>
-                <h3 className="pub-title">Smart Inventory Manager — VaultCraft</h3>
-                <div className="pub-conf">Chrome Web Store · Local-First Inventory &amp; Price Tracker</div>
-                <div className="pub-meta">
-                <span>📅 August 2026</span>
-                <span>📦 Chrome Web Store (v1.2.1)</span>
-                <span>👤 5 Users</span>
-                <span>📥 1,310 Installs</span>
-                <span>⭐ 5.0/5 Rating</span>
-                <span>🇷🇴 73% Romania · 🇺🇸 23% USA</span>
-
-                </div>
-                <p className="pub-desc">
-                  Organise what you own, track prices across stores, and plan monthly purchases — all stored 100% locally with zero accounts, no server, and no data collection. Features a monthly purchase roadmap and background alarm-based auto price sync.
-                </p>
-                <div className="pub-tags">
-                  {['Manifest V3', 'Chrome Storage API', 'chrome.alarms', 'Price Tracking', 'Pure JS'].map(t => (
-                    <span key={t} className="pub-tag">{t}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* GameValue Extension */}
-            <div className="pub-card sr-item sr-d4">
-              <div className="pub-card-left">
-                <div className="pub-img-frame">
-                  <img src="/images/proj-gamevalue.png?v=2" alt="GameValue Extension" className="pub-cert-img" />
-                </div>
-                <a
-                  href="https://chromewebstore.google.com/detail/gamevalue-%E2%80%94-steam-deal-pr/obfhccegbcmojihajljanhnnpfikkhii"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pub-link"
-                >
-                  View Extension ↗
-                </a>
-              </div>
-              <div className="pub-card-right">
-                <div className="pub-badge-row">
-                  <span className="pub-badge presented" style={{ background: '#FFB00022', border: '1px solid #FFB00066', color: '#fbbf24' }}>GameValue</span>
-                  <span className="pub-badge conf" style={{ background: '#0ea5e922', border: '1px solid #0ea5e966', color: '#38bdf8' }}>EXTENSION</span>
-                  <span className="pub-badge conf" style={{ background: '#a855f722', border: '1px solid #a855f766', color: '#c084fc' }}>v1.1.1</span>
-                  <span className="pub-badge presented" style={{ background: '#10b98122', border: '1px solid #10b98166', color: '#34d399' }}>🚀 LAUNCHED</span>
-                </div>
-                <h3 className="pub-title">Steam Deal Price Tracker — GameValue</h3>
-                <div className="pub-conf">Chrome Web Store · AI-Powered Game Deal Scorer</div>
-                <div className="pub-meta">
-                  <span>📅 August 2026</span>
-                  <span>📦 Chrome Web Store (v1.1.1)</span>
-                  <span>👤 6 Users</span>
-                  <span>📥 ~1,300 Installs</span>
-                  <span>⭐ 5.0/5 Rating</span>
-                  <span>⚡ Groq AI · CheapShark API · Steam API</span>
-                  <span>🌍 Romania 74% · USA 21%</span>
-                </div>
-                <p className="pub-desc">
-                  Finds Steam deals using real price history and gives a buy-vs-wait score — plus wishlist alerts and AI recommendations via a hosted Express backend on Render. No API keys are stored in the extension.
-                </p>
-                <div className="pub-tags">
-                  {['Manifest V3', 'Groq AI', 'CheapShark API', 'Steam API', 'Express', 'Render'].map(t => (
-                    <span key={t} className="pub-tag">{t}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
+              </article>
+            ))}
           </div>
         </div>
       </div>
@@ -1215,7 +802,7 @@ export function Publications() {
         <div className="scrollbar-track">
           <div ref={progressRef} className="scrollbar-fill" style={{ width: '0%' }} />
         </div>
-        <span style={{ fontSize: '0.62rem', color: 'rgba(255,255,255,0.2)', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>drag or use arrows to explore</span>
+        <span className="scroll-note">drag or use arrows to explore</span>
       </div>
       </div>
     </section>
@@ -1286,90 +873,29 @@ export function Certifications() {
         <div className="cert-scroll" ref={scrollRef} onScroll={onScroll}>
           <div className="cert-track">
             {CERTS.map((c, i) => (
-              <div
-                key={c.title}
-                className={`cert-tile sr-item sr-d${Math.min(i, 7)}`}
-                style={{
-                  '--accent': c.badge === 'INTERNSHIP' ? '#ffffff' : '#4da8e8',
-                  '--accent-rgb': c.badge === 'INTERNSHIP' ? '255,255,255' : '77,168,232',
-                }}
-                onClick={() => setSelected(c)}
-              >
-                <span className="cc-curve cc-curve-tl" aria-hidden="true" />
-                <span className="cc-curve cc-curve-br" aria-hidden="true" />
-
-                {/* Certificate preview in a framed tile */}
-                <div className="cc-frame">
-                  {c.image ? (
-                    <img src={c.image} alt={c.title} />
-                  ) : (
-                    /* no scan available: drawn placeholder certificate keeps the layout consistent */
-                    <div className="cc-demo" aria-label={`${c.title} certificate`}>
-                      <div className="cc-demo-inner">
-                        <span className="cc-demo-kicker">Certificate of {c.badge === 'INTERNSHIP' ? 'Internship' : 'Completion'}</span>
-                        <span className="cc-demo-name">Rudra Gupta</span>
-                        <span className="cc-demo-line">has successfully completed</span>
-                        <span className="cc-demo-course">{c.title}</span>
-                        <div className="cc-demo-foot">
-                          <span>{c.issuer}</span>
-                          <i className="cc-demo-seal" />
-                          <span>{c.dateShort || c.date}</span>
-                        </div>
-                      </div>
+              <div key={c.title} className={`cp xt-${KINDS[i % 3]} sr-item sr-d${Math.min(i, 7)}`} role="button" tabIndex={0}
+                aria-label={`View certificate: ${c.title}`} onClick={() => setSelected(c)}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelected(c); } }}>
+                <div className="cp-sheet">
+                  <div className="cp-art">
+                    <div className="cp-photo">
+                      {c.image
+                        ? <img src={c.image} alt="" loading="lazy" />
+                        /* no scan available: small drawn certificate */
+                        : <div className="cp-blank"><small>Certificate of Completion</small><b>Rudra Gupta</b><span>{c.title}</span></div>}
                     </div>
-                  )}
-                </div>
-
-                <div className="cert-tile-content cc-body">
-                  <span className="cc-badge"><i />{c.badge}</span>
-                  <h3 className="cc-title">{c.title}</h3>
-                  <div className="cc-rule"><i /></div>
-
-                  <div className="cc-meta">
-                    <span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z" /></svg>
-                      {c.issuer}
-                    </span>
-                    <span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
-                      {c.dateShort || c.date}
-                    </span>
                   </div>
-
-                  {c.highlights && c.highlights.length > 0 && (
-                    <div className="cc-hl">
-                      <div className="cc-hl-label">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /></svg>
-                        Key Highlights
-                      </div>
-                      <ul>
-                        {c.highlights.slice(0, 2).map((h, hi) => (
-                          <li key={hi}>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></svg>
-                            <span>{h}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  <div className="cc-tags">
-                    {c.tags.slice(0, 3).map(t => {
-                      const logo = tagLogo(t);
-                      return (
-                        <span key={t} className="cc-tag" title={t}>
-                          {logo ? <img src={logo} alt="" /> : <i />}
-                          <em>{t}</em>
-                        </span>
-                      );
-                    })}
+                  <div className="cp-info">
+                    <span className="cp-num">{String(i + 1).padStart(2, '0')}</span>
+                    <h3 className="cp-title">{c.title}</h3>
+                    <p className="cp-from">{shortIssuer(c.issuer)}<br />{c.dateShort || c.date}</p>
                   </div>
-
-                  <div className="cc-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
-                    <span>Click to View Certificate</span>
-                    <b>→</b>
-                  </div>
+                  <span className="cp-btn">View certificate
+                    <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5" /></svg>
+                  </span>
+                  <span className="cp-stamp" title={c.badge.toLowerCase()}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{STATUS_ICONS[c.badge]}</svg>
+                  </span>
                 </div>
               </div>
             ))}
@@ -1380,7 +906,7 @@ export function Certifications() {
         <div className="scrollbar-track">
           <div ref={progressRef} className="scrollbar-fill" style={{ width: '0%' }} />
         </div>
-        <span style={{ fontSize: '0.62rem', color: 'rgba(255,255,255,0.2)', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>drag or use arrows to explore</span>
+        <span className="scroll-note">drag or use arrows to explore</span>
       </div>
       </div>
       {selected && <CertModal cert={selected} onClose={() => setSelected(null)} />}
@@ -1450,39 +976,32 @@ export function Achievements() {
       <div className="cert-scroll-wrap" style={{ marginTop: 24 }}>
         <div className="cert-scroll" ref={scrollRef} onScroll={onScroll}>
           <div className="cert-track">
-            {ACHIEVEMENTS.map((a, i) => (
-              <div
-                key={a.title}
-                className={`ach-tile sr-item sr-d${Math.min(i, 7)}`}
-                style={{ '--accent': a.accent, '--accent-rgb': a.accentRgb }}
-              >
-                <div className="ach-tile-glow" />
-                <div className="ach-tile-top-bar">
-                  <div className="ach-tile-icon-wrap">{a.icon}</div>
-                  <span className="ach-tile-badge">{a.badge}</span>
-                </div>
-                <div className="ach-tile-content">
-                  <h3 className="ach-tile-title">{a.title}</h3>
-                  <div className="ach-tile-meta">
-                    <span className="ach-tile-loc">{a.loc}</span>
-                    <span className="ach-tile-sep">•</span>
-                    <span className="ach-tile-date">{a.date}</span>
-                  </div>
-                  <div className="ach-tile-desc">{a.sub}</div>
-                  <div className="ach-tile-tags">
-                    {a.tags.map(t => {
-                      const logo = tagLogo(t);
-                      return (
-                        <span key={t} className="cc-tag ach-icon-tag" title={t}>
-                          {logo ? <img src={logo} alt="" /> : <i />}
-                          <em>{t}</em>
-                        </span>
-                      );
-                    })}
+            {ACHIEVEMENTS.map((a, i) => {
+              const extra = ACH_ART[a.title];
+              return (
+                <div key={a.title} className={`px xt-${achKind(a)} sr-item sr-d${Math.min(i, 7)}`}>
+                  <div className="px-in">
+                    <img className="px-pic" src={`/images/pixel/${extra.pic}.png`} alt="" loading="lazy" />
+                    <div className="px-body">
+                      <div className="px-top">
+                        <h3 className="px-title">{a.title.split(' — ').map((part, k) => <span key={part}>{k > 0 && <br />}{part}</span>)}</h3>
+                        <span className="px-ico" aria-hidden="true">{a.icon}</span>
+                      </div>
+                      <div className="px-sub">{extra.sub} · {a.date}</div>
+                      <p className="px-desc">{extra.text}</p>
+                      <div className="px-tags">
+                        {a.tags.map(t => (
+                          <span key={t} className="px-sym" tabIndex={0} role="img" aria-label={t}>
+                            <img src={PX_SYMBOLS[t] || tagLogo(t)} alt="" />
+                            <em>{t}</em>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
@@ -1490,7 +1009,7 @@ export function Achievements() {
         <div className="scrollbar-track">
           <div ref={progressRef} className="scrollbar-fill" style={{ width: '0%' }} />
         </div>
-        <span style={{ fontSize: '0.62rem', color: 'rgba(255,255,255,0.2)', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>drag or use arrows to explore</span>
+        <span className="scroll-note">drag or use arrows to explore</span>
       </div>
       </div>
     </section>

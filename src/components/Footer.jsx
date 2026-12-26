@@ -252,10 +252,10 @@ export default function PortfolioFooter() {
           z-index: 1;
           pointer-events: none;
           /* night palette */
-          --sk-f0: #0c1527; --sk-f1: #0e182c;
-          --sk-m0: #111d35; --sk-m1: #14223d; --sk-m2: #172744;
-          --sk-n0: #182a49; --sk-n1: #1b2f52; --sk-n2: #1e3358;
-          --sk-t: #15274a; --sk-edge: #2a4a80;
+          --sk-f0: #1b1d20; --sk-f1: #1d1f22;
+          --sk-m0: #202226; --sk-m1: #222529; --sk-m2: #24272b;
+          --sk-n0: #282b30; --sk-n1: #2a2d32; --sk-n2: #2c3035;
+          --sk-t: #22252a; --sk-edge: #555a62;
           --sk-w: #34507f; --sk-on: #ffcf72; --sk-cool: #9fd6ff;
           --sk-ant: #3a4a66; --sk-beacon: #ff4d4d;
           --sk-sun: 0; --sk-cloud: 0;
@@ -755,7 +755,7 @@ export default function PortfolioFooter() {
       <div className="top-content">
         <div className="status-pill">
           <span className="status-dot"></span>
-          AVAILABLE FOR NEW PROJECTS
+          Available for new projects
         </div>
         <div className="social-row">
           {SOCIAL_LINKS.map(link => (

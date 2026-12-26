@@ -1,18 +1,19 @@
 import { useEffect, useRef } from 'react';
+import SkillsView from './SkillsView';
 
-// Main tools used in each area (shown as logo tiles; name on hover)
-const W_ = n => `https://cdn.simpleicons.org/${n}/ffffff`;
-const SKILLS = [
-  { n: '01', label: 'Python & Machine Learning', tools: [['Python', W_('python')], ['scikit-learn', W_('scikitlearn')], ['NumPy', W_('numpy')], ['Flask', W_('flask')]] },
-  { n: '02', label: 'LLM & Generative AI', tools: [['Ollama', W_('ollama')], ['LangChain', W_('langchain')], ['Hugging Face', W_('huggingface')], ['FastAPI', W_('fastapi')]] },
-  { n: '03', label: 'Computer Vision & Deep Learning', tools: [['OpenCV', W_('opencv')], ['PyTorch', W_('pytorch')], ['TensorFlow', W_('tensorflow')], ['YOLOv8', W_('ultralytics')]] },
-  { n: '04', label: 'Data Science & Kaggle', tools: [['Pandas', W_('pandas')], ['Jupyter', W_('jupyter')], ['Matplotlib', W_('plotly')], ['Kaggle', "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 3.5v17M16.5 8.5 7.6 15.6M11.2 12.8 16.8 20.5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"]] },
-  { n: '05', label: 'Chrome Extensions', tools: [['Chrome APIs', W_('googlechrome')], ['JavaScript', W_('javascript')], ['HTML5', W_('html5')], ['CSS3', W_('css')]] },
-];
+const COLS = 26, ROWS = 5;
+// glow colours from the edge of a patch to its centre (meadow green to river blue, from the picture above)
+const HEAT = ['#D3F1DD', '#8FDBB4', '#3DBB95', '#1F95B8', '#1F62AE'];
 
-// headline numbers for the activity panel
-const STATS = [['15+', 'Projects'], ['7,230+', 'Installs'], ['11', 'Datasets'], ['Top 2.1%', 'Kaggle']];
-const COLS = 26, ROWS = 7;
+// a glowing patch with its own random place, size, stretch, tilt and wobbly outline
+const makePatch = (cols) => {
+  const rnd = (lo, hi) => lo + Math.random() * (hi - lo);
+  return {
+    x: rnd(0, cols), y: rnd(0, ROWS), rx: rnd(1.6, 5.5), ry: rnd(1, 2.4), tilt: rnd(0, Math.PI),
+    w2: rnd(0.1, 0.35), w3: rnd(0.1, 0.35), p2: rnd(0, 6.3), p3: rnd(0, 6.3),
+    age: 0, life: rnd(22, 55),
+  };
+};
 
 // Skill badges: each badge is filled with its brand colour `c` (light: true = dark text),
 // with the real full-colour logo (Devicon / Simple Icons) on a small white tile. Skills without an official logo use a small drawn icon (GLYPHS).
@@ -88,25 +89,44 @@ const BADGES = [
 export default function Skills() {
   const gridRef = useRef(null);
 
-  // activity grid: a soft wave of lit cells sweeps across (decorative), paused off-screen
+  // random glowing patches appear anywhere, grow, then fade; paused off-screen
   useEffect(() => {
     const grid = gridRef.current;
     if (!grid) return undefined;
     const cells = Array.from(grid.children);
-    const level = cells.map(() => Math.random());
-    let t = 0, visible = true;
+    const grain = cells.map(() => (Math.random() - 0.5) * 0.3);   // keeps the edges uneven
+    // phones show fewer columns, so read the real count
+    const colCount = () => getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    let cols = colCount();
+    const onResize = () => { cols = colCount(); };
+    window.addEventListener('resize', onResize);
+    const patches = Array.from({ length: cols < COLS ? 4 : 5 }, () => { const p = makePatch(cols); p.age = Math.random() * p.life * 0.6; return p; });
+
+    const paint = () => cells.forEach((c, i) => {
+      const cx = (i % cols) + 0.5, cy = Math.floor(i / cols) + 0.5;
+      let heat = 0;
+      patches.forEach(p => {
+        const dx = cx - p.x, dy = cy - p.y, cos = Math.cos(p.tilt), sin = Math.sin(p.tilt);
+        const u = (dx * cos + dy * sin) / p.rx, v = (dy * cos - dx * sin) / p.ry, ang = Math.atan2(v, u);
+        const edge = 1 + p.w2 * Math.sin(2 * ang + p.p2) + p.w3 * Math.sin(3 * ang + p.p3);
+        const size = Math.sin((Math.PI * p.age) / p.life);          // 0 -> full -> 0
+        if (size > 0.05) heat = Math.max(heat, (1 - Math.hypot(u, v) / (edge * size)) * (0.55 + 0.45 * size));
+      });
+      if (heat > 0) heat += grain[i];
+      c.style.backgroundColor = heat > 0.02 ? HEAT[Math.min(HEAT.length - 1, Math.floor(heat * HEAT.length * 1.15))] : '';
+    });
+
+    paint();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => window.removeEventListener('resize', onResize);
+    let visible = true;
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
     io.observe(grid);
     const id = setInterval(() => {
       if (!visible) return;
-      t += 1;
-      cells.forEach((c, i) => {
-        const col = i % COLS;
-        const on = (col + COLS - (t % COLS)) % COLS < 14;
-        c.style.opacity = on ? (0.12 + level[i] * 0.88).toFixed(2) : '0.06';
-      });
+      patches.forEach((p, i) => { p.age += 1; if (p.age >= p.life) patches[i] = makePatch(cols); });
+      paint();
     }, 130);
-    return () => { clearInterval(id); io.disconnect(); };
+    return () => { clearInterval(id); io.disconnect(); window.removeEventListener('resize', onResize); };
   }, []);
 
   return (
@@ -136,33 +156,13 @@ export default function Skills() {
         </div>
 
         <div className="skills-right">
+          <h3 className="badge-group-title">My Journey of Skills</h3>
+          <SkillsView />
           <h3 className="badge-group-title">Impact at a Glance</h3>
           <div className="act-panel">
-            <div className="act-stats">
-              {STATS.map(([v, l]) => (
-                <div key={l}><b>{v}</b><small>{l}</small></div>
-              ))}
-            </div>
             <div className="act-grid" ref={gridRef} aria-hidden="true">
               {Array.from({ length: COLS * ROWS }, (_, i) => <i key={i} />)}
             </div>
-            <div className="act-foot"><span>Building since 2022</span><span>Less <i /><i /><i /><i /> More</span></div>
-          </div>
-          <div className="sk-rows">
-            {SKILLS.map(sk => (
-              <div className="sk-row" key={sk.n}>
-                <span className="sk-i">{sk.n}</span>
-                <span className="sk-n">{sk.label}</span>
-                <span className="sk-tools">
-                  {sk.tools.map(([name, src]) => (
-                    <span key={name} className="cc-tag sk-tool" title={name}>
-                      <img src={src} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-                      <em>{name}</em>
-                    </span>
-                  ))}
-                </span>
-              </div>
-            ))}
           </div>
         </div>
       </div>

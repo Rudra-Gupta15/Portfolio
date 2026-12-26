@@ -1,234 +1,132 @@
 import { useState } from 'react';
 
-const ProjectsLogo = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', margin: '0 auto' }}>
-    <polygon points="12 2 2 7 12 12 22 7 12 2" />
-    <polyline points="2 17 12 22 22 17" />
-    <polyline points="2 12 12 17 22 12" />
-  </svg>
-);
+/*
+  About — resume-style layout:
+  left: ID badge hanging from a lanyard (photo goes in /public/images/rudra-photo.jpg)
+  right: "Hi, I'm Rudra", short intro, Experience / Education & Leadership / What I've Done columns, and tools.
+*/
 
-const KaggleLogo = () => (
-  <svg width="26" height="26" viewBox="0 0 24 24" style={{ display: 'block', margin: '0 auto', color: '#f4f4f5' }} aria-hidden="true">
-    <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="6" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
-    <g transform="translate(2.4 2.4) scale(0.8)"><path d="M7.5 3.5v17M16.5 8.5 7.6 15.6M11.2 12.8 16.8 20.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></g>
-  </svg>
-);
+const PHOTO = '/images/rudra-photo.jpg';
 
-const ChromeLogo = () => (
-  <svg className="keep-color" width="22" height="22" viewBox="0 0 48 48" style={{ display: 'block', margin: '0 auto' }}>
-    <circle cx="24" cy="24" r="24" fill="#DB4437" />
-    <path d="M24 24 L44 24 A20 20 0 0 1 12 42 Z" fill="#0F9D58" />
-    <path d="M24 24 L12 42 A20 20 0 0 1 4 16 Z" fill="#F4B400" />
-    <circle cx="24" cy="24" r="10" fill="#4285F4" stroke="#fff" strokeWidth="2" />
-  </svg>
-);
+const SI = (name, hex = '') => `https://cdn.simpleicons.org/${name}${hex ? `/${hex}` : ''}`;
 
-const DownloadsLogo = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', margin: '0 auto' }}>
-    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-    <circle cx="9" cy="7" r="4" />
-    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-  </svg>
-);
-
-const AgentChipLogo = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
-    <rect x="4" y="4" width="16" height="16" rx="2" />
-    <rect x="9" y="9" width="6" height="6" />
-    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
-  </svg>
-);
-
-const VisionLogo = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
-    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-    <circle cx="12" cy="12" r="3" />
-  </svg>
-);
-
-const FullStackLogo = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
-    <polyline points="16 18 22 12 16 6" />
-    <polyline points="8 6 2 12 8 18" />
-    <line x1="14" y1="4" x2="10" y2="20" />
-  </svg>
-);
-
-const STATS = [
-  { n: '15+', icon: <ProjectsLogo />, label: 'Projects Built', sub: 'in production', color: '#ffffff' },
-  { n: 'Top 2.1%', icon: <KaggleLogo />, label: 'Kaggle Global', sub: (
-    <span style={{ display: 'flex', flexDirection: 'column', gap: '2px', alignItems: 'center' }}>
-      <span>Datasets: 263 / 12.7k</span>
-      <span>Notebooks: 2.3k / 61k</span>
-    </span>
-  ), color: '#ffffff' },
-  { n: '5', icon: <ChromeLogo />, label: 'Extensions Built', sub: 'Chrome + Firefox compatible', color: '#ffffff' },
-  { n: '7,230+', icon: <DownloadsLogo />, label: 'Downloads', sub: 'Across 5 Chrome Extensions', color: '#ffffff' },
+const EXPERIENCE = [
+  { role: 'Jr. Software Developer (AI/ML)', org: 'Prevoyance IT Solutions', when: '2026 – present' },
+  { role: 'AI/ML Intern', org: 'Prevoyance IT Solutions', when: 'Jan 2026 – Jun 2026' },
+  { role: 'Chrome Extension Developer', org: 'Independent · 5 extensions, 7,230+ installs', when: 'present' },
+  { role: 'Engineering Intern', org: 'Raj Food Machine', when: '2022 – 2023' },
 ];
 
-const TRAITS = [
-  {
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="rgba(255, 255, 255,0.18)" />
-      </svg>
-    ),
-    label: 'Fast Learner',
-  },
-  {
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9 3h6M10 3v6l-4.5 8.5A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-2.5L14 9V3" fill="rgba(255, 255, 255,0.18)" />
-      </svg>
-    ),
-    label: 'Research-Driven',
-  },
-  {
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="12" cy="12" r="5" />
-        <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-      </svg>
-    ),
-    label: 'Problem Solver',
-  },
-  {
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      </svg>
-    ),
-    label: 'Team Player',
-  },
-  {
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" fill="rgba(255, 255, 255,0.18)" />
-        <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
-      </svg>
-    ),
-    label: 'Self-Starter',
-  },
-  {
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9 18h6M10 22h4M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" fill="rgba(255, 255, 255,0.18)" />
-      </svg>
-    ),
-    label: 'Innovator',
-  },
+const EDUCATION = [
+  { role: 'B.Tech Electronics Engineering', org: 'YCCE Nagpur · 8.64 CGPA', when: '2022 – 2026' },
+  { role: 'Published Researcher', org: 'IEEE ICETEMS 2026 · sign language recognition', when: '2026' },
+  { role: 'Vice President, ICON Technical Fest', org: 'Sponsorship & operations · YCCE', when: '' },
+  { role: 'Class XII, Science', org: 'St. Paul School, Nagpur · 77%', when: '2021 – 2022' },
 ];
 
-const SPECS = [
-  {
-    icon: <AgentChipLogo />, title: 'LLM & Autonomous Agents',
-    desc: 'Building self-correcting AI systems like CodeFix and privacy-first local LLM assistants.',
-    accent: '#ffffff', accentRgb: '255,255,255',
-    chips: ['Ollama', 'FastAPI', 'LangChain'],
-    stat: 'Zero', statLabel: 'Cloud Cost',
-  },
-  {
-    icon: <VisionLogo />, title: 'Computer Vision',
-    desc: 'Developing high-precision biometric systems and real-time ASL recognition models.',
-    accent: '#ffffff', accentRgb: '255,255,255',
-    chips: ['Face-API', 'OpenCV', 'YOLOv8'],
-    stat: 'Local', statLabel: 'Processing',
-  },
-  {
-    icon: <FullStackLogo />, title: 'Full-Stack Platforms',
-    desc: 'Architecting production-ready platforms like PrepMaster and ConvoSec AI.',
-    accent: '#ffffff', accentRgb: '255,255,255',
-    chips: ['React', 'Node.js', 'Vercel'],
-    stat: '4K+', statLabel: 'Users',
-  },
+const Ico = ({ children }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
+);
+
+// what I've done: headline results
+const DONE = [
+  { n: '15+', label: 'Projects built', icon: <Ico><path d="M12 3 3 8l9 5 9-5-9-5z" /><path d="m3 13 9 5 9-5" /></Ico> },
+  { n: '7,230+', label: 'Extension installs', icon: <Ico><path d="M12 3v12M7 10l5 5 5-5M4 21h16" /></Ico> },
+  { n: '5', label: 'Chrome extensions', icon: <Ico><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.6" /><path d="M12 8.4h8.2M8.9 13.8 4.8 6.7M15.1 13.8 11 20.9" /></Ico> },
+  { n: 'Top 2.1%', label: 'Kaggle global', icon: <Ico><path d="M7.5 3.5v17M16.5 8.5 7.6 15.6M11.2 12.8 16.8 20.5" /></Ico> },
 ];
+
+const TOOLS = [
+  ['Python', SI('python')], ['PyTorch', SI('pytorch')], ['TensorFlow', SI('tensorflow')], ['OpenCV', SI('opencv')],
+  ['React', SI('react')], ['Node.js', SI('nodedotjs')], ['Unity', SI('unity', '000000')], ['Git', SI('git')],
+];
+
+function Column({ title, items }) {
+  return (
+    <div className="ab2-col">
+      <h4 className="ab2-col-h">{title}</h4>
+      <ul className="ab2-list">
+        {items.map(it => (
+          <li key={it.role}>
+            <b>{it.role}</b>
+            <span>{it.org}</span>
+            {it.when && <small>{it.when}</small>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default function About() {
-  const [activeSpec, setActiveSpec] = useState(0);
+  const [photoOk, setPhotoOk] = useState(true);
 
   return (
     <section id="about">
       <div className="sec-label">01 — About Me</div>
-      <h2 className="sec-h" style={{ marginBottom: 36 }}>Who I <em>Am</em></h2>
 
-      {/* ROW 1: Bio (left, tall) + 2x2 Stats (right) */}
-      <div className="abt-row1">
-        {/* Bio card */}
-        <div className="ab-card abt-bio-card">
-          {/* status line */}
-          <div className="bio-meta">
+      <div className="ab2">
+        {/* ── ID badge on a lanyard ── */}
+        <div className="ab2-badge-wrap" aria-hidden="true">
+          <div className="ab2-badge">
+            <div className="ab2-strap" />
+            <div className="ab2-clip"><span /></div>
+            <div className="ab2-idcard">
+              <div className="ab2-slot" />
+              <div className="ab2-photo">
+                {photoOk ? (
+                  <img src={PHOTO} alt="" onError={() => setPhotoOk(false)} />
+                ) : (
+                  <div className="ab2-photo-ph">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"><circle cx="12" cy="8.5" r="4" /><path d="M4 21c1.2-4.2 4.3-6.5 8-6.5s6.8 2.3 8 6.5" /></svg>
+                    <span>Photo</span>
+                  </div>
+                )}
+              </div>
+              <div className="ab2-id-name">Rudra Kumar Gupta</div>
+              <div className="ab2-id-role">Jr. Software Developer · AI/ML</div>
+              <div className="ab2-id-bar" />
+            </div>
+          </div>
+        </div>
+
+        {/* ── info ── */}
+        <div className="ab2-info">
+          <div className="ab2-meta">
             <span className="bio-status"><i />Open to opportunities</span>
             <span>Nagpur, India</span>
-            <span>B.Tech Electronics · 8.64 CGPA</span>
           </div>
 
-          {/* headline */}
-          <h3 className="bio-lead">
-            I build <span>privacy-first AI</span> and ship <span>products people actually use</span>.
-          </h3>
+          <h2 className="ab2-hi">Hi, I'm <span>Rudra</span></h2>
+          <p className="ab2-intro">
+            Jr. Software Developer (AI/ML) and Electronics Engineer building privacy-first AI, LLM-powered apps,
+            computer vision systems, browser extensions and games. I care about clean code, fast performance and
+            products that feel effortless to use.
+          </p>
 
-          <div className="bio-story">
-            <p>
-              <b>Jr. Software Developer (AI/ML)</b> at Prevoyance IT Solutions and <b>B.Tech Electronics Engineering</b> graduate (YCCE Nagpur, 8.64 CGPA) with hands-on experience building LLM-powered applications, computer vision systems and end-to-end ML pipelines. Published researcher at <b>IEEE ICETEMS 2026</b> on sign language recognition. Developer of <b>5 Chrome extensions (7,230+ installs)</b> and 2 Unity games, with an industrial hardware background from an engineering internship at Raj Food Machine. Skilled in Python, PyTorch, TensorFlow, OpenCV, LLMs, React and Node.js.
-            </p>
-          </div>
-
-          <div className="bio-divider"><span>Strengths</span></div>
-          <div className="ab-trait-row">
-            {TRAITS.map(t => (
-              <span key={t.label} className="ab-trait">
-                <span className="ab-trait-ico">{t.icon}</span>
-                {t.label}
-              </span>
-            ))}
+          <div className="ab2-cols">
+            <Column title="Experience" items={EXPERIENCE} />
+            <Column title="Education & Leadership" items={EDUCATION} />
+            <div className="ab2-col">
+              <h4 className="ab2-col-h">What I've Done</h4>
+              <ul className="ab2-done">
+                {DONE.map(d => (
+                  <li key={d.label}>
+                    <span className="ab2-ci">{d.icon}</span>
+                    <span className="ab2-done-t"><b>{d.n}</b><small>{d.label}</small></span>
+                  </li>
+                ))}
+              </ul>
+              <h4 className="ab2-col-h ab2-tools-h">Tools</h4>
+              <div className="ab2-tools">
+                {TOOLS.map(([name, src]) => (
+                  <span key={name} className="ab2-tool" title={name}><img src={src} alt={name} loading="lazy" /></span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
-
-        {/* 2x2 Stats grid */}
-        <div className="abt-stats-grid">
-          {STATS.map(s => (
-            <div key={s.label} className="ab-card ab-stat-card" style={{ '--sc': s.color }}>
-              <div className="ab-stat-n">{s.n}</div>
-              <div className="ab-stat-icon">{s.icon}</div>
-              <div className="ab-stat-l">{s.label}</div>
-              <div className="ab-stat-sub">{s.sub}</div>
-            </div>
-          ))}
-        </div>
       </div>
-
-      {/* ROW 2: 3 Spec cards */}
-      <div className="abt-specs-row">
-        {SPECS.slice(0, 3).map((s, i) => (
-          <div
-            key={s.title}
-            className={'ab-card ab-spec' + (activeSpec === i ? ' ab-spec-active' : '')}
-            style={{ '--accent': s.accent, '--accent-rgb': s.accentRgb }}
-            onMouseEnter={() => setActiveSpec(i)}
-            onClick={() => setActiveSpec(i)}
-          >
-            <div className="ab-spec-glow" />
-            <div className="ab-spec-bar" />
-            <div className="ab-spec-top">
-              <span className="ab-spec-icon">{s.icon}</span>
-              <span className="ab-spec-badge">{s.stat}<small>{s.statLabel}</small></span>
-            </div>
-            <div className="ab-spec-title">{s.title}</div>
-            <div className="ab-spec-desc">{s.desc}</div>
-            <div className="ab-spec-chips">
-              {s.chips.map(c => <span key={c} className="ab-chip">{c}</span>)}
-            </div>
-          </div>
-        ))}
-      </div>
-
-
     </section>
   );
 }

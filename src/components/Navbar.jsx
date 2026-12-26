@@ -6,6 +6,9 @@ const NAV_LINKS = [
   { label: 'Projects',   href: '#projects' },
   { label: 'Skills',     href: '#skills' },
   { label: 'Experience', href: '#work' },
+  { label: 'Certificates', href: '#certs' },
+  { label: 'Achievements', href: '#achievements' },
+  { label: 'Studio',     href: '#studio-showcase' },
   { label: 'Contact',    href: '#contact' },
   { label: 'Resume',     href: '/resume.pdf' },
 ];
@@ -36,7 +39,7 @@ export default function Navbar() {
       }
       setScrolled(scrollY > 60);
 
-      const sections = ['home','about','skills','projects','work','certs','achievements','contact'];
+      const sections = ['home','about','skills','projects','work','certs','achievements','studio-showcase','contact'];
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el && el.getBoundingClientRect().top <= 120) {
