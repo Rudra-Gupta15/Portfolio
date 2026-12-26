@@ -19,7 +19,7 @@ export default function Navbar() {
     const next = !light;
     setLight(next);
     document.documentElement.classList.toggle('light', next);
-    try { localStorage.setItem('theme', next ? 'light' : 'dark'); } catch (e) { /* ignore */ }
+    try { sessionStorage.setItem('theme', next ? 'light' : 'dark'); } catch (e) { /* ignore */ }
   };
 
   const [scrolled, setScrolled]   = useState(false);
