@@ -21,7 +21,7 @@ const STEPS = [
     desc: 'Built LLM and deep learning solutions for real-world problems.',
     points: ['Production-grade LLM and DL solutions', 'Optimized model architectures', 'Research turned into scalable systems', 'End-to-end Python AI pipelines'] },
   { step: 'Walls and glass', date: 'Now', role: 'Chrome Extension Developer', org: 'Independent',
-    desc: '5 published extensions used internationally, with 7,230+ installs.',
+    desc: '5 published extensions used internationally, with 8,700+ installs.',
     points: ['BalanceTab, TimeMark, Growth Tracker', 'VaultCraft and GameValue', 'Design, code, testing and publishing', 'Analytics and regular updates'] },
   { step: 'Final fit-out', date: 'Now', role: 'Founder & Software Architect', org: 'Oudrin Studio',
     desc: 'Independent studio with 8 launched products across 5 disciplines.',

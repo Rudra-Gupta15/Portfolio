@@ -295,7 +295,7 @@ export default function Hero() {
               <div className="hx-logos">
                 {['balancetab', 'timemark', 'gamevalue'].map(n => <img key={n} src={`/images/logos/${n}.png`} alt="" />)}
               </div>
-              <p>5 published Chrome extensions with{' '}<br />7,230+ installs around the world.<b>Chrome Web Store</b></p>
+              <p>5 published Chrome extensions with{' '}<br />8,700+ installs around the world.<b>Chrome Web Store</b></p>
             </div>
           </div>
         </div>

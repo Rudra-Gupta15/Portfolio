@@ -360,7 +360,7 @@ const CERTS = [
 // pixel picture + short text for each achievement card
 const ACH_ART = {
   'Kaggle Dataset & Code Expert': { pic: 'kaggle', sub: 'Expert in Datasets & Code', text: 'Ranked 263 of 12,666 in Datasets (peak 217) and 2,336 of 61,392 in Code (peak 2,271), with 3 of 4 silvers needed for Master.' },
-  'Chrome Extension Developer': { pic: 'extensions', sub: '7,230+ installs', text: 'Designed, built and launched 5 browser extensions on the Chrome Web Store with Manifest V3.' },
+  'Chrome Extension Developer': { pic: 'extensions', sub: '8,700+ installs', text: 'Designed, built and launched 5 browser extensions on the Chrome Web Store with Manifest V3.' },
   'Founder — Oudrin Studio': { pic: 'founder', sub: '5 disciplines, 8 products', text: 'Independent studio building local-first extensions, web games, Android apps and AI tools.' },
   'Vice President — Sponsorship': { pic: 'sponsor', sub: 'ICON Technical Fest', text: 'Worked with sponsors and corporate partners to secure funding and support for the fest, and led team coordination.' },
   'Event Manager — RoboRace': { pic: 'roborace', sub: 'ICON Technical Fest', text: 'Ran a flagship robotics competition end to end: event logistics, participants, judging criteria and on-ground operations.' },
@@ -400,9 +400,9 @@ const ACHIEVEMENTS = [
  {
   icon: <ChromeLogo size={22} />,
   title: 'Chrome Extension Developer',
-  loc: '7,230+ Combined Installs',
+  loc: '8,700+ Combined Installs',
   date: '2026',
-  sub: 'Designed, built, and launched 5 browser extensions on the Chrome Web Store (BalanceTab, TimeMark, Growth Tracker, VaultCraft, and GameValue) using Manifest V3, reaching 7,230+ combined installs.',
+  sub: 'Designed, built, and launched 5 browser extensions on the Chrome Web Store (BalanceTab, TimeMark, Growth Tracker, VaultCraft, and GameValue) using Manifest V3, reaching 8,700+ combined installs.',
   accent: '#10b981',
   accentRgb: '16,185,129',
   badge: 'Extensions',
@@ -693,19 +693,19 @@ export const WORKS = [
     specs: [['layers', '5', 'Disciplines'], ['lock', 'Local-first', 'Approach'], ['bolt', 'React', 'Built with'], ['pin', 'Nagpur', 'Location']], big: '8 products', cta: 'Visit studio', href: 'https://oudrin-studio.vercel.app/' },
   { kind: 'self', flag: 'Chrome extension', title: 'BalanceTab', sub: 'Gamer + productivity dashboard', img: '/images/proj-balancetab.png',
     text: 'New tab replacement for Chrome and Edge that mixes gamer style with productivity: 7 canvas mini-games, real-time weather, an AI quick-launch dock and local-only storage.',
-    specs: [['star', '5.0 / 5', 'Rating'], ['user', '51', 'Active users'], ['tag', 'v2.11.1', 'Version'], ['cal', '25 Mar 2026', 'Released']], big: '1,580 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/balancetab-%E2%80%94-gamer-+-offi/nglnanlbnedkffjgncmokibcliabkpki' },
+    specs: [['star', '5.0 / 5', 'Rating'], ['user', '51', 'Active users'], ['tag', 'v2.11.1', 'Version'], ['cal', '25 Mar 2026', 'Released']], big: '~1,900 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/balancetab-%E2%80%94-gamer-+-offi/nglnanlbnedkffjgncmokibcliabkpki' },
   { kind: 'self', flag: 'Chrome extension', title: 'TimeMark', sub: 'YouTube timestamp bookmarks', img: '/images/proj-yt-bookmark.png',
     text: 'Bookmark exact moments in any YouTube video with a native in-player button, high-precision seeking and a popup panel that updates in real time.',
-    specs: [['star', '5.0 / 5', 'Rating'], ['user', '27', 'Active users'], ['tag', 'v2.0.1', 'Version'], ['cal', '24 Mar 2026', 'Released']], big: '1,540 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/timemark-%E2%80%94-video-timestam/kdpmjbeocligojphcnadcjobbpbkkbea' },
+    specs: [['star', '5.0 / 5', 'Rating'], ['user', '27', 'Active users'], ['tag', 'v2.0.1', 'Version'], ['cal', '24 Mar 2026', 'Released']], big: '1,850 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/timemark-%E2%80%94-video-timestam/kdpmjbeocligojphcnadcjobbpbkkbea' },
   { kind: 'self', flag: 'Chrome extension', title: 'Growth Tracker', sub: 'Productivity tree', img: '/images/proj-growth-tracker.png',
     text: 'Tracks real browsing all day and grows a live tree based on actual productivity. Includes Pomodoro mode, site blocking, weekly stats and a full task manager, all stored locally.',
-    specs: [['lock', '100% local', 'Data'], ['user', '16', 'Active users'], ['tag', 'v2.8.0', 'Version'], ['cal', '10 Apr 2026', 'Released']], big: '~1,500 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/growth-tracker-productivi/npdkgjbiebohlhaielkmojlaailppjoo?hl=en-US&utm_source=ext_sidebar' },
+    specs: [['lock', '100% local', 'Data'], ['user', '16', 'Active users'], ['tag', 'v2.8.0', 'Version'], ['cal', '10 Apr 2026', 'Released']], big: '1,810 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/growth-tracker-productivi/npdkgjbiebohlhaielkmojlaailppjoo?hl=en-US&utm_source=ext_sidebar' },
   { kind: 'self', flag: 'Chrome extension', title: 'VaultCraft', sub: 'Smart inventory manager', img: '/images/proj-vaultcraft.png?v=2',
     text: 'Organise what you own, track prices across stores and plan monthly purchases with automatic price sync. Everything stays on your device, with no account and no server.',
-    specs: [['star', '5.0 / 5', 'Rating'], ['lock', '100% local', 'Data'], ['tag', 'v1.2.1', 'Version'], ['cal', 'Aug 2026', 'Released']], big: '1,310 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/vaultcraft-smart-inventor/aeadbbachelnncoamakagcidapdenglb' },
+    specs: [['star', '5.0 / 5', 'Rating'], ['lock', '100% local', 'Data'], ['tag', 'v1.2.1', 'Version'], ['cal', 'Aug 2026', 'Released']], big: '1,620 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/vaultcraft-smart-inventor/aeadbbachelnncoamakagcidapdenglb' },
   { kind: 'self', flag: 'Chrome extension', title: 'GameValue', sub: 'Steam deal price tracker', img: '/images/proj-gamevalue.png?v=2',
     text: 'Finds Steam deals using real price history and gives a buy-or-wait score, with wishlist alerts and AI recommendations from a hosted backend.',
-    specs: [['star', '5.0 / 5', 'Rating'], ['bolt', 'Groq AI', 'Powered by'], ['tag', 'v1.1.1', 'Version'], ['cal', 'Aug 2026', 'Released']], big: '~1,300 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/gamevalue-%E2%80%94-steam-deal-pr/obfhccegbcmojihajljanhnnpfikkhii' },
+    specs: [['star', '5.0 / 5', 'Rating'], ['bolt', 'Groq AI', 'Powered by'], ['tag', 'v1.1.1', 'Version'], ['cal', 'Aug 2026', 'Released']], big: '1,610 installs', cta: 'View extension', href: 'https://chromewebstore.google.com/detail/gamevalue-%E2%80%94-steam-deal-pr/obfhccegbcmojihajljanhnnpfikkhii' },
 ];
 
 /* ══════════════════════════════════════════
@@ -753,7 +753,7 @@ export function Publications() {
         <div>
           <h2 className="sec-h sr-item sr-d1" style={{ marginBottom: 6 }}>Published <em>Work</em></h2>
           <div className="cert-scroll-hint sr-item sr-d2" style={{ marginTop: 8 }}>
-            <span>Showing 9 published works — 7,230+ total installs · 58 active users across 5 extensions</span>
+            <span>Showing 9 published works — 8,700+ total installs · 58 active users across 5 extensions</span>
           </div>
           <div className="cert-scroll-hint sr-item sr-d2">
             <span>scroll or drag to explore</span>

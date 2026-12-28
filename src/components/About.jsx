@@ -13,7 +13,7 @@ const SI = (name, hex = '') => `https://cdn.simpleicons.org/${name}${hex ? `/${h
 const EXPERIENCE = [
   { role: 'Jr. Software Developer (AI/ML)', org: 'Prevoyance IT Solutions', when: '2026 – present' },
   { role: 'AI/ML Intern', org: 'Prevoyance IT Solutions', when: 'Jan 2026 – Jun 2026' },
-  { role: 'Chrome Extension Developer', org: 'Independent · 5 extensions, 7,230+ installs', when: 'present' },
+  { role: 'Chrome Extension Developer', org: 'Independent · 5 extensions, 8,700+ installs', when: 'present' },
   { role: 'Engineering Intern', org: 'Raj Food Machine', when: '2022 – 2023' },
 ];
 
@@ -31,7 +31,7 @@ const Ico = ({ children }) => (
 // what I've done: headline results
 const DONE = [
   { n: '15+', label: 'Projects built', icon: <Ico><path d="M12 3 3 8l9 5 9-5-9-5z" /><path d="m3 13 9 5 9-5" /></Ico> },
-  { n: '7,230+', label: 'Extension installs', icon: <Ico><path d="M12 3v12M7 10l5 5 5-5M4 21h16" /></Ico> },
+  { n: '8,700+', label: 'Extension installs', icon: <Ico><path d="M12 3v12M7 10l5 5 5-5M4 21h16" /></Ico> },
   { n: '5', label: 'Chrome extensions', icon: <Ico><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.6" /><path d="M12 8.4h8.2M8.9 13.8 4.8 6.7M15.1 13.8 11 20.9" /></Ico> },
   { n: 'Top 2.1%', label: 'Kaggle global', icon: <Ico><path d="M7.5 3.5v17M16.5 8.5 7.6 15.6M11.2 12.8 16.8 20.5" /></Ico> },
 ];

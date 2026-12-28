@@ -335,7 +335,7 @@ const PROJECTS = [
     'A Chrome extension named TimeMark that lets you bookmark exact timestamps in any YouTube video and jump back to them instantly — with a pink in-player button, toast confirmations, and a full popup panel.',
 
   bullets: [
-    '📈 Chrome Web Store: Version 2.0.1 • 1,540 installs • 27 users • 5.0 ★ Rating • 1.7% uninstall rate',
+    '📈 Chrome Web Store: Version 2.0.1 • 1,850 installs • 27 users • 5.0 ★ Rating • 1.7% uninstall rate',
     '🌍 Top regions: Romania (52%), followed by USA (40%)',
     'Pink bookmark button (#e91e63) injected directly into YouTube player controls with green flash feedback on save',
     'Toast notification confirms each save with timestamp — warns on duplicates or missing video',
@@ -350,7 +350,7 @@ const PROJECTS = [
     'Built with Manifest V3. content.js reads video.currentTime directly from the DOM and injects the bookmark button into .ytp-right-controls. chrome.scripting.executeScript is used by popup.js to seek the video by setting currentTime on the active tab. MutationObserver tracks URL changes for SPA re-injection. Bookmarks stored as a flat array keyed by ytbm_all, filtered client-side by videoId.',
 
   outcome:
-    'Published on Chrome Web Store — Version 2.0.1, 1,540 installs, 27 users and a 5.0 ★ rating, with an international audience led by Romania (52%) and USA (40%).',
+    'Published on Chrome Web Store — Version 2.0.1, 1,850 installs, 27 users and a 5.0 ★ rating, with an international audience led by Romania (52%) and USA (40%).',
 
   tags: [
     'Chrome Extension',
@@ -540,7 +540,7 @@ const PROJECTS = [
   overview: 'A fully custom Chrome new tab replacement that fuses a gamer aesthetic with a productivity dashboard — live clock, real-time weather, smart multi-engine search, 7 built-in mini-games, AI quick links, recent tabs, and a local notebook.',
 
   bullets: [
-    '📈 Chrome Web Store: Version 2.11.1 • 1,580 installs • 51 users • 5.0 ★ Rating • 2.5% uninstall rate',
+    '📈 Chrome Web Store: Version 2.11.1 • ~1,900 installs • 51 users • 5.0 ★ Rating • 2.5% uninstall rate',
     '🌍 Top regions: Romania (49%), followed by USA (37%)',
     'Replaces new tab with a sleek Orbitron-font dashboard with animated Yin-Yang background',
     'Live clock with real-time weather via Open-Meteo API + browser geolocation',
@@ -554,7 +554,7 @@ const PROJECTS = [
 
   techDetails: 'Built with Manifest V3. Weather from Open-Meteo API via browser geolocation. Recent tabs via chrome.sessions + chrome.tabs APIs. All 7 games on HTML5 Canvas with pure JS game loops. Settings and notebook persisted in chrome.storage.local. Zero dependencies — no npm, no bundler, single HTML + JS file.',
 
-  outcome: 'Published on Chrome Web Store — Version 2.11.1, 1,580 installs, 51 users and a 5.0 ★ rating, with Romania (49%) and USA (37%) leading its audience.',
+  outcome: 'Published on Chrome Web Store — Version 2.11.1, ~1,900 installs, 51 users and a 5.0 ★ rating, with Romania (49%) and USA (37%) leading its audience.',
 
   tags: [
     'Chrome Extension',
@@ -627,7 +627,7 @@ const PROJECTS = [
     'A Chrome extension that tracks real browsing behavior all day and grows a live SVG tree based on actual productivity — not just a timer. Includes site blocking, Pomodoro mode, 15 achievements, 4 tree themes, weekly stats, and a full task manager. 100% local, zero accounts.',
 
   bullets: [
-    '📈 Chrome Web Store: Version 2.8.0 • ~1,500 installs • 16 users • 0.8% uninstall rate',
+    '📈 Chrome Web Store: Version 2.8.0 • 1,810 installs • 16 users • 0.8% uninstall rate',
     '🌍 Top regions: Romania (55%), followed by USA (39%)',
     '🗣️ Language distribution: English (US) (74%) and English (UK) (13%)',
     '💻 Platform distribution: ChromeOS (31%), Windows (6%), macOS and other operating systems',
@@ -644,7 +644,7 @@ const PROJECTS = [
     'Built with Manifest V3. background.js service worker handles all tracking via chrome.tabs and chrome.idle APIs, with a 1-minute alarm for periodic updates and midnight reset. Site blocking uses chrome.declarativeNetRequest dynamic rules — enabled on focus start, removed on stop. Pomodoro state machine lives in the service worker with chrome.notifications for interval alerts. customDomains synced via chrome.storage.onChanged listener. Four SVG tree renderers (createCoconutTree, createCactusTree, createSakuraTree, createMidnightTree) in tree.js with productivity-driven animations. Achievement engine in calculateAchievements() reads historyLog, targetHistory, and visitHistory.',
 
   outcome:
-    'Published on Chrome Web Store — Version 2.8.0, ~1,500 installs and 16 users, with an international audience led by Romania (55%) and USA (39%).',
+    'Published on Chrome Web Store — Version 2.8.0, 1,810 installs and 16 users, with an international audience led by Romania (55%) and USA (39%).',
 
   tags: [
     'Chrome Extension',
@@ -834,7 +834,7 @@ const PROJECTS = [
     'A Chrome extension to organize what you own, track prices across stores, and plan monthly purchases — all stored locally with zero accounts.',
 
   bullets: [
-    '📈 Chrome Web Store: Version 1.2.1 • 1,310 installs • 5 users • 5.0 ★ rating • 0.1% uninstall rate',
+    '📈 Chrome Web Store: Version 1.2.1 • 1,620 installs • 5 users • 5.0 ★ rating • 0.1% uninstall rate',
     '🌍 Top regions: Romania (73%), followed by USA (23%)',
     '🗣️ Language distribution: English (US) (71%) and English (UK) (29%)',
     '💻 Platform distribution: ChromeOS (17%), Windows and other operating systems (80%)',
@@ -851,7 +851,7 @@ const PROJECTS = [
     'Built with Manifest V3. Storage abstracted into storage.js with chrome.storage.local. Background service worker uses chrome.alarms for periodic price sync. Optional permissions (tabs, scripting, host_permissions) requested at runtime only when price comparison is triggered — minimal footprint by default.',
 
   outcome:
-    'Published on Chrome Web Store — Version 1.2.1, 1,310 installs, 5 users and a 5.0 ★ rating, with 73% of its regional audience from Romania.',
+    'Published on Chrome Web Store — Version 1.2.1, 1,620 installs, 5 users and a 5.0 ★ rating, with 73% of its regional audience from Romania.',
 
   tags: [
     'Chrome Extension',
@@ -881,7 +881,7 @@ const PROJECTS = [
     'A Chrome extension that finds Steam deals using real price history and gives a buy-vs-wait score — plus wishlist alerts and AI recommendations via a hosted backend.',
 
   bullets: [
-    '📈 Chrome Web Store: Version 1.1.1 • ~1,300 installs • 6 users • 5.0 ★ rating • 0.2% uninstall rate',
+    '📈 Chrome Web Store: Version 1.1.1 • 1,610 installs • 6 users • 5.0 ★ rating • 0.2% uninstall rate',
     '🌍 Top regions: Romania (74%), followed by USA (21%)',
     '🗣️ Language distribution: English (US) (50%), German (17%) and Russian (17%)',
     '💻 Platform distribution: ChromeOS (16%), Windows and other operating systems (82%)',
@@ -897,7 +897,7 @@ const PROJECTS = [
     'Built with Manifest V3. Frontend in popup.html + app.js with dock-style tab navigation. Backend proxy on Render (steamradar.onrender.com) holds Groq and Steam API keys — no secrets in extension. chrome.alarms drives periodic wishlist checks. chrome.notifications fires deal alerts. Fetch wrapper handles cold-start delays (3s slow threshold, 60s abort timeout) with user-friendly messaging.',
 
   outcome:
-    'Published on Chrome Web Store — Version 1.1.1, ~1,300 installs, 6 users and 5.0 ★ rating, with Romania accounting for 74% of its regional audience.',
+    'Published on Chrome Web Store — Version 1.1.1, 1,610 installs, 6 users and 5.0 ★ rating, with Romania accounting for 74% of its regional audience.',
 
   tags: [
     'Chrome Extension',
