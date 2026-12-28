@@ -350,7 +350,7 @@ const PROJECTS = [
     'Built with Manifest V3. content.js reads video.currentTime directly from the DOM and injects the bookmark button into .ytp-right-controls. chrome.scripting.executeScript is used by popup.js to seek the video by setting currentTime on the active tab. MutationObserver tracks URL changes for SPA re-injection. Bookmarks stored as a flat array keyed by ytbm_all, filtered client-side by videoId.',
 
   outcome:
-    'Published on Chrome Web Store — Version 2.0.1, 1,850 installs, 27 users and a 5.0 ★ rating, with an international audience led by Romania (52%) and USA (40%).',
+    'Published on Chrome Web Store | Version 2.0.1 | 1,850 installs | 27 users | 5.0 ★ rating | Top regions: Romania (52%), USA (40%)',
 
   tags: [
     'Chrome Extension',
@@ -554,7 +554,7 @@ const PROJECTS = [
 
   techDetails: 'Built with Manifest V3. Weather from Open-Meteo API via browser geolocation. Recent tabs via chrome.sessions + chrome.tabs APIs. All 7 games on HTML5 Canvas with pure JS game loops. Settings and notebook persisted in chrome.storage.local. Zero dependencies — no npm, no bundler, single HTML + JS file.',
 
-  outcome: 'Published on Chrome Web Store — Version 2.11.1, ~1,900 installs, 51 users and a 5.0 ★ rating, with Romania (49%) and USA (37%) leading its audience.',
+  outcome: 'Published on Chrome Web Store | Version 2.11.1 | ~1,900 installs | 51 users | 5.0 ★ rating | Top regions: Romania (49%), USA (37%)',
 
   tags: [
     'Chrome Extension',
@@ -644,7 +644,7 @@ const PROJECTS = [
     'Built with Manifest V3. background.js service worker handles all tracking via chrome.tabs and chrome.idle APIs, with a 1-minute alarm for periodic updates and midnight reset. Site blocking uses chrome.declarativeNetRequest dynamic rules — enabled on focus start, removed on stop. Pomodoro state machine lives in the service worker with chrome.notifications for interval alerts. customDomains synced via chrome.storage.onChanged listener. Four SVG tree renderers (createCoconutTree, createCactusTree, createSakuraTree, createMidnightTree) in tree.js with productivity-driven animations. Achievement engine in calculateAchievements() reads historyLog, targetHistory, and visitHistory.',
 
   outcome:
-    'Published on Chrome Web Store — Version 2.8.0, 1,810 installs and 16 users, with an international audience led by Romania (55%) and USA (39%).',
+    'Published on Chrome Web Store | Version 2.8.0 | 1,810 installs | 16 users | Top regions: Romania (55%), USA (39%)',
 
   tags: [
     'Chrome Extension',
@@ -851,7 +851,7 @@ const PROJECTS = [
     'Built with Manifest V3. Storage abstracted into storage.js with chrome.storage.local. Background service worker uses chrome.alarms for periodic price sync. Optional permissions (tabs, scripting, host_permissions) requested at runtime only when price comparison is triggered — minimal footprint by default.',
 
   outcome:
-    'Published on Chrome Web Store — Version 1.2.1, 1,620 installs, 5 users and a 5.0 ★ rating, with 73% of its regional audience from Romania.',
+    'Published on Chrome Web Store | Version 1.2.1 | 1,620 installs | 5 users | 5.0 ★ rating | Top region: Romania (73%)',
 
   tags: [
     'Chrome Extension',
@@ -897,7 +897,7 @@ const PROJECTS = [
     'Built with Manifest V3. Frontend in popup.html + app.js with dock-style tab navigation. Backend proxy on Render (steamradar.onrender.com) holds Groq and Steam API keys — no secrets in extension. chrome.alarms drives periodic wishlist checks. chrome.notifications fires deal alerts. Fetch wrapper handles cold-start delays (3s slow threshold, 60s abort timeout) with user-friendly messaging.',
 
   outcome:
-    'Published on Chrome Web Store — Version 1.1.1, 1,610 installs, 6 users and 5.0 ★ rating, with Romania accounting for 74% of its regional audience.',
+    'Published on Chrome Web Store | Version 1.1.1 | 1,610 installs | 6 users | 5.0 ★ rating | Top region: Romania (74%)',
 
   tags: [
     'Chrome Extension',
