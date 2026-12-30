@@ -6,11 +6,11 @@ const storeLink = (name) => (WORKS.find(w => w.title === name) || {}).href;
 // the eight shipped products shown on the wheel
 const PRODUCTS = [
   { name: 'BalanceTab', type: 'Extension', img: 'proj-balancetab.png', logo: 'balancetab', href: storeLink('BalanceTab') },
-  { name: 'Snow Run', type: 'Web game', img: 'proj-snow-run.png', logo: 'snow-run', href: 'https://snow-run-game.vercel.app/' },
+  { name: 'Snow Run', type: 'Web game', img: 'proj-snow-run.jpg', logo: 'snow-run', href: 'https://snow-run-game.vercel.app/' },
   { name: 'TimeMark', type: 'Extension', img: 'proj-yt-bookmark.png', logo: 'timemark', href: storeLink('TimeMark') },
   { name: 'SpendingLeft', type: 'Android app', img: 'proj-spendingleft.jpg', logo: 'spendingleft', href: `${STUDIO_URL}products` },
   { name: 'Growth Tracker', type: 'Extension', img: 'proj-growth-tracker.png', logo: 'growth-tracker', href: storeLink('Growth Tracker') },
-  { name: 'Resume AI', type: 'AI tool', img: 'proj-resumeai.png', logo: 'resume-ai', href: 'https://resume-ai-analyzer-coral.vercel.app/' },
+  { name: 'Resume AI', type: 'AI tool', img: 'proj-resumeai.webp', logo: 'resume-ai', href: 'https://resume-ai-analyzer-coral.vercel.app/' },
   { name: 'VaultCraft', type: 'Extension', img: 'proj-vaultcraft.png', logo: 'vaultcraft', href: storeLink('VaultCraft') },
   { name: 'GameValue', type: 'Extension', img: 'proj-gamevalue.png', logo: 'gamevalue', href: storeLink('GameValue') },
 ];

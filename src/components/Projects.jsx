@@ -258,7 +258,7 @@ const PROJECTS = [
   },
   {
     cat: 'web',
-    image: '/images/proj-snow-run.png',
+    image: '/images/proj-snow-run.jpg',
     type: 'Game Development · React',
     title: 'Snow Run Game',
     logo: '/images/logos/snow-run.png',
@@ -462,7 +462,7 @@ const PROJECTS = [
   },
   {
     cat: 'aiml',
-    image: '/images/proj-resumeai.png',
+    image: '/images/proj-resumeai.webp',
     type: 'AI Tool · React · Groq · Ollama',
     title: 'ResumeAI',
     logo: '/images/logos/resume-ai.png',

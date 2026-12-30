@@ -1,16 +1,15 @@
 import { useState, useEffect, useRef } from 'react';
 
+// Home is the logo, Contact is "Let's Talk", and Resume is its own button on the right.
+// `covers` lists extra sections that keep a link highlighted.
 const NAV_LINKS = [
-  { label: 'Home',       href: '#home' },
-  { label: 'About',      href: '#about' },
-  { label: 'Projects',   href: '#projects' },
-  { label: 'Skills',     href: '#skills' },
-  { label: 'Experience', href: '#work' },
-  { label: 'Certificates', href: '#certs' },
-  { label: 'Achievements', href: '#achievements' },
-  { label: 'Studio',     href: '#studio-showcase' },
-  { label: 'Contact',    href: '#contact' },
-  { label: 'Resume',     href: '/resume.pdf' },
+  { label: 'About',        href: '#about' },
+  { label: 'Skills',       href: '#skills' },
+  { label: 'Projects',     href: '#projects' },
+  { label: 'Experience',   href: '#work' },
+  { label: 'Publications', href: '#publications' },
+  { label: 'Achievements', href: '#certs', covers: ['achievements'] },
+  { label: 'Studio',       href: '#studio-showcase' },
 ];
 
 export default function Navbar() {
@@ -39,7 +38,7 @@ export default function Navbar() {
       }
       setScrolled(scrollY > 60);
 
-      const sections = ['home','about','skills','projects','work','certs','achievements','studio-showcase','contact'];
+      const sections = ['home','about','skills','projects','work','publications','certs','achievements','studio-showcase','contact'];
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el && el.getBoundingClientRect().top <= 120) {
@@ -75,16 +74,14 @@ export default function Navbar() {
 
         {/* Nav Links */}
         <ul className="nav-links">
-          {NAV_LINKS.map(({ label, href }) => {
+          {NAV_LINKS.map(({ label, href, covers = [] }) => {
             const id = href.replace('#', '');
             return (
               <li key={label}>
                 <a
                    href={href}
-                   className={active === id ? 'active' : ''}
-                   onClick={e => href.startsWith('#') ? handleNav(e, href) : undefined}
-                   target={href.endsWith('.pdf') ? '_blank' : undefined}
-                   rel={href.endsWith('.pdf') ? 'noopener noreferrer' : undefined}
+                   className={active === id || covers.includes(active) ? 'active' : ''}
+                   onClick={e => handleNav(e, href)}
                   >
                    {label}
                  </a>
@@ -103,6 +100,7 @@ export default function Navbar() {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
             )}
           </button>
+          <a href="/resume.pdf" className="nav-resume" target="_blank" rel="noopener noreferrer">Resume</a>
           <a href="#contact" className="btn-lets-talk" onClick={e => handleNav(e, '#contact')}>
             Let's Talk
           </a>
