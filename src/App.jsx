@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import ExtensionList from './components/ExtensionList';
 import StudioShowcase from './components/StudioShowcase';
 import Experience from './components/Experience';
 import { Publications, Certifications, Achievements } from './components/Extras';
@@ -24,6 +25,7 @@ export default function App() {
       <About />
       <Skills />
       <Projects />
+      <ExtensionList />
       <Experience />
       <Publications />
       <Certifications />

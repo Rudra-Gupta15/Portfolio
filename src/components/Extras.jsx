@@ -2,7 +2,8 @@ import { useRef, useState, useEffect } from 'react';
 import useAutoScroll from '../hooks/useAutoScroll';
 import usePinnedScroll from '../hooks/usePinnedScroll';
 import { createPortal } from 'react-dom';
-import { Target, Bot, Crown, Trophy, Rocket, BarChart3 } from 'lucide-react';
+import { Target, Bot, Crown, Trophy } from 'lucide-react';
+import OudrinMark from './OudrinMark';
 
 /* ══════════════════════════════════════════
    SCROLL-REVEAL HOOK
@@ -382,7 +383,7 @@ const ChromeLogo = ({ size = 22 }) => (
 
 const ACHIEVEMENTS = [
   {
-    icon: <BarChart3 size={22} color="#4da8e8" strokeWidth={1.9} />,
+    icon: <svg className="kaggle-tile" viewBox="0 0 100 100" style={{ stroke: 'none' }}><path d="M30 13H40V46L65 28H79L55 53L79 82H65.5L44.5 64.5L40 68V82H30Z" fill="#1f1f1f" /></svg>,
     title: 'Kaggle Dataset & Code Expert',
     loc: (
       <span style={{ display: 'inline-block', textAlign: 'left', lineHeight: '1.4', verticalAlign: 'middle' }}>
@@ -409,7 +410,7 @@ const ACHIEVEMENTS = [
   tags: ['Manifest V3', 'Chrome API', 'Publishing', 'Product Development']
 },
   {
-    icon: <Rocket size={22} color="#38bdf8" strokeWidth={1.9} />,
+    icon: <OudrinMark style={{ stroke: 'none' }} />,
     title: 'Founder — Oudrin Studio',
     loc: '5 Disciplines · 8 Products',
     date: '2026',
@@ -688,7 +689,7 @@ export const WORKS = [
   { kind: 'edu', flag: 'Live website', title: 'Perfionix AI', sub: 'Enterprise website', img: '/images/perfionixai.png',
     text: 'Public website designed and developed from scratch, with a Spline 3D hero, Framer Motion animations and a complete showcase of the company\'s four flagship AI products.',
     specs: [['gauge', '92+', 'Lighthouse'], ['bolt', 'Next.js 14', 'Built with'], ['user', 'Freelance', 'Project'], ['pin', 'Nagpur', 'Location']], big: 'perfionixai.com', cta: 'Visit website', href: 'https://www.perfionixai.com' },
-  { kind: 'edu', flag: 'Live website', title: 'Oudrin Studio', sub: 'Consumer apps, extensions & AI tools', img: '/images/proj-rg-studio.png',
+  { kind: 'edu', flag: 'Live website', title: 'Oudrin Studio', sub: 'Consumer apps, extensions & AI tools', img: '/images/proj-oudrin.webp',
     text: 'Official platform of the independent studio I founded to build useful, local-first digital tools: Chrome extensions, web games, Android apps, websites and AI tools.',
     specs: [['layers', '5', 'Disciplines'], ['lock', 'Local-first', 'Approach'], ['bolt', 'React', 'Built with'], ['pin', 'Nagpur', 'Location']], big: '8 products', cta: 'Visit studio', href: 'https://oudrin-studio.vercel.app/' },
   { kind: 'self', flag: 'Chrome extension', title: 'BalanceTab', sub: 'Gamer + productivity dashboard', img: '/images/proj-balancetab.png',
@@ -985,7 +986,7 @@ export function Achievements() {
                     <div className="px-body">
                       <div className="px-top">
                         <h3 className="px-title">{a.title.split(' — ').map((part, k) => <span key={part}>{k > 0 && <br />}{part}</span>)}</h3>
-                        <span className="px-ico" aria-hidden="true">{a.icon}</span>
+                        <span className="px-ico logo-box" aria-hidden="true">{a.icon}</span>
                       </div>
                       <div className="px-sub">{extra.sub} · {a.date}</div>
                       <p className="px-desc">{extra.text}</p>

@@ -1,4 +1,5 @@
 import { WORKS } from './Extras';
+import OudrinMark from './OudrinMark';
 
 const STUDIO_URL = 'https://oudrin-studio.vercel.app/';
 const storeLink = (name) => (WORKS.find(w => w.title === name) || {}).href;
@@ -26,7 +27,7 @@ export default function StudioShowcase() {
       <h2 className="sec-h">Oudrin <em>Studio</em></h2>
 
       <div className="os">
-        <img className="os-site" src="/images/proj-rg-studio.png" alt="" aria-hidden="true" loading="lazy" />
+        <img className="os-site" src="/images/proj-oudrin.webp" alt="" aria-hidden="true" loading="lazy" />
         <div className="os-wheel">
           {TILES.map((p, i) => {
             const copy = i >= PRODUCTS.length;
@@ -43,6 +44,7 @@ export default function StudioShowcase() {
         <div className="os-dome" aria-hidden="true" />
 
         <div className="os-text">
+          <OudrinMark className="os-logo" />
           <h3>Eight products,<br />one studio</h3>
           <p>Chrome extensions, web games, Android apps and AI tools, all built local-first.</p>
           <div className="os-btns">

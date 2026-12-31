@@ -1,19 +1,5 @@
-import { useEffect, useRef } from 'react';
 import SkillsView from './SkillsView';
-
-const COLS = 26, ROWS = 5;
-// glow colours from the edge of a patch to its centre (meadow green to river blue, from the picture above)
-const HEAT = ['#D3F1DD', '#8FDBB4', '#3DBB95', '#1F95B8', '#1F62AE'];
-
-// a glowing patch with its own random place, size, stretch, tilt and wobbly outline
-const makePatch = (cols) => {
-  const rnd = (lo, hi) => lo + Math.random() * (hi - lo);
-  return {
-    x: rnd(0, cols), y: rnd(0, ROWS), rx: rnd(1.6, 5.5), ry: rnd(1, 2.4), tilt: rnd(0, Math.PI),
-    w2: rnd(0.1, 0.35), w3: rnd(0.1, 0.35), p2: rnd(0, 6.3), p3: rnd(0, 6.3),
-    age: 0, life: rnd(22, 55),
-  };
-};
+import AppLayers from './AppLayers';
 
 // Skill badges: each badge is filled with its brand colour `c` (light: true = dark text),
 // with the real full-colour logo (Devicon / Simple Icons) on a small white tile. Skills without an official logo use a small drawn icon (GLYPHS).
@@ -21,6 +7,12 @@ const DI = name => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/$
 const SI = (name, hex = '') => `https://cdn.simpleicons.org/${name}${hex ? `/${hex}` : ''}`;
 
 const GLYPHS = {
+  // puzzle piece — extension manifest
+  manifest: <svg viewBox="0 0 24 24" fill="#2f6fe4"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-2 .9-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20c0 1.1.9 2 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z" /></svg>,
+  // Chrome Web Store: store bag with the Chrome ball rising from the bottom (the official one-colour icon is hard to read this small)
+  webstore: <svg viewBox="0 0 24 24"><path d="M1.5 5a2 2 0 0 1 2-2h17a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2z" fill="#c9d8f2" /><rect x="8" y="5.4" width="8" height="2.4" rx="1.2" fill="#fff" /><path d="M12 21 5.6 14.6A9 9 0 0 1 18.4 14.6z" fill="#EA4335" /><path d="M12 21H3a9 9 0 0 1 2.6-6.4z" fill="#34A853" /><path d="M12 21h9a9 9 0 0 0-2.6-6.4z" fill="#FBBC05" /><path d="M7.4 21a4.6 4.6 0 0 1 9.2 0z" fill="#fff" /><path d="M8.6 21a3.4 3.4 0 0 1 6.8 0z" fill="#4285F4" /></svg>,
+  // storage drum — chrome.storage
+  storage: <svg viewBox="0 0 24 24" fill="none" stroke="#1f6b45" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="2.8" /><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8" /></svg>,
   // sparkle — large language models
   llm: <svg viewBox="0 0 24 24" fill="#9333ea"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z" /><path d="M19 15l.9 2.3 2.1.7-2.1.8L19 21l-.9-2.2-2.1-.8 2.1-.7z" opacity=".75" /></svg>,
   // chat bubble — natural language processing
@@ -65,6 +57,12 @@ const BADGES = [
     { label: 'Tkinter', glyph: 'tkinter', c: '#8a6d12' },
     { label: 'Anaconda', icon: DI('anaconda'), c: '#2f7a2a' },
   ]},
+  { title: 'Extension Development', items: [
+    { label: 'Chrome Ext.', icon: DI('chrome'), c: '#a8322a' },
+    { label: 'Manifest V3', glyph: 'manifest', c: '#2456b0' },
+    { label: 'Storage API', glyph: 'storage', c: '#1f6b45' },
+    { label: 'Web Store', glyph: 'webstore', c: '#30363d' },
+  ]},
   { title: 'Mobile Development', items: [
     { label: 'Android', icon: DI('android'), c: '#2e8045' },
     { label: 'React Native', icon: DI('react'), c: '#164e63' },
@@ -87,48 +85,6 @@ const BADGES = [
 
 
 export default function Skills() {
-  const gridRef = useRef(null);
-
-  // random glowing patches appear anywhere, grow, then fade; paused off-screen
-  useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return undefined;
-    const cells = Array.from(grid.children);
-    const grain = cells.map(() => (Math.random() - 0.5) * 0.3);   // keeps the edges uneven
-    // phones show fewer columns, so read the real count
-    const colCount = () => getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-    let cols = colCount();
-    const onResize = () => { cols = colCount(); };
-    window.addEventListener('resize', onResize);
-    const patches = Array.from({ length: cols < COLS ? 4 : 5 }, () => { const p = makePatch(cols); p.age = Math.random() * p.life * 0.6; return p; });
-
-    const paint = () => cells.forEach((c, i) => {
-      const cx = (i % cols) + 0.5, cy = Math.floor(i / cols) + 0.5;
-      let heat = 0;
-      patches.forEach(p => {
-        const dx = cx - p.x, dy = cy - p.y, cos = Math.cos(p.tilt), sin = Math.sin(p.tilt);
-        const u = (dx * cos + dy * sin) / p.rx, v = (dy * cos - dx * sin) / p.ry, ang = Math.atan2(v, u);
-        const edge = 1 + p.w2 * Math.sin(2 * ang + p.p2) + p.w3 * Math.sin(3 * ang + p.p3);
-        const size = Math.sin((Math.PI * p.age) / p.life);          // 0 -> full -> 0
-        if (size > 0.05) heat = Math.max(heat, (1 - Math.hypot(u, v) / (edge * size)) * (0.55 + 0.45 * size));
-      });
-      if (heat > 0) heat += grain[i];
-      c.style.backgroundColor = heat > 0.02 ? HEAT[Math.min(HEAT.length - 1, Math.floor(heat * HEAT.length * 1.15))] : '';
-    });
-
-    paint();
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => window.removeEventListener('resize', onResize);
-    let visible = true;
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
-    io.observe(grid);
-    const id = setInterval(() => {
-      if (!visible) return;
-      patches.forEach((p, i) => { p.age += 1; if (p.age >= p.life) patches[i] = makePatch(cols); });
-      paint();
-    }, 130);
-    return () => { clearInterval(id); io.disconnect(); window.removeEventListener('resize', onResize); };
-  }, []);
-
   return (
     <section id="skills">
       <div className="sec-label">02 — Capabilities</div>
@@ -158,12 +114,7 @@ export default function Skills() {
         <div className="skills-right">
           <h3 className="badge-group-title">My Journey of Skills</h3>
           <SkillsView />
-          <h3 className="badge-group-title">Impact at a Glance</h3>
-          <div className="act-panel">
-            <div className="act-grid" ref={gridRef} aria-hidden="true">
-              {Array.from({ length: COLS * ROWS }, (_, i) => <i key={i} />)}
-            </div>
-          </div>
+          <AppLayers />
         </div>
       </div>
 

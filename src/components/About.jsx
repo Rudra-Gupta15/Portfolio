@@ -11,14 +11,14 @@ const PHOTO = '/images/rudra-photo.jpg';
 const SI = (name, hex = '') => `https://cdn.simpleicons.org/${name}${hex ? `/${hex}` : ''}`;
 
 const EXPERIENCE = [
-  { role: 'Jr. Software Developer (AI/ML)', org: 'Prevoyance IT Solutions', when: '2026 – present' },
+  { role: 'Jr. Software Developer (AI/ML)', org: 'Prevoyance IT Solutions', when: 'Jul 2026 – present' },
   { role: 'AI/ML Intern', org: 'Prevoyance IT Solutions', when: 'Jan 2026 – Jun 2026' },
   { role: 'Chrome Extension Developer', org: 'Independent · 5 extensions, 8,700+ installs', when: 'present' },
   { role: 'Engineering Intern', org: 'Raj Food Machine', when: '2022 – 2023' },
 ];
 
 const EDUCATION = [
-  { role: 'B.Tech Electronics Engineering', org: 'YCCE Nagpur · 8.64 CGPA', when: '2022 – 2026' },
+  { role: 'B.Tech Electronics Engineering', org: 'YCCE Nagpur · 7.77 CGPA', when: '2022 – 2026' },
   { role: 'Published Researcher', org: 'IEEE ICETEMS 2026 · sign language recognition', when: '2026' },
   { role: 'Vice President, ICON Technical Fest', org: 'Sponsorship & operations · YCCE', when: '' },
   { role: 'Class XII, Science', org: 'St. Paul School, Nagpur · 77%', when: '2021 – 2022' },

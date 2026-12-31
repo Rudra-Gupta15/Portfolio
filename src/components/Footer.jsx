@@ -1,3 +1,4 @@
+import OudrinMark from './OudrinMark';
 import React, { memo, useMemo } from 'react';
 import Skyline from './Skyline';
 
@@ -7,7 +8,7 @@ import Skyline from './Skyline';
 const SOCIAL_LINKS = [
   { 
     label: 'Email', 
-    href: 'mailto:rudrakumargupta@gmail.com', 
+    href: 'mailto:kumarguptarudra15@gmail.com', 
     icon: 'M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z' 
   },
   { 
@@ -28,7 +29,7 @@ const SOCIAL_LINKS = [
   {
     label: 'Oudrin Studio',
     href: 'https://oudrin-studio.vercel.app/',
-    img: '/images/oudrin-round.png',
+    mark: true,
   },
 ];
 
@@ -483,19 +484,6 @@ export default function PortfolioFooter() {
           50% { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), 0 0 34px rgba(34, 197, 94, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16); }
         }
 
-        .social-btn-brand img {
-          position: relative;
-          z-index: 1;
-          width: 42px;
-          height: 42px;
-          border-radius: 50%;
-          transition: transform 0.4s ease;
-        }
-
-        .social-btn-brand:hover img {
-          transform: scale(1.1);
-        }
-
         @keyframes pulse-dot {
           0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
           50% { opacity: 0.6; transform: translateY(-50%) scale(1.2); }
@@ -764,12 +752,12 @@ export default function PortfolioFooter() {
               href={link.href} 
               target="_blank" 
               rel="noreferrer" 
-              className={`social-btn${link.img ? ' social-btn-brand' : ''}`}
+              className="social-btn"
               aria-label={link.label}
               title={link.label}
             >
-              {link.img ? (
-                <img src={link.img} alt="" />
+              {link.mark ? (
+                <OudrinMark />
               ) : (
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                   {link.stroke ? <path d={link.icon} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /> : <path d={link.icon} />}

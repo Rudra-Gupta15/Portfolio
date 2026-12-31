@@ -8,7 +8,7 @@ const STEPS = [
   { step: 'Blueprint', date: '2021 – 2022', role: 'Class XII, Science', org: 'St. Paul School, Nagpur',
     desc: 'Set the direction: Science with Computer Science, and my first lines of code.',
     points: ['Maths, Physics, Chemistry, Computers', '77% in the Higher Secondary boards', 'First programming fundamentals', 'Base for an engineering degree'] },
-  { step: 'Foundation', date: '2022 – 2026', role: 'B.Tech Electronics', org: 'YCCE Nagpur · 8.64 CGPA',
+  { step: 'Foundation', date: '2022 – 2026', role: 'B.Tech Electronics', org: 'YCCE Nagpur · 7.77 CGPA',
     desc: 'Laid the base in electronics, then started combining hardware with AI.',
     points: ['VLSI, embedded and digital electronics', 'ASL recognition with YOLOv8 and CNN', 'Paper presented at IEEE ICETEMS 2026', 'Vice President, ICON Technical Fest'] },
   { step: 'First floors', date: '2022 – 2023', role: 'Engineering Intern', org: 'Raj Food Machine',
@@ -26,7 +26,7 @@ const STEPS = [
   { step: 'Final fit-out', date: 'Now', role: 'Founder & Software Architect', org: 'Oudrin Studio',
     desc: 'Independent studio with 8 launched products across 5 disciplines.',
     points: ['Chrome extensions and web games', 'Android apps and web platforms', 'Dual-engine AI tools', 'Local-first, with zero telemetry'] },
-  { step: 'Finished product', date: 'Now', role: 'Jr. Software Developer (AI/ML)', org: 'Prevoyance IT Solutions',
+  { step: 'Finished product', date: 'Jul 2026 – now', role: 'Jr. Software Developer (AI/ML)', org: 'Prevoyance IT Solutions',
     desc: 'Building production-ready AI/ML software for real-world use cases.',
     points: ['LLM-powered applications', 'Scalable ML pipelines', 'Model performance optimization', 'AI concepts turned into products'] },
 ];
