@@ -12627,8 +12627,8 @@ html.light .act-grid { --act-red-lt: #f5a9b3; --act-green: #14532d; --act-green-
 
 /* ══ Skills: "How I Build an AI App", 3D objects joined by lines; they slide out of one stack (AppLayers.jsx) ══
    Light mode inverts the page, so the list is inverted back to keep its real colours. */
-.lay { --art: 86px; --tx: #f3f4f6; --mu: #a9adb6; --wire: #4a4e57; --dot: #3a3d44; display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; list-style: none; }
-html.light .lay { --tx: #15181d; --mu: #59616d; --wire: #c3c9d4; --dot: #e6e9ef; filter: brightness(0.893) invert(1); }
+.lay { --art: 86px; --red: #ff6b7f; --tx: #f3f4f6; --mu: #a9adb6; --wire: #4a4e57; --dot: #3a3d44; display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; list-style: none; }
+html.light .lay { --red: #DE354C; --tx: #15181d; --mu: #59616d; --wire: #c3c9d4; --dot: #e6e9ef; filter: brightness(0.893) invert(1); }
 .lay li { position: relative; z-index: var(--n); display: flex; flex-direction: column; align-items: center; min-width: 0; transform: translateX(calc(var(--i) * -82%)); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
 .lay.lay-open li { transform: none; }
 .lay-art { position: relative; z-index: 1; flex: none; display: block; width: var(--art); height: var(--art); font-family: Inter, sans-serif; filter: drop-shadow(0 5px 5px rgba(20, 28, 50, .2)); transition: transform .3s ease; }
@@ -12638,6 +12638,7 @@ html.light .lay { --tx: #15181d; --mu: #59616d; --wire: #c3c9d4; --dot: #e6e9ef;
 .lay-text b { display: block; font: 600 14px/1.3 'Space Grotesk', Inter, sans-serif; color: var(--tx); white-space: nowrap; }
 .lay-text small { display: block; margin-top: 3px; font-size: 12px; line-height: 1.4; color: var(--mu); }
 .lay-text small span { display: block; }
+.lay-text em { display: none; } /* one-line explanation, phones only (room beside the object) */
 /* line from one object to the next. A red ball runs along the lines one after another, like a
    request moving through; it slips behind each object (later items stack on top) */
 .lay-link { position: absolute; top: calc(var(--art) * .52); left: calc(50% + var(--art) * .32); width: calc(100% - var(--art) * .72); height: 2px; background: var(--wire); opacity: 0; transition: opacity .4s ease; }
@@ -12651,14 +12652,16 @@ html.light .lay { --tx: #15181d; --mu: #59616d; --wire: #c3c9d4; --dot: #e6e9ef;
 @keyframes layNode { 0%, 45%, 100% { fill: #fff; } 18% { fill: #f8b83f; } }
 @media (min-width: 1101px) and (max-width: 1340px) { .lay { --art: 66px; } #skills .act-panel:has(.lay) { padding-left: 12px; padding-right: 12px; } .lay-text b { font-size: 13px; } }
 @media (max-width: 600px) {
-  .lay { --art: 70px; grid-template-columns: 1fr; gap: 30px; }
-  .lay li { flex-direction: row; gap: 20px; transform: translateY(calc(var(--i) * -82%)); }
-  .lay-text { margin: 0; text-align: left; }
-  .lay-text b { font-size: 16px; }
-  .lay-text small { font-size: 13px; }
+  #skills .act-panel:has(.lay) { padding: 16px; }
+  .lay { --art: 76px; grid-template-columns: 1fr; gap: 18px; }
+  .lay li { flex-direction: row; gap: 16px; transform: translateY(calc(var(--i) * -82%)); }
+  .lay-text { flex: 1; display: flex; flex-direction: column; min-width: 0; margin: 0; text-align: left; }
+  .lay-text b { font-size: 17.5px; line-height: 1.2; }
+  .lay-text small { margin-top: 4px; font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--red); }
   .lay-text small span { display: inline; }
-  .lay-text small span + span::before { content: ', '; }
-  .lay-link { top: calc(100% - 10px); left: calc(var(--art) * .45); width: 2px; height: 52px; }
+  .lay-text small span + span::before { content: ' \00b7  '; }
+  .lay-text em { display: block; order: 1; margin-top: 4px; font-size: 13.5px; font-style: normal; line-height: 1.4; color: var(--mu); }
+  .lay-link { top: calc(100% - 12px); left: calc(var(--art) * .45); width: 2px; height: 44px; }
   .lay-link::after { left: -4px; }
   .lay-open .lay-link::after { animation-name: layBallDown; }
 }
@@ -12667,4 +12670,31 @@ html.light .lay { --tx: #15181d; --mu: #59616d; --wire: #c3c9d4; --dot: #e6e9ef;
   .lay li, .lay-text { transform: none; transition: none; }
   .lay-text, .lay-link { opacity: 1; }
   .lay-open .lay-link::after, .lay-cursor, .lay-node { animation: none; }
+}
+
+/* hero buttons stay side by side on phones */
+@media (max-width: 600px) {
+  .hx-btns { flex-wrap: nowrap; gap: clamp(8px, 3.2vw, 16px); }
+  .hx-btns .hx-main, .hx-btns .hx-more { flex: none; gap: clamp(6px, 2vw, 9px); white-space: nowrap; font-size: clamp(11.5px, 3.6vw, 15px); }
+  .hx-btns .hx-main { height: clamp(40px, 12vw, 48px); padding: 0 clamp(10px, 3.6vw, 20px); }
+  .hx-btns .hx-main svg { width: 16px; height: 16px; }
+  .hx-btns .hx-more span { flex: none; width: clamp(38px, 11.5vw, 48px); height: clamp(38px, 11.5vw, 48px); }
+}
+
+/* phones: "What I've Done" in two columns; hero text never wider than the screen */
+@media (max-width: 600px) {
+  .ab2-done { grid-template-columns: 1fr 1fr; gap: 16px 10px; }
+  .ab2-done li { min-width: 0; gap: 10px; }
+  .ab2-done .ab2-ci { flex: none; }
+  .ab2-done b { font-size: 19px; }
+  .ab2-done small { font-size: 12px; line-height: 1.3; }
+  #home .hero-left { min-width: 0; max-width: calc(100vw - 44px); }
+}
+@media (max-width: 359px) {
+  .ab2-done .ab2-ci { width: 34px; height: 34px; }
+  .ab2-done b { font-size: 17px; }
+  .hx-proof { gap: 14px; }
+  .lay { --art: 66px; }
+  .lay li { gap: 12px; }
+  .lay-text em { font-size: 12px; }
 }

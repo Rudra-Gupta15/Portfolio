@@ -93,11 +93,11 @@ const DATABASE = (
 
 // In the order a request travels through the app. Only tools from the skill badges are listed.
 const LAYERS = [
-  { name: 'Frontend', tools: ['React', 'JavaScript'], art: FRONTEND },
-  { name: 'API', tools: ['Flask', 'Postman'], art: API },
-  { name: 'Backend', tools: ['Python', 'Node.js'], art: BACKEND },
-  { name: 'ML model', tools: ['PyTorch', 'TensorFlow'], art: MODEL },
-  { name: 'Database', tools: ['MySQL'], art: DATABASE },
+  { name: 'Frontend', about: 'What people see and click', tools: ['React', 'JavaScript'], art: FRONTEND },
+  { name: 'API', about: 'Carries requests to the server', tools: ['Flask', 'Postman'], art: API },
+  { name: 'Backend', about: 'Runs the rules and logic', tools: ['Python', 'Node.js'], art: BACKEND },
+  { name: 'ML model', about: 'Makes the prediction', tools: ['PyTorch', 'TensorFlow'], art: MODEL },
+  { name: 'Database', about: 'Keeps the data safe', tools: ['MySQL'], art: DATABASE },
 ];
 
 export default function AppLayers() {
@@ -122,7 +122,7 @@ export default function AppLayers() {
           {LAYERS.map((l, i) => (
             <li key={l.name} style={{ '--i': i - 2, '--n': i }}>
               <svg className="lay-art" viewBox="0 0 100 100" aria-hidden="true">{l.art}</svg>
-              <div className="lay-text"><b>{l.name}</b><small>{l.tools.map(t => <span key={t}>{t}</span>)}</small></div>
+              <div className="lay-text"><b>{l.name}</b><em>{l.about}</em><small>{l.tools.map(t => <span key={t}>{t}</span>)}</small></div>
               {i < LAYERS.length - 1 && <span className="lay-link" aria-hidden="true" />}
             </li>
           ))}
